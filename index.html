@@ -397,162 +397,6 @@ html[data-theme="light"] .otp-message {
   .svc-features-row { grid-template-columns: repeat(2, 1fr); }
 }
 
-
-/* ===== Custom searchable service picker (OTPSuite style) ===== */
-.svc-picker-trigger {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  background: var(--input);
-  border: 1px solid var(--secondary-border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  cursor: pointer;
-  text-align: left;
-  color: var(--text);
-  font-weight: 600;
-  font-size: 15px;
-}
-.svc-picker-trigger:hover {
-  border-color: var(--gold);
-}
-.svc-picker-trigger .picker-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--gold) 15%, transparent);
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  flex-shrink: 0;
-}
-.svc-picker-trigger .picker-icon [data-lucide] {
-  width: 18px;
-  height: 18px;
-}
-.svc-picker-trigger .picker-text {
-  flex: 1;
-  min-width: 0;
-}
-.svc-picker-trigger .picker-label {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 2px;
-}
-.svc-picker-trigger .picker-value {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.svc-picker-trigger .picker-chevron {
-  color: var(--muted);
-  flex-shrink: 0;
-}
-.svc-picker-panel {
-  display: none;
-  margin-top: 10px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  max-height: min(55vh, 420px);
-  flex-direction: column;
-}
-.svc-picker-panel.open {
-  display: flex;
-}
-.svc-picker-search {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  background: var(--card);
-  z-index: 2;
-}
-.svc-picker-search input {
-  margin: 0;
-  width: 100%;
-  padding: 11px 14px;
-  border-radius: 10px;
-  font-size: 14px;
-}
-.svc-picker-list {
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  max-height: min(45vh, 360px);
-}
-.svc-picker-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  background: transparent;
-  width: 100%;
-  text-align: left;
-  color: var(--text);
-  border-left: 0;
-  border-right: 0;
-  border-top: 0;
-  border-radius: 0;
-}
-.svc-picker-item:last-child {
-  border-bottom: 0;
-}
-.svc-picker-item:hover,
-.svc-picker-item.selected {
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
-}
-.svc-picker-item .item-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  object-fit: contain;
-  background: #fff;
-  padding: 3px;
-  flex-shrink: 0;
-}
-.svc-picker-item .item-logo-fallback {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--gold) 18%, transparent);
-  color: var(--gold);
-  flex-shrink: 0;
-  font-size: 14px;
-  font-weight: 800;
-}
-.svc-picker-item .item-name {
-  flex: 1;
-  min-width: 0;
-  font-weight: 600;
-  font-size: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.svc-picker-item .item-price {
-  font-weight: 800;
-  font-size: 14px;
-  color: var(--gold);
-  white-space: nowrap;
-}
-.svc-picker-empty {
-  padding: 24px 16px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 </style>
 
 </head>
@@ -797,23 +641,9 @@ html[data-theme="light"] .otp-message {
     <select id="country-filter"><option value="">Loading countries...</option></select>
   </div>
 
-  <div class="svc-select-card" id="service-picker-wrap">
-    <button type="button" class="svc-picker-trigger" id="service-picker-trigger" disabled>
-      <span class="picker-icon"><i data-lucide="grid-2x2"></i></span>
-      <span class="picker-text">
-        <span class="picker-label">Select Service</span>
-        <span class="picker-value" id="service-picker-value">Choose a country first</span>
-      </span>
-      <span class="picker-chevron"><i data-lucide="chevron-down"></i></span>
-    </button>
-    <div class="svc-picker-panel" id="service-picker-panel">
-      <div class="svc-picker-search">
-        <input type="search" id="service-picker-search" placeholder="Search services..." autocomplete="off">
-      </div>
-      <div class="svc-picker-list" id="service-picker-list"></div>
-    </div>
-    <!-- hidden select kept only for internal state compatibility -->
-    <select id="service-select" class="hidden" aria-hidden="true" tabindex="-1">
+  <div class="svc-select-card">
+    <label for="service-select">Select Service</label>
+    <select id="service-select" disabled>
       <option value="">Choose a country first</option>
     </select>
   </div>
@@ -1748,160 +1578,71 @@ async function pollSMS(orderId){
 function renderServices(){
   const sel = $("service-select");
   const buyBtn = $("purchase-number-btn");
-  const listEl = $("service-picker-list");
-  const trigger = $("service-picker-trigger");
-  const valueEl = $("service-picker-value");
-  const panel = $("service-picker-panel");
-  const searchInput = $("service-picker-search");
   const list = $("service-list");
   if (list) list.replaceChildren();
 
   const code = $("country-filter").value;
 
-  // reset
-  if (sel) {
-    sel.innerHTML = "";
-    sel.disabled = true;
-  }
+  if (!sel) return;
+
+  // Reset service select
+  sel.innerHTML = "";
+  sel.disabled = true;
   if (buyBtn) buyBtn.disabled = true;
-  if (panel) panel.classList.remove("open");
-  if (searchInput) searchInput.value = "";
-  selectedServiceIndex = null;
 
   if (!code) {
-    if (sel) sel.add(new Option("Choose a country first", ""));
-    if (valueEl) valueEl.textContent = "Choose a country first";
-    if (trigger) trigger.disabled = true;
-    if (listEl) listEl.innerHTML = '<div class="svc-picker-empty">Choose a country first</div>';
+    sel.add(new Option("Choose a country first", ""));
     showMessage("services-message", "Choose a country to see its services and prices.");
     return;
   }
 
   if (servicesCountry !== code) {
-    if (sel) sel.add(new Option("Loading services...", ""));
-    if (valueEl) valueEl.textContent = "Loading services...";
-    if (trigger) trigger.disabled = true;
-    if (listEl) listEl.innerHTML = '<div class="svc-picker-empty">Loading services...</div>';
+    sel.add(new Option("Loading services...", ""));
     showMessage("services-message", "Loading services for the selected country...");
     return;
   }
 
-  const filtered = services.slice();
+  const filtered = services.slice(); // all services for the country
 
   if (!filtered.length) {
-    if (sel) sel.add(new Option("No services available", ""));
-    if (valueEl) valueEl.textContent = "No services available";
-    if (trigger) trigger.disabled = true;
-    if (listEl) listEl.innerHTML = '<div class="svc-picker-empty">No services found for this country</div>';
+    sel.add(new Option("No services available", ""));
     showMessage("services-message", "No services found for this country. Try refreshing.", "error");
     return;
   }
 
-  // populate hidden select for state
-  if (sel) {
-    sel.disabled = false;
-    sel.add(new Option("Select a service...", ""));
-    filtered.forEach((service, idx) => {
-      const name = getServiceName(service);
-      const amount = getServicePrice(service);
-      const sell = amount === null ? null : amount + MARKUP_NAIRA;
-      const priceText = sell === null ? "Price unavailable" : naira(sell);
-      const opt = new Option(`${name}  —  ${priceText}`, String(idx));
-      sel.add(opt);
-    });
-  }
+  sel.disabled = false;
+  sel.add(new Option("Select a service...", ""));
 
-  if (trigger) trigger.disabled = false;
-  if (valueEl) valueEl.textContent = "Select Service";
-  buildServicePickerList("");
-  showMessage("services-message", `${filtered.length} service(s) available. Tap Select Service to choose.`, "success");
-  if (window.renderScotapIcons) window.renderScotapIcons($("services-page"));
-}
-
-let selectedServiceIndex = null;
-
-function buildServicePickerList(searchTerm) {
-  const listEl = $("service-picker-list");
-  if (!listEl) return;
-  const q = (searchTerm || "").trim().toLowerCase();
-  const filtered = services.filter(s => {
-    if (!q) return true;
-    return getServiceName(s).toLowerCase().includes(q);
-  });
-
-  if (!filtered.length) {
-    listEl.innerHTML = '<div class="svc-picker-empty">No services match your search</div>';
-    return;
-  }
-
-  listEl.innerHTML = filtered.map((service) => {
-    // find original index in services array
-    const idx = services.indexOf(service);
+  filtered.forEach((service, idx) => {
     const name = getServiceName(service);
     const amount = getServicePrice(service);
     const sell = amount === null ? null : amount + MARKUP_NAIRA;
-    const priceText = sell === null ? "—" : naira(sell);
-    const brand = logoForService(name);
-    const initial = (name || "?").charAt(0).toUpperCase();
-    const selectedClass = selectedServiceIndex === idx ? " selected" : "";
-
-    return `<button type="button" class="svc-picker-item${selectedClass}" data-idx="${idx}">
-      <img class="item-logo" src="${brand.url}" alt="" loading="lazy"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-      <span class="item-logo-fallback" style="display:none">${initial}</span>
-      <span class="item-name">${escapePicker(name)}</span>
-      <span class="item-price">${escapePicker(priceText)}</span>
-    </button>`;
-  }).join("");
-
-  listEl.querySelectorAll(".svc-picker-item").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.idx);
-      selectServiceByIndex(idx);
-    });
+    const priceText = sell === null ? "Price unavailable" : naira(sell);
+    const opt = new Option(`${name}  —  ${priceText}`, String(idx));
+    opt.dataset.serviceId = service.service_id || service.service_name || "";
+    opt.dataset.serviceName = name;
+    opt.dataset.price = sell === null ? "" : String(sell);
+    sel.add(opt);
   });
-}
 
-function escapePicker(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function selectServiceByIndex(idx) {
-  const service = services[idx];
-  if (!service) return;
-  selectedServiceIndex = idx;
-  const name = getServiceName(service);
-  const amount = getServicePrice(service);
-  const sell = amount === null ? null : amount + MARKUP_NAIRA;
-  const priceText = sell === null ? "" : " — " + naira(sell);
-
-  const valueEl = $("service-picker-value");
-  if (valueEl) valueEl.textContent = name + priceText;
-
-  const sel = $("service-select");
-  if (sel) {
-    sel.value = String(idx);
-  }
-
-  const buyBtn = $("purchase-number-btn");
-  if (buyBtn) buyBtn.disabled = false;
-
-  // close panel
-  $("service-picker-panel")?.classList.remove("open");
-
-  // highlight
-  buildServicePickerList($("service-picker-search")?.value || "");
+  showMessage("services-message", `${filtered.length} service(s) available. Select one and tap Purchase.`, "success");
+  if (window.renderScotapIcons) window.renderScotapIcons($("services-page"));
 }
 
 async function purchaseSelectedService() {
   const code = $("country-filter").value;
+  const sel = $("service-select");
   const buyBtn = $("purchase-number-btn");
-  const idx = selectedServiceIndex != null ? selectedServiceIndex : Number($("service-select")?.value);
-  if (!code || idx == null || Number.isNaN(idx) || !services[idx]) {
+  if (!code || !sel || sel.disabled || !sel.value) {
     showMessage("services-message", "Please choose a country and a service first.", "error");
     return;
   }
+  const idx = Number(sel.value);
   const service = services[idx];
+  if (!service) {
+    showMessage("services-message", "Invalid service selected.", "error");
+    return;
+  }
   const name = getServiceName(service);
   const amount = getServicePrice(service);
   const sell = amount === null ? null : amount + MARKUP_NAIRA;
@@ -1940,6 +1681,7 @@ async function purchaseSelectedService() {
     showMessage("services-message", "Number purchased. Waiting for OTP...", "success");
     await refreshWallet();
 
+    // Hide empty state when purchase is active
     const empty = $("svc-active-empty");
     if (empty) empty.style.display = "none";
   } catch (err) {
@@ -1948,28 +1690,33 @@ async function purchaseSelectedService() {
   }
 }
 
+
+async function loadMarkup() {
+  try {
+    const r = await api("/api/markup");
+    if (r.success && typeof r.markup_naira === "number") {
+      MARKUP_NAIRA = r.markup_naira;
+    }
+  } catch (e) {
+    console.warn("Could not load markup, using default", e);
+  }
+}
+
+async function loadServices(){if(!token)return; await loadMarkup();const b=$("reload-services");b.disabled=true;showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");renderCountries();const code=$("country-filter").value;if(!code){services=[];servicesCountry="";showMessage("services-message",`${countries.length} country/countries loaded. Select a country, then a service.`,"success");return}showMessage("services-message","Loading services for "+code+"...");const query=new URLSearchParams({country:code}),sr=await api("/api/services?"+query.toString());services=getList(sr,["services","results","items"]);servicesCountry=code;renderServices();if(!services.length)showMessage("services-message","The API returned no services for "+code+". Check the provider's catalogue.","error")}catch(err){services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries or services: "+err.message,"error")}finally{b.disabled=false}}
+
 $("reload-services").addEventListener("click", loadServices);
 
 $("country-filter").addEventListener("change", () => {
   services = [];
   servicesCountry = "";
-  selectedServiceIndex = null;
   const sel = $("service-select");
   const buyBtn = $("purchase-number-btn");
-  const trigger = $("service-picker-trigger");
-  const valueEl = $("service-picker-value");
-  const panel = $("service-picker-panel");
-  const listEl = $("service-picker-list");
   if (sel) {
     sel.innerHTML = "";
     sel.disabled = true;
     sel.add(new Option("Loading...", ""));
   }
   if (buyBtn) buyBtn.disabled = true;
-  if (panel) panel.classList.remove("open");
-  if (trigger) trigger.disabled = true;
-  if (valueEl) valueEl.textContent = $("country-filter").value ? "Loading services..." : "Choose a country first";
-  if (listEl) listEl.innerHTML = "";
   if ($("country-filter").value) {
     loadServices();
   } else {
@@ -1981,31 +1728,12 @@ $("country-filter").addEventListener("change", () => {
   }
 });
 
-$("service-picker-trigger")?.addEventListener("click", () => {
-  if ($("service-picker-trigger").disabled) return;
-  const panel = $("service-picker-panel");
-  if (!panel) return;
-  const willOpen = !panel.classList.contains("open");
-  panel.classList.toggle("open", willOpen);
-  if (willOpen) {
-    buildServicePickerList($("service-picker-search")?.value || "");
-    setTimeout(() => $("service-picker-search")?.focus(), 50);
-  }
-});
-
-$("service-picker-search")?.addEventListener("input", (e) => {
-  buildServicePickerList(e.target.value);
+$("service-select")?.addEventListener("change", () => {
+  const buyBtn = $("purchase-number-btn");
+  if (buyBtn) buyBtn.disabled = !$("service-select").value;
 });
 
 $("purchase-number-btn")?.addEventListener("click", purchaseSelectedService);
-
-// Close picker when tapping outside
-document.addEventListener("click", (e) => {
-  const wrap = $("service-picker-wrap");
-  const panel = $("service-picker-panel");
-  if (!wrap || !panel || !panel.classList.contains("open")) return;
-  if (!wrap.contains(e.target)) panel.classList.remove("open");
-});
 
 async function loadTransactions(){if(!token)return;showMessage("transactions-message","Loading...");try{const r=await api("/api/transactions");const list=r.transactions||[];const box=$("transactions-list");if(!list.length){box.innerHTML='<p class="muted">No transactions yet.</p>';showMessage("transactions-message","");return}box.innerHTML=`<table class="history-table"><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${list.map(t=>`<tr><td>${t.type==="deposit"?"Deposit":"Purchase"}</td><td>${money(t.amount_kobo)}</td><td>${t.status||""}</td><td>${t.created_at?new Date(t.created_at).toLocaleString():""}</td></tr>`).join("")}</tbody></table>`;showMessage("transactions-message","")}catch(e){showMessage("transactions-message",e.message,"error")}}
 
