@@ -15,13 +15,31 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SCOTAP OTP">
 <link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="logo-192.png">
 
+<meta name="description" content="SCOTAP OTP | Premium OTP Services">
 <title>SCOTAP OTP | Premium OTP Services</title>
 
 <style>
 /* Prevent flash: hide page until JS marks it ready */
-html:not(.app-ready) body{visibility:hidden}
+html:not(.app-ready) body{visibility:visible}
 html.app-ready body{visibility:visible}
+/* SCOTAP OTP branded launch screen for browser and installed app */
+.scotap-splash{
+  position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:18px;background:#090909;color:#fff;
+  opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;
+}
+html.app-ready .scotap-splash{opacity:0;visibility:hidden;pointer-events:none}
+.scotap-splash-mark{
+  width:92px;height:92px;border-radius:23px;background:#f5c542;color:#fff;
+  display:grid;place-items:center;font-size:66px;line-height:1;font-weight:900;
+  box-shadow:0 12px 42px rgba(245,197,66,.20);
+}
+.scotap-splash-name{font-size:30px;font-weight:900;letter-spacing:-.8px}
+.scotap-splash-name span{color:#f5c542}
+.scotap-splash-caption{font-size:12px;letter-spacing:2.2px;color:#aaa;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.scotap-splash{transition:none}}
 /* Solid color first; decorative image only after ready (avoids bg-only flash) */
 html[data-theme="dark"] body {
   background-color: var(--bg);
@@ -378,6 +396,11 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 </head>
 
 <body>
+<div class="scotap-splash" aria-label="SCOTAP OTP loading">
+  <div class="scotap-splash-mark" aria-hidden="true">S</div>
+  <div class="scotap-splash-name">SCOTAP <span>OTP</span></div>
+  <div class="scotap-splash-caption">Premium OTP Services</div>
+</div>
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <script>
