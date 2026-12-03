@@ -157,6 +157,144 @@ body:has(.bottom-nav:not(.hidden)){padding-bottom:92px}
 
 .admin-stat-card{padding:16px!important}.admin-stat-label{display:flex;align-items:center;gap:9px;min-height:28px}.admin-stat-icon{width:20px;height:20px;flex:0 0 20px;color:#22a447;stroke-width:2.2}.admin-stat-value{font-size:28px;font-weight:800;line-height:1.3;margin-top:8px;font-variant-numeric:tabular-nums}
 @media(max-width:420px){.admin-stats-grid{grid-template-columns:1fr!important}}
+
+/* ===== OTPSuite-style Number History Cards ===== */
+.number-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.otp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.otp-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.otp-service {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.otp-service-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.otp-service-name {
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.otp-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+html[data-theme="dark"] .otp-badge {
+  background: rgba(34, 148, 71, 0.18);
+  color: #6ee7a0;
+}
+
+.otp-amount {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.otp-phone {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.otp-message {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #22a447;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+
+html[data-theme="light"] .otp-message {
+  color: #1b5e20;
+}
+
+.otp-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.otp-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.otp-status.received {
+  background: rgba(34, 148, 71, 0.15);
+  color: #22a447;
+}
+
+.otp-status.pending,
+.otp-status.waiting {
+  background: rgba(245, 197, 66, 0.15);
+  color: #f5c542;
+}
+
+.otp-status.cancelled,
+.otp-status.failed,
+.otp-status.expired {
+  background: rgba(230, 91, 91, 0.15);
+  color: #e65b5b;
+}
+
+.otp-admin-user {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
 </style>
 
 </head>
@@ -1375,7 +1513,53 @@ $("reload-services").addEventListener("click",loadServices);$("country-filter").
 
 async function loadTransactions(){if(!token)return;showMessage("transactions-message","Loading...");try{const r=await api("/api/transactions");const list=r.transactions||[];const box=$("transactions-list");if(!list.length){box.innerHTML='<p class="muted">No transactions yet.</p>';showMessage("transactions-message","");return}box.innerHTML=`<table class="history-table"><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${list.map(t=>`<tr><td>${t.type==="deposit"?"Deposit":"Purchase"}</td><td>${money(t.amount_kobo)}</td><td>${t.status||""}</td><td>${t.created_at?new Date(t.created_at).toLocaleString():""}</td></tr>`).join("")}</tbody></table>`;showMessage("transactions-message","")}catch(e){showMessage("transactions-message",e.message,"error")}}
 
-async function loadNumbers(){if(!token)return;showMessage("numbers-message","Loading...");try{const r=await api("/api/orders");const list=r.orders||[];const box=$("numbers-list");if(!list.length){box.innerHTML='<p class="muted">No number purchases yet.</p>';showMessage("numbers-message","");return}box.innerHTML=`<table class="history-table"><thead><tr><th>ID</th><th>SERVICE</th><th>PHONE</th><th>CODE</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th></tr></thead><tbody>${list.map(o=>`<tr><td>${(o.id||"").slice(0,8)}</td><td>${o.service||""}</td><td>${o.phone_number||""}</td><td>${o.sms_code||"&#x2014;"}</td><td>${money(o.amount_kobo)}</td><td>${o.status||""}</td><td>${o.created_at?new Date(o.created_at).toLocaleString():""}</td></tr>`).join("")}</tbody></table>`;showMessage("numbers-message","")}catch(e){showMessage("numbers-message",e.message,"error")}}
+async function loadNumbers(){
+  if(!token)return;
+  showMessage("numbers-message","Loading...");
+  try{
+    const r=await api("/api/orders");
+    const list=r.orders||[];
+    const box=$("numbers-list");
+    if(!list.length){
+      box.innerHTML='<p class="muted">No number purchases yet.</p>';
+      showMessage("numbers-message","");
+      return;
+    }
+    const esc=typeof escapeHtml==="function"?escapeHtml:s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    box.innerHTML=`<div class="number-feed">${list.map(o=>{
+      const serviceName=o.service||"Service";
+      const logo=logoForService(serviceName);
+      const phone=o.phone_number||"—";
+      const codeText=o.sms_code||"—";
+      const amount=money(o.amount_kobo);
+      const status=(o.status||"").toLowerCase();
+      const statusClass=status.includes("receiv")||status==="completed"||status==="success"||status==="done"?"received":status.includes("cancel")||status.includes("fail")||status.includes("expir")?"cancelled":"pending";
+      const statusLabel=statusClass==="received"?"Received":(o.status||"Pending");
+      const date=o.created_at?new Date(o.created_at).toLocaleString():"";
+      return `<div class="otp-card">
+          <div class="otp-card-header">
+            <div class="otp-service">
+              <img class="otp-service-logo" src="${logo.url}" alt="" onerror="this.outerHTML='<div class=\\'otp-service-logo\\' style=\\'display:grid;place-items:center;background:#fff;color:#333\\'>${logo.fallback.replace(/"/g,"&quot;")}</div>'">
+              <div>
+                <div class="otp-service-name">${esc(serviceName)} <span class="otp-badge">APP</span></div>
+                <div class="otp-phone">${esc(phone)}</div>
+              </div>
+            </div>
+            <div class="otp-amount">${amount}</div>
+          </div>
+          <div class="otp-message">${esc(codeText)}</div>
+          <div class="otp-meta">
+            <span class="otp-status ${statusClass}">${esc(statusLabel)}</span>
+            <span>${date}</span>
+          </div>
+        </div>`;
+    }).join("")}</div>`;
+    showMessage("numbers-message","");
+    if(window.renderScotapIcons)window.renderScotapIcons(box);
+  }catch(e){
+    showMessage("numbers-message",e.message,"error");
+  }
+}
 
 async function loadRecentActivity(){if(!token)return;try{const r=await api("/api/transactions");const list=(r.transactions||[]).filter(t=>t.type==="purchase").slice(0,5);const box=$("recent-activity-list");if(!list.length){box.innerHTML='<p class="muted">No recent number purchases.</p>';return}box.innerHTML=list.map(t=>`<div class="activity-item"><div class="activity-left"><div class="activity-icon"><i data-lucide="smartphone" class="inline-icon"></i></div><div><strong>Number Purchase</strong><div class="muted" style="font-size:12px">${t.service||""} ${maskPhone(t.phone_number||"")}</div></div></div><div style="text-align:right"><div style="color:#e65b5b">-${money(t.amount_kobo)}</div><div class="muted" style="font-size:11px">${t.created_at?new Date(t.created_at).toLocaleString():""}</div></div></div>`).join("")}catch(e){}}
 
@@ -2206,18 +2390,44 @@ async function loadAdminOrders() {
       showMessage("admin-orders-message", "");
       return;
     }
-    box.innerHTML = `<table class="history-table"><thead><tr>
-      <th>User</th><th>Service</th><th>Phone</th><th>Amount</th><th>Status</th><th>Code</th><th>Date</th>
-    </tr></thead><tbody>${list.map(o => `<tr>
-      <td>${escapeHtml(o.username || "")}<br><span class="muted" style="font-size:11px">${escapeHtml(o.email || "")}</span></td>
-      <td>${escapeHtml(o.service || "")}</td>
-      <td>${escapeHtml(o.phone_number || "")}</td>
-      <td>${money(o.amount_kobo)}</td>
-      <td>${escapeHtml(o.status || "")}</td>
-      <td>${o.sms_code ? escapeHtml(o.sms_code) : "&mdash;"}</td>
-      <td>${o.created_at ? new Date(o.created_at).toLocaleString() : ""}</td>
-    </tr>`).join("")}</tbody></table>`;
+    const esc = typeof escapeHtml === "function" ? escapeHtml : s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    box.innerHTML = `<div class="number-feed">${list.map(o => {
+      const serviceName = o.service || "Service";
+      const logo = logoForService(serviceName);
+      const phone = o.phone_number || "—";
+      const codeText = o.sms_code || "—";
+      const amount = money(o.amount_kobo);
+      const status = (o.status || "").toLowerCase();
+      const statusClass = status.includes("receiv") || status === "completed" || status === "success" || status === "done"
+        ? "received"
+        : status.includes("cancel") || status.includes("fail") || status.includes("expir")
+          ? "cancelled"
+          : "pending";
+      const statusLabel = statusClass === "received" ? "Received" : (o.status || "Pending");
+      const date = o.created_at ? new Date(o.created_at).toLocaleString() : "";
+      const userLine = `${o.username || "Unknown"}${o.email ? " · " + o.email : ""}`;
+
+      return `<div class="otp-card">
+          <div class="otp-admin-user">${esc(userLine)}</div>
+          <div class="otp-card-header">
+            <div class="otp-service">
+              <img class="otp-service-logo" src="${logo.url}" alt="" onerror="this.outerHTML='<div class=\\'otp-service-logo\\' style=\\'display:grid;place-items:center;background:#fff;color:#333\\'>${logo.fallback.replace(/"/g,"&quot;")}</div>'">
+              <div>
+                <div class="otp-service-name">${esc(serviceName)} <span class="otp-badge">APP</span></div>
+                <div class="otp-phone">${esc(phone)}</div>
+              </div>
+            </div>
+            <div class="otp-amount">${amount}</div>
+          </div>
+          <div class="otp-message">${esc(codeText)}</div>
+          <div class="otp-meta">
+            <span class="otp-status ${statusClass}">${esc(statusLabel)}</span>
+            <span>${date}</span>
+          </div>
+        </div>`;
+    }).join("")}</div>`;
     showMessage("admin-orders-message", `${list.length} record(s)`);
+    if (window.renderScotapIcons) window.renderScotapIcons(box);
   } catch (e) {
     showMessage("admin-orders-message", e.message, "error");
   }
