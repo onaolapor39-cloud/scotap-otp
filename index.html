@@ -309,6 +309,12 @@ html[data-theme="light"] .otp-message {
 
 
 .scotap-select-card{display:flex;align-items:center;gap:15px;margin:0 4% 16px;padding:17px 16px;min-height:96px;background:var(--panel);border:1px solid var(--border);border-radius:24px;box-shadow:0 2px 5px #0002}
+.country-select-card,.service-select-card{cursor:pointer}
+.scotap-number-copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.scotap-number-copy-row p{margin:0;min-width:0;overflow-wrap:anywhere}
+.scotap-copy-number-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap}
+.scotap-copy-number-btn [data-lucide]{width:16px;height:16px}
+
 .scotap-select-icon{width:64px;height:64px;display:grid;place-items:center;flex:0 0 64px;border-radius:20px;background:var(--secondary);color:var(--gold);font-size:35px}
 .scotap-select-icon [data-lucide]{width:27px;height:27px}
 .scotap-select-copy{display:flex;flex-direction:column;min-width:0;flex:1;gap:2px}
@@ -352,7 +358,6 @@ html[data-theme="light"] .otp-message {
 .scotap-benefits>div{min-height:105px;padding:15px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;border-right:1px solid var(--border);color:#8d93a0;font-size:12px;font-weight:750;line-height:1.25}
 .scotap-benefits>div:last-child{border-right:0}
 .scotap-benefits [data-lucide]{width:26px;height:26px;color:var(--gold)}
-.scotap-services>#reload-services{width:92%;margin:0 4%;border-radius:14px}
 .scotap-services #services-message{margin:0 4% 10px}
 html[data-theme="dark"] .scotap-select-card,html[data-theme="dark"] .scotap-service-picker,html[data-theme="dark"] .scotap-benefits{border-color:var(--border)}
 html[data-theme="dark"] .scotap-service-option.selected,html[data-theme="dark"] .scotap-service-option:hover{background:#302711}
@@ -601,7 +606,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   <div id="purchase-area" class="hidden" style="margin:0 4% 12px"></div>
   <div id="services-active-number" class="scotap-active-empty"><div class="scotap-empty-icon"><i data-lucide="clipboard-list"></i></div><strong>No active numbers yet</strong><p>Numbers you buy show up here with their codes.</p></div>
   <div class="scotap-benefits"><div><i data-lucide="zap"></i><span>Instant Delivery</span></div><div><i data-lucide="trending-up"></i><span>High Success Rate</span></div><div><i data-lucide="headset"></i><span>24/7 Support</span></div><div><i data-lucide="shield-check"></i><span>Secure</span></div></div>
-  <button class="secondary full" id="reload-services" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh countries and prices</button>
 </section>
 
 <section class="panel page-panel hidden" id="transactions-page"><div class="section-heading"><h2><i data-lucide="credit-card" class="inline-icon"></i> Transaction History</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Your deposits and number purchases.</p><div id="transactions-message" class="message"></div><div id="transactions-list"></div></section>
@@ -1325,6 +1329,20 @@ async function restoreActivePurchase(){
     console.warn("Could not sync active purchase from server",e);
   }
 }
+async function copyPurchasedNumber(number,button){
+  const value=String(number||"").trim();
+  if(!value)return;
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(value);
+    }else{
+      const field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+      const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy unavailable");
+    }
+    const label=button?.querySelector("span");if(label){const previous=label.textContent;label.textContent="Copied!";setTimeout(()=>{if(label.isConnected)label.textContent=previous},1600)}
+  }catch(error){showMessage("services-message","Could not copy automatically. Please select and copy the number.","error")}
+}
+
 function renderPurchaseUI(order){
   stopPolling();
   const area=$("purchase-area");area.classList.remove("hidden");
@@ -1336,14 +1354,16 @@ function renderPurchaseUI(order){
   const mins=Math.floor(remaining/60),secs=remaining%60;
   area.innerHTML=`
     <div class="panel" style="background:var(--card)">
-      <h3>Number Purchased</h3>
       <p><strong>Service:</strong> ${order.service||""}</p>
-      <p><strong>Number:</strong> ${order.number||""}</p>
+      <div class="scotap-number-copy-row"><p><strong>Number:</strong> <span id="purchased-number-value">${order.number||""}</span></p><button class="secondary scotap-copy-number-btn" id="copy-number-btn" type="button" aria-label="Copy phone number"><i data-lucide="copy"></i><span>Copy Number</span></button></div>
       <p><strong>Amount:</strong> ${naira(order.amount_naira)||""}</p>
       <div class="countdown" id="countdown">${mins}:${secs.toString().padStart(2,"0")}</div>
       <div id="code-area"></div>
       <div id="purchase-actions" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"></div>
     </div>`;
+  const copyNumberButton=$("copy-number-btn");
+  if(copyNumberButton)copyNumberButton.addEventListener("click",()=>copyPurchasedNumber(order.number,copyNumberButton));
+  if(window.renderScotapIcons)window.renderScotapIcons(area);
   updatePurchaseActions(order);
   if(order.code){
     const codeArea=$("code-area");
@@ -1550,7 +1570,8 @@ async function buySelectedService(){
     saveActivePurchase();renderPurchaseUI(activePurchase);showMessage('services-message','Number purchased. Waiting for OTP...','success');await refreshWallet();
   }catch(err){showMessage('services-message',err.message,'error');button.disabled=false}
 }
-$('service-picker-toggle').addEventListener('click',()=>{$('service-picker').classList.toggle('hidden');$('service-picker-chevron').style.transform=$('service-picker').classList.contains('hidden')?'':'rotate(180deg)';});
+document.querySelector('.service-select-card').addEventListener('click',()=>{const picker=$('service-picker');picker.classList.toggle('hidden');$('service-picker-chevron').style.transform=picker.classList.contains('hidden')?'':'rotate(180deg)';});
+document.querySelector('.country-select-card').addEventListener('click',event=>{const select=$('country-filter');if(event.target===select||event.target.closest('#country-filter'))return;select.focus();select.click();});
 $('purchase-selected-service').addEventListener('click',buySelectedService);
 
 
@@ -1565,8 +1586,7 @@ async function loadMarkup() {
   }
 }
 
-async function loadServices(){if(!token)return;await loadMarkup();const b=$("reload-services");b.disabled=true;showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();if(!$('country-filter').value)showMessage("services-message",`${countries.length} country/countries loaded. Choose a country to see services and prices.`,"success");}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries: "+err.message,"error")}finally{b.disabled=false}}
-$("reload-services").addEventListener("click",loadServices);
+async function loadServices(){if(!token)return;await loadMarkup();showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();if(!$('country-filter').value)showMessage("services-message",`${countries.length} country/countries loaded. Choose a country to see services and prices.`,"success");}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries: "+err.message,"error")}}
 $("country-filter").addEventListener("change",loadServicesForSelectedCountry);
 $("service-search").addEventListener("input",renderServices);
 
