@@ -308,6 +308,13 @@ html[data-theme="light"] .otp-message {
 
 
 
+.install-guide-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:17px;margin:14px 0}
+.install-guide-heading{display:flex;align-items:center;gap:12px;margin-bottom:7px}
+.install-guide-heading img{width:42px;height:42px;object-fit:contain;padding:8px;border-radius:12px;background:#252525;flex:0 0 42px}
+.install-guide-heading h3{font-size:18px}
+.scotap-selected-service-logo{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border-radius:inherit}
+.scotap-selected-service-logo img{width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
+.scotap-service-logo-fallback{width:100%;height:100%;display:grid;place-items:center;border-radius:inherit;background:var(--gold);color:#111;font-size:22px;font-weight:900;text-transform:uppercase}
 .scotap-select-card{display:flex;align-items:center;gap:15px;margin:0 4% 16px;padding:17px 16px;min-height:96px;background:var(--panel);border:1px solid var(--border);border-radius:24px;box-shadow:0 2px 5px #0002}
 .country-select-card,.service-select-card{cursor:pointer}
 .scotap-number-copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -597,7 +604,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 
 <section class="page-panel hidden scotap-services" id="services-page">
   <div class="scotap-select-card country-select-card"><span class="scotap-select-icon">🇺🇸</span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
-  <div class="scotap-select-card service-select-card"><span class="scotap-select-icon"><i data-lucide="grid-2x2"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
+  <div class="scotap-select-card service-select-card"><span class="scotap-select-icon" id="selected-service-logo"><i data-lucide="grid-2x2"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
   <div class="scotap-service-picker hidden" id="service-picker"><div class="scotap-search-wrap"><i data-lucide="search"></i><input id="service-search" type="search" placeholder="Search services..."></div><div id="service-list" class="service-list"></div></div>
   <button class="scotap-purchase-button" id="purchase-selected-service" type="button" disabled><i data-lucide="shopping-cart"></i> Purchase Number <i data-lucide="chevron-right"></i></button>
   <div id="services-message" class="message" aria-live="polite">Log in to load available countries.</div>
@@ -732,14 +739,29 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 
 <section class="panel page-panel hidden" id="get-app-page">
   <div class="section-heading"><h2><i data-lucide="download" class="inline-icon"></i> Get App</h2><button class="secondary small-button" type="button" data-page="menu">&#x2190; Back</button></div>
-  <p class="muted" style="margin-bottom:16px">Add SCOTAP OTP to your iPhone Home Screen so it opens like an app.</p>
-  <ol style="padding-left:22px;display:grid;gap:12px;margin:12px 0 18px">
-    <li>Open the SCOTAP OTP website in <strong>Safari</strong> on your iPhone. If it is open in another browser or inside another app, open the website directly in Safari.</li>
-    <li>Tap Safari's <strong>Share</strong> button (the square with an arrow pointing up).</li>
-    <li>Scroll down in the Share menu and tap <strong>Add to Home Screen</strong>. If you do not see it, scroll further down the list.</li>
-    <li>Keep the name as <strong>SCOTAP OTP</strong>, then tap <strong>Add</strong> in the top-right corner.</li>
-    <li>Return to your Home Screen and tap the SCOTAP OTP icon to open the website like an app.</li>
-  </ol>
+  <p class="muted" style="margin-bottom:18px">Install SCOTAP OTP on your phone's Home Screen for quick access.</p>
+  <div class="install-guide-card">
+    <div class="install-guide-heading"><img src="https://cdn.simpleicons.org/apple/ffffff" alt="Apple iPhone logo" onerror="this.style.display='none'"><h3>Install on iPhone</h3></div>
+    <p class="muted">Use Safari on your iPhone.</p>
+    <ol style="padding-left:22px;display:grid;gap:10px;margin:12px 0 4px">
+      <li>Open the SCOTAP OTP website directly in <strong>Safari</strong>.</li>
+      <li>Tap Safari's <strong>Share</strong> button (the square with an arrow pointing up).</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      <li>Keep the name <strong>SCOTAP OTP</strong>, then tap <strong>Add</strong>.</li>
+      <li>Open SCOTAP OTP from the new icon on your iPhone Home Screen.</li>
+    </ol>
+  </div>
+  <div class="install-guide-card">
+    <div class="install-guide-heading"><img src="https://cdn.simpleicons.org/android/3ddc84" alt="Android logo" onerror="this.style.display='none'"><h3>Install on Android</h3></div>
+    <p class="muted">Use Google Chrome on your Android phone.</p>
+    <ol style="padding-left:22px;display:grid;gap:10px;margin:12px 0 4px">
+      <li>Open the SCOTAP OTP website directly in <strong>Google Chrome</strong>.</li>
+      <li>Tap the <strong>three dots (⋮)</strong> at the top-right corner of Chrome.</li>
+      <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong> (the wording depends on your phone).</li>
+      <li>If asked, confirm by tapping <strong>Install</strong> or <strong>Add</strong>.</li>
+      <li>Find the SCOTAP OTP icon on your Home Screen or in your app list and open it.</li>
+    </ol>
+  </div>
 </section>
 
 </section>
@@ -1116,12 +1138,10 @@ function logoForService(name){
   ];
 
   const match = brands.find(x => x[0].test(n));
-
-  if (match) return { url: `https://cdn.simpleicons.org/${match[1]}/${match[2]}`, fallback: match[3] };
-
   const clean = n.replace(/[^a-z0-9]/g, "");
-
-  return { url: `https://cdn.simpleicons.org/${clean}/555555`, fallback: '<i data-lucide="smartphone" class="inline-icon"></i>' };
+  const initials = (name.trim().split(/\s+/).map(part=>part[0]).join("").slice(0,2) || "?").replace(/[&<>"']/g,"");
+  if (match) return { url: `https://cdn.simpleicons.org/${match[1]}/${match[2]}`, fallback: `<span class="scotap-service-logo-fallback" style="background:#${match[2]};color:${match[2]==='FFFC00'||match[2]==='F0B90B'?'#111':'#fff'}">${initials}</span>` };
+  return { url: clean ? `https://cdn.simpleicons.org/${clean}/555555` : "", fallback: `<span class="scotap-service-logo-fallback">${initials}</span>` };
 
 }
 
@@ -1526,8 +1546,21 @@ function applyCountryScope(){
   else {services=[];servicesCountry='';selectedService=null;updateSelectedService();$('service-list').replaceChildren();$('service-picker').classList.add('hidden');}
 }
 function updateSelectedService(){
-  const label=$('service-picker-toggle'),buy=$('purchase-selected-service');
+  const label=$('service-picker-toggle'),buy=$('purchase-selected-service'),icon=$('selected-service-logo');
   if(label)label.textContent=selectedService?getServiceName(selectedService):'Select Service';
+  if(icon){
+    icon.replaceChildren();
+    if(selectedService){
+      const brand=logoForService(getServiceName(selectedService));
+      const holder=document.createElement('span');holder.className='scotap-selected-service-logo';
+      if(brand.url){
+        const img=document.createElement('img');img.src=brand.url;img.alt=getServiceName(selectedService)+' logo';
+        img.onerror=()=>{holder.innerHTML=brand.fallback};holder.append(img);
+      }else holder.innerHTML=brand.fallback;
+      icon.append(holder);
+    }else icon.innerHTML='<i data-lucide="grid-2x2"></i>';
+    if(window.lucide&&typeof window.lucide.createIcons==='function')window.lucide.createIcons();
+  }
   if(buy)buy.disabled=!selectedService||!$('country-filter').value;
 }
 function renderServices(){
