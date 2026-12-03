@@ -295,6 +295,108 @@ html[data-theme="light"] .otp-message {
   margin-bottom: 2px;
 }
 
+
+/* ===== OTPSuite-style Services page ===== */
+.svc-select-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.svc-select-card label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.svc-select-card select,
+.svc-select-card input {
+  margin: 0;
+  background: var(--input);
+  border: 1px solid var(--secondary-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.svc-purchase-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.svc-purchase-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.svc-active-section {
+  margin-top: 22px;
+}
+.svc-active-section h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.svc-empty {
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.svc-empty .svc-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+.svc-empty .svc-empty-icon [data-lucide] {
+  width: 24px;
+  height: 24px;
+}
+.svc-features-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+.svc-feature-pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.svc-feature-pill .pill-icon {
+  display: block;
+  margin: 0 auto 6px;
+  color: var(--gold);
+}
+.svc-feature-pill .pill-icon [data-lucide] {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 500px) {
+  .svc-features-row { grid-template-columns: repeat(2, 1fr); }
+}
+
 </style>
 
 </head>
@@ -524,13 +626,61 @@ html[data-theme="light"] .otp-message {
 
 <section class="panel page-panel hidden" id="settings-page"><div class="section-heading"><h2><i data-lucide="settings" class="inline-icon"></i> Account settings</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Edit your account information, appearance, or password.</p><form id="profile-form" style="margin-top:16px"><h3 style="margin-bottom:10px"><i data-lucide="user-round" class="inline-icon"></i> Account Information</h3><label for="profile-full-name">Full name</label><input id="profile-full-name" type="text" maxlength="100" autocomplete="name" required placeholder="Your full name"><label for="profile-username">Username</label><input id="profile-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required placeholder="Your username"><label for="profile-email">Email address</label><input id="profile-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"><button class="primary full" id="profile-submit" type="submit">Save account information</button><div id="profile-message" class="message" aria-live="polite"></div></form><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><div class="settings-grid" style="margin-top:15px"><div><label for="settings-theme">Appearance</label><select id="settings-theme"><option value="dark"><i data-lucide="moon" class="inline-icon"></i> Dark mode</option><option value="light"><i data-lucide="sun" class="inline-icon"></i> Light mode</option></select></div><div><label>Support</label><button class="secondary full" type="button" data-page="tickets"><i data-lucide="message-circle" class="inline-icon"></i> Support Tickets</button></div></div><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><h2><i data-lucide="shield-check" class="inline-icon"></i> Change password</h2><form id="password-form"><label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Enter current password"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Enter new password again"><button class="primary full" id="password-submit" type="submit">Update password</button></form><div id="settings-message" class="message" aria-live="polite"></div></section>
 
-<section class="panel page-panel hidden" id="services-page"><div class="section-heading"><h2><i data-lucide="smartphone" class="inline-icon"></i> Available Services</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Choose a country to view supported apps and prices.</p>
+<section class="panel page-panel hidden" id="services-page">
+  <div class="section-heading">
+    <h2><i data-lucide="smartphone" class="inline-icon"></i> Available Services</h2>
+    <button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button>
+  </div>
+  <p class="muted">Choose a country and service, then purchase your number.</p>
 
-<!-- Active purchase shown immediately after Available Services header so no scrolling is needed -->
+  <!-- Active purchase shown at top so no scrolling is needed -->
+  <div id="purchase-area" class="hidden" style="margin:16px 0 8px"></div>
 
-<div id="purchase-area" class="hidden" style="margin:16px 0 8px"></div>
+  <div class="svc-select-card">
+    <label for="country-filter">Select Country</label>
+    <select id="country-filter"><option value="">Loading countries...</option></select>
+  </div>
 
-<div class="service-tools" style="margin-top:15px"><div><label for="country-filter">Choose country</label><select id="country-filter"><option value="">Loading countries...</option></select></div><div><label for="service-search">Search service</label><input id="service-search" type="search" placeholder="Search WhatsApp, Telegram..."></div></div><button class="secondary full" id="reload-services" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh countries and prices</button><div id="services-message" class="message" aria-live="polite">Log in to load available countries.</div><div id="service-list" class="service-list"></div></section>
+  <div class="svc-select-card">
+    <label for="service-select">Select Service</label>
+    <select id="service-select" disabled>
+      <option value="">Choose a country first</option>
+    </select>
+  </div>
+
+  <button class="primary svc-purchase-btn" id="purchase-number-btn" type="button" disabled>
+    <i data-lucide="shopping-cart" class="inline-icon"></i>
+    Purchase Number
+  </button>
+
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="secondary" id="reload-services" type="button" style="flex:1;min-width:140px">
+      <i data-lucide="refresh-cw" class="inline-icon"></i> Refresh
+    </button>
+  </div>
+
+  <div id="services-message" class="message" aria-live="polite">Log in to load available countries.</div>
+
+  <!-- Hidden list kept for compatibility; main flow uses the select -->
+  <div id="service-list" class="service-list" style="display:none"></div>
+
+  <div class="svc-active-section">
+    <h3>Active numbers</h3>
+    <p class="muted" style="font-size:13px;margin-bottom:6px">Codes appear here automatically after purchase.</p>
+    <div id="svc-active-empty" class="svc-empty">
+      <div class="svc-empty-icon"><i data-lucide="file-text"></i></div>
+      <strong style="color:var(--text)">No active numbers yet</strong>
+      <p style="margin-top:6px;font-size:13px">Numbers you buy show up here with their codes.</p>
+    </div>
+  </div>
+
+  <div class="svc-features-row">
+    <div class="svc-feature-pill"><span class="pill-icon"><i data-lucide="zap"></i></span>Instant Delivery</div>
+    <div class="svc-feature-pill"><span class="pill-icon"><i data-lucide="trending-up"></i></span>High Success</div>
+    <div class="svc-feature-pill"><span class="pill-icon"><i data-lucide="headset"></i></span>24/7 Support</div>
+    <div class="svc-feature-pill"><span class="pill-icon"><i data-lucide="shield-check"></i></span>Secure</div>
+  </div>
+</section>
 
 <section class="panel page-panel hidden" id="transactions-page"><div class="section-heading"><h2><i data-lucide="credit-card" class="inline-icon"></i> Transaction History</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Your deposits and number purchases.</p><div id="transactions-message" class="message"></div><div id="transactions-list"></div></section>
 
@@ -1098,6 +1248,9 @@ function clearActivePurchase(){
   if(key)try{localStorage.removeItem(key)}catch{}
   activePurchase=null;stopPolling();
   if(activePurchaseSyncInterval){clearInterval(activePurchaseSyncInterval);activePurchaseSyncInterval=null;}
+  const empty=$("svc-active-empty");
+  if(empty)empty.style.display="";
+  $("purchase-area")?.classList.add("hidden");
 }
 async function syncActivePurchaseAcrossDevices(){
   if(!token||!activePurchase?.id||document.visibilityState==="hidden")return;
@@ -1254,7 +1407,7 @@ async function restoreActivePurchase(){
 }
 function renderPurchaseUI(order){
   stopPolling();
-  const area=$("purchase-area");area.classList.remove("hidden");
+  const area=$("purchase-area");area.classList.remove("hidden");const emptyEl=$("svc-active-empty");if(emptyEl)emptyEl.style.display="none";
   const endAt=order.codeReceivedAt?Number(order.codeReceivedAt)+600000:Number(order.expiresAt);
   const remaining=Math.max(0,Math.floor((endAt-Date.now())/1000));
   const mins=Math.floor(remaining/60),secs=remaining%60;
@@ -1423,76 +1576,118 @@ async function pollSMS(orderId){
 }
 
 function renderServices(){
+  const sel = $("service-select");
+  const buyBtn = $("purchase-number-btn");
+  const list = $("service-list");
+  if (list) list.replaceChildren();
 
-  const list=$("service-list");list.replaceChildren();
+  const code = $("country-filter").value;
 
-  const code=$("country-filter").value,search=$("service-search").value.trim().toLowerCase();
+  if (!sel) return;
 
-  if(!code){showMessage("services-message","Choose a country to see its services and prices.");return}
+  // Reset service select
+  sel.innerHTML = "";
+  sel.disabled = true;
+  if (buyBtn) buyBtn.disabled = true;
 
-  if(servicesCountry!==code){showMessage("services-message","Loading services for the selected country...");return}
+  if (!code) {
+    sel.add(new Option("Choose a country first", ""));
+    showMessage("services-message", "Choose a country to see its services and prices.");
+    return;
+  }
 
-  const c=countries.find(x=>countryCode(x)===code),filtered=services.filter(s=>!search||getServiceName(s).toLowerCase().includes(search));
+  if (servicesCountry !== code) {
+    sel.add(new Option("Loading services...", ""));
+    showMessage("services-message", "Loading services for the selected country...");
+    return;
+  }
 
-  if(!filtered.length){showMessage("services-message","No services found for this search or country. Try refreshing.","error");return}
+  const filtered = services.slice(); // all services for the country
 
-  showMessage("services-message",`${filtered.length} service(s) available.`,"success");
+  if (!filtered.length) {
+    sel.add(new Option("No services available", ""));
+    showMessage("services-message", "No services found for this country. Try refreshing.", "error");
+    return;
+  }
 
-  filtered.forEach(service=>{
+  sel.disabled = false;
+  sel.add(new Option("Select a service...", ""));
 
-    const card=document.createElement("article");card.className="service-card";
+  filtered.forEach((service, idx) => {
+    const name = getServiceName(service);
+    const amount = getServicePrice(service);
+    const sell = amount === null ? null : amount + MARKUP_NAIRA;
+    const priceText = sell === null ? "Price unavailable" : naira(sell);
+    const opt = new Option(`${name}  —  ${priceText}`, String(idx));
+    opt.dataset.serviceId = service.service_id || service.service_name || "";
+    opt.dataset.serviceName = name;
+    opt.dataset.price = sell === null ? "" : String(sell);
+    sel.add(opt);
+  });
 
-    const logo=document.createElement("img");logo.className="service-logo";logo.alt="";logo.loading="lazy";
+  showMessage("services-message", `${filtered.length} service(s) available. Select one and tap Purchase.`, "success");
+  if (window.renderScotapIcons) window.renderScotapIcons($("services-page"));
+}
 
-    const brand=logoForService(getServiceName(service));logo.src=brand.url||"";
+async function purchaseSelectedService() {
+  const code = $("country-filter").value;
+  const sel = $("service-select");
+  const buyBtn = $("purchase-number-btn");
+  if (!code || !sel || sel.disabled || !sel.value) {
+    showMessage("services-message", "Please choose a country and a service first.", "error");
+    return;
+  }
+  const idx = Number(sel.value);
+  const service = services[idx];
+  if (!service) {
+    showMessage("services-message", "Invalid service selected.", "error");
+    return;
+  }
+  const name = getServiceName(service);
+  const amount = getServicePrice(service);
+  const sell = amount === null ? null : amount + MARKUP_NAIRA;
+  if (sell === null) {
+    showMessage("services-message", "Price unavailable for this service.", "error");
+    return;
+  }
+  if (!confirm(`Buy ${name} for ${naira(sell)}?`)) return;
 
-    logo.onerror=()=>{const fb=document.createElement("div");fb.className="service-logo";fb.style.display="grid";fb.style.placeItems="center";fb.style.fontSize="25px";fb.innerHTML=brand.fallback;logo.replaceWith(fb)};
+  if (buyBtn) buyBtn.disabled = true;
+  showMessage("services-message", "Buying number...");
 
-    if(!brand.url){const fb=document.createElement("div");fb.className="service-logo";fb.style.display="grid";fb.style.placeItems="center";fb.style.fontSize="25px";fb.innerHTML=brand.fallback;logo.replaceWith(fb)}
-
-    const info=document.createElement("div");info.className="service-info";
-
-    const name=document.createElement("h3");name.textContent=getServiceName(service);
-
-    const country=document.createElement("p");country.className="service-meta";country.innerHTML='<i data-lucide="globe" class="inline-icon"></i> '+(c?countryName(c):code);
-
-    const amount=getServicePrice(service),price=document.createElement("p");price.className="price";
-
-    const sell=amount===null?null:amount+MARKUP_NAIRA;price.textContent=sell===null?"Price unavailable":naira(sell);
-
-    const choose=document.createElement("button");choose.className="primary";choose.type="button";choose.textContent="Buy Number";
-
-    choose.addEventListener("click",async()=>{
-
-      if(!confirm(`Buy ${getServiceName(service)} for ${naira(sell)}?`))return;
-
-      choose.disabled=true;showMessage("services-message","Buying number...");
-
-      try{
-
-        const res=await api("/api/buy-number",{method:"POST",body:JSON.stringify({country:code,service:service.service_id||service.service_name})});
-
-        const o=res.order||{};
-
-        const purchasedAt=Date.now();
-        activePurchase={id:o.id,service:o.service,number:o.number,amount_naira:o.amount_naira,purchasedAt,cancelAvailableAt:purchasedAt+5*60*1000,expiresAt:purchasedAt+10*60*1000,code:null,codeReceivedAt:null};
-
-        saveActivePurchase();
-
-        renderPurchaseUI(activePurchase);
-
-        showMessage("services-message","Number purchased. Waiting for OTP...","success");
-
-        await refreshWallet();
-
-      }catch(err){showMessage("services-message",err.message,"error");choose.disabled=false}
-
+  try {
+    const res = await api("/api/buy-number", {
+      method: "POST",
+      body: JSON.stringify({
+        country: code,
+        service: service.service_id || service.service_name
+      })
     });
+    const o = res.order || {};
+    const purchasedAt = Date.now();
+    activePurchase = {
+      id: o.id,
+      service: o.service,
+      number: o.number,
+      amount_naira: o.amount_naira,
+      purchasedAt,
+      cancelAvailableAt: purchasedAt + 5 * 60 * 1000,
+      expiresAt: purchasedAt + 10 * 60 * 1000,
+      code: null,
+      codeReceivedAt: null
+    };
+    saveActivePurchase();
+    renderPurchaseUI(activePurchase);
+    showMessage("services-message", "Number purchased. Waiting for OTP...", "success");
+    await refreshWallet();
 
-    info.append(name,country,price,choose);card.append(logo,info);list.append(card)
-
-  })
-
+    // Hide empty state when purchase is active
+    const empty = $("svc-active-empty");
+    if (empty) empty.style.display = "none";
+  } catch (err) {
+    showMessage("services-message", err.message, "error");
+    if (buyBtn) buyBtn.disabled = false;
+  }
 }
 
 
@@ -1507,9 +1702,38 @@ async function loadMarkup() {
   }
 }
 
-async function loadServices(){if(!token)return; await loadMarkup();const b=$("reload-services");b.disabled=true;showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");renderCountries();const code=$("country-filter").value;if(!code){services=[];servicesCountry="";showMessage("services-message",`${countries.length} country/countries loaded. Choose a country to see services and prices.`,"success");return}showMessage("services-message","Loading services for "+code+"...");const query=new URLSearchParams({country:code}),sr=await api("/api/services?"+query.toString());services=getList(sr,["services","results","items"]);servicesCountry=code;renderServices();if(!services.length)showMessage("services-message","The API returned no services for "+code+". Check the provider's catalogue.","error")}catch(err){services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries or services: "+err.message,"error")}finally{b.disabled=false}}
+async function loadServices(){if(!token)return; await loadMarkup();const b=$("reload-services");b.disabled=true;showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");renderCountries();const code=$("country-filter").value;if(!code){services=[];servicesCountry="";showMessage("services-message",`${countries.length} country/countries loaded. Select a country, then a service.`,"success");return}showMessage("services-message","Loading services for "+code+"...");const query=new URLSearchParams({country:code}),sr=await api("/api/services?"+query.toString());services=getList(sr,["services","results","items"]);servicesCountry=code;renderServices();if(!services.length)showMessage("services-message","The API returned no services for "+code+". Check the provider's catalogue.","error")}catch(err){services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries or services: "+err.message,"error")}finally{b.disabled=false}}
 
-$("reload-services").addEventListener("click",loadServices);$("country-filter").addEventListener("change",()=>{services=[];servicesCountry="";$("service-list").replaceChildren();if($("country-filter").value)loadServices();else showMessage("services-message","Choose a country to load its services.")});$("service-search").addEventListener("input",renderServices);
+$("reload-services").addEventListener("click", loadServices);
+
+$("country-filter").addEventListener("change", () => {
+  services = [];
+  servicesCountry = "";
+  const sel = $("service-select");
+  const buyBtn = $("purchase-number-btn");
+  if (sel) {
+    sel.innerHTML = "";
+    sel.disabled = true;
+    sel.add(new Option("Loading...", ""));
+  }
+  if (buyBtn) buyBtn.disabled = true;
+  if ($("country-filter").value) {
+    loadServices();
+  } else {
+    if (sel) {
+      sel.innerHTML = "";
+      sel.add(new Option("Choose a country first", ""));
+    }
+    showMessage("services-message", "Choose a country to load its services.");
+  }
+});
+
+$("service-select")?.addEventListener("change", () => {
+  const buyBtn = $("purchase-number-btn");
+  if (buyBtn) buyBtn.disabled = !$("service-select").value;
+});
+
+$("purchase-number-btn")?.addEventListener("click", purchaseSelectedService);
 
 async function loadTransactions(){if(!token)return;showMessage("transactions-message","Loading...");try{const r=await api("/api/transactions");const list=r.transactions||[];const box=$("transactions-list");if(!list.length){box.innerHTML='<p class="muted">No transactions yet.</p>';showMessage("transactions-message","");return}box.innerHTML=`<table class="history-table"><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${list.map(t=>`<tr><td>${t.type==="deposit"?"Deposit":"Purchase"}</td><td>${money(t.amount_kobo)}</td><td>${t.status||""}</td><td>${t.created_at?new Date(t.created_at).toLocaleString():""}</td></tr>`).join("")}</tbody></table>`;showMessage("transactions-message","")}catch(e){showMessage("transactions-message",e.message,"error")}}
 
