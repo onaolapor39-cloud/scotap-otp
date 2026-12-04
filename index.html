@@ -321,7 +321,7 @@ html[data-theme="light"] .otp-message {
 }
 
 
-/* SCOTAP Services styling — uses SCOTAP gold/black theme */
+/* SCOTAP Services styling â uses SCOTAP gold/black theme */
 .scotap-services{width:100%;max-width:none;margin:0;padding:0 0 120px;background:transparent;border:0;border-radius:0;overflow:visible}
 
 
@@ -384,13 +384,6 @@ html[data-theme="dark"] .scotap-service-option strong{color:#eee}
 html[data-theme="dark"] .scotap-active-empty{border-color:#393d45}
 html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empty-icon{background:var(--secondary)}
 @media(max-width:600px){.scotap-select-card{min-height:88px;padding:14px 13px}.scotap-select-icon{width:56px;height:56px;flex-basis:56px}.scotap-select-copy select,.scotap-select-copy button{font-size:19px}.scotap-service-option{padding:12px 7px;font-size:15px}.scotap-benefits>div{font-size:10px;min-height:90px}.scotap-purchase-button{font-size:18px}.scotap-active-heading h2{font-size:20px}}
-
-
-/* SCOTAP transaction feed and receipt details */
-.tx-feed{display:flex;flex-direction:column;gap:12px;margin-top:14px}
-.tx-card{width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;color:var(--text);display:flex;flex-direction:column;gap:9px}
-.tx-card:active{transform:scale(.995)}.tx-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.tx-card-main{display:flex;align-items:center;gap:10px;min-width:0}.tx-icon{width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);display:grid;place-items:center;flex-shrink:0}.tx-title{font-weight:750}.tx-sub{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.tx-amount{font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}.tx-credit{color:#22a447}.tx-debit{color:#e35d5d}.tx-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}.tx-status{display:inline-flex;padding:4px 8px;border-radius:7px;font-size:10px;font-weight:800;background:#eee;color:#555}.tx-status.success{background:#e8f5e9;color:#1b7a37}.tx-status.pending{background:#fff4d6;color:#946200}.tx-status.cancelled{background:#fde8e8;color:#b42318}.tx-status.refunded{background:#e8eaff;color:#4b50a8}html[data-theme="dark"] .tx-status.success{background:#153b27;color:#75e3a0}html[data-theme="dark"] .tx-status.pending{background:#493811;color:#ffd66b}html[data-theme="dark"] .tx-status.cancelled{background:#4a2020;color:#ff9b9b}html[data-theme="dark"] .tx-status.refunded{background:#29294d;color:#b8baff}
-.tx-receipt{display:flex;flex-direction:column;gap:14px}.tx-receipt-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}.tx-receipt-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}.tx-receipt-row:last-child{border-bottom:0}.tx-receipt-row span:first-child{color:var(--muted)}.tx-copy{padding:4px 8px;min-width:auto;font-size:11px;margin-left:5px}.tx-id{overflow-wrap:anywhere;text-align:right}
 
 </style>
 
@@ -630,7 +623,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 <section class="panel page-panel hidden" id="settings-page"><div class="section-heading"><h2><i data-lucide="settings" class="inline-icon"></i> Account settings</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Edit your account information or password.</p><form id="profile-form" style="margin-top:16px"><h3 style="margin-bottom:10px"><i data-lucide="user-round" class="inline-icon"></i> Account Information</h3><label for="profile-full-name">Full name</label><input id="profile-full-name" type="text" maxlength="100" autocomplete="name" required placeholder="Your full name"><label for="profile-username">Username</label><input id="profile-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required placeholder="Your username"><label for="profile-email">Email address</label><input id="profile-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"><button class="primary full" id="profile-submit" type="submit">Save account information</button><div id="profile-message" class="message" aria-live="polite"></div></form><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><div class="settings-grid" style="margin-top:15px"><div><label>Support</label><button class="secondary full" type="button" data-page="tickets"><i data-lucide="message-circle" class="inline-icon"></i> Support Tickets</button></div></div><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><h2><i data-lucide="shield-check" class="inline-icon"></i> Change password</h2><form id="password-form"><label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Enter current password"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Enter new password again"><button class="primary full" id="password-submit" type="submit">Update password</button></form><div id="settings-message" class="message" aria-live="polite"></div></section>
 
 <section class="page-panel hidden scotap-services" id="services-page">
-  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon">🇺🇸</span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
+  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon">ðºð¸</span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
   <div class="scotap-select-card service-select-card" id="service-select-card" role="button" aria-label="Choose service"><span class="scotap-select-icon"><i data-lucide="grid-2x2"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
   <div class="scotap-service-picker hidden" id="service-picker"><div class="scotap-search-wrap"><i data-lucide="search"></i><input id="service-search" type="search" placeholder="Search services..."></div><div id="service-list" class="service-list"></div></div>
   <button class="scotap-purchase-button" id="purchase-selected-service" type="button" disabled><i data-lucide="shopping-cart"></i> Purchase Number <i data-lucide="chevron-right"></i></button>
@@ -643,11 +636,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 </section>
 
 <section class="panel page-panel hidden" id="transactions-page"><div class="section-heading"><h2><i data-lucide="credit-card" class="inline-icon"></i> Transaction History</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Your deposits and number purchases.</p><div id="transactions-message" class="message"></div><div id="transactions-list"></div></section>
-
-<section class="panel page-panel hidden" id="transaction-detail-page">
-  <div class="section-heading"><h2><i data-lucide="receipt-text" class="inline-icon"></i> Transaction Details</h2><button class="secondary small-button" type="button" id="transaction-detail-back">&#x2190; Back</button></div>
-  <div id="transaction-detail-content" class="tx-receipt"></div>
-</section>
 
 <section class="panel page-panel hidden" id="numbers-page"><div class="section-heading"><h2><i data-lucide="phone" class="inline-icon"></i> Number History</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Numbers you have purchased.</p><div id="numbers-message" class="message"></div><div id="numbers-list"></div></section>
 
@@ -665,7 +653,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   </div>
 </div>
 <div class="admin-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0" aria-label="Admin records">
-  <button class="secondary" type="button" data-page="admin-all-transactions" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="receipt-text" class="inline-icon"></i><span><strong>All Transaction History</strong><small class="muted" style="display:block">View deposits, purchases and refunds together</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
   <button class="secondary" type="button" data-page="admin-orders" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="shopping-bag" class="inline-icon"></i><span><strong>All Number Purchases</strong><small class="muted" style="display:block">View every user's number orders</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
   <button class="secondary" type="button" data-page="admin-deposits" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="wallet" class="inline-icon"></i><span><strong>All Wallet Funding</strong><small class="muted" style="display:block">View every user's wallet deposits</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
   <button class="secondary" type="button" data-page="admin-credit-wallet" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="wallet" class="inline-icon"></i><span><strong>Credit Wallet</strong><small class="muted" style="display:block">Add funds to a user's wallet</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
@@ -715,7 +702,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
     <div class="composer-actions">
       <label class="attach-button" for="ticket-reply-files"><i data-lucide="paperclip" class="inline-icon"></i> Attach</label>
       <input id="ticket-reply-files" type="file" accept="image/*,application/pdf" multiple>
-      <span class="muted composer-hint">Up to 4 files Â· 5MB each</span>
+      <span class="muted composer-hint">Up to 4 files ÃÂ· 5MB each</span>
       <button class="primary" id="ticket-reply-btn" type="button" aria-label="Send reply">&#10148;</button>
     </div>
   </div>
@@ -732,14 +719,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   <button class="secondary" id="admin-tickets-refresh" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh</button>
   <div id="admin-tickets-message" class="message"></div>
   <div id="admin-tickets-list"></div>
-</section>
-
-<section class="panel page-panel hidden" id="admin-all-transactions-page">
-  <div class="section-heading"><h2><i data-lucide="receipt-text" class="inline-icon"></i> All Transaction History</h2><button class="secondary small-button" type="button" data-page="admin">&#x2190; Back</button></div>
-  <p class="muted">All users' wallet deposits, number purchases and available refunds in one chronological feed.</p>
-  <input id="admin-all-transactions-search" type="search" placeholder="Search username, service, number or reference..." style="margin-bottom:10px">
-  <button class="secondary" id="admin-all-transactions-refresh" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh</button>
-  <div id="admin-all-transactions-message" class="message"></div><div id="admin-all-transactions-list"></div>
 </section>
 
 <section class="panel page-panel hidden" id="admin-orders-page">
@@ -922,7 +901,7 @@ setInterval(sendActivityHeartbeat,30000);
 async function loadAdminStats(){const total=$("admin-total-users"),active=$("admin-active-users"),msg=$("admin-stats-message");if(!total||!active)return;msg.textContent="Loading user counts...";try{const r=await api("/api/admin/stats");total.textContent=Number(r.total_registered_users||0).toLocaleString();active.textContent=Number(r.currently_using_website||0).toLocaleString();msg.textContent=""}catch(e){msg.textContent=e.message;msg.className="message error"}}
 
 
-function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-all-transactions":"admin-all-transactions-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="admin-all-transactions"&&token)loadAdminAllTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
+function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
 if(page==="admin"&&token){loadCurrentMarkupForAdmin();loadAdminStats();}if(page==="admin-orders"&&token)loadAdminOrders();if(page==="admin-deposits"&&token)loadAdminDeposits();if(page==="admin-credit-wallet"&&token)loadWalletAdjustmentHistory("credit");if(page==="admin-debit-wallet"&&token)loadWalletAdjustmentHistory("debit");window.scrollTo({top:0,behavior:"smooth"})}
 
 function saveToken(t){token=t;try{if(t)localStorage.setItem("scotap_token",t);else localStorage.removeItem("scotap_token")}catch{}}
@@ -961,7 +940,7 @@ function applyBalanceVisibility(){
 
     const btn=$("toggle-balance");
 
-    if(btn){btn.innerHTML='<i data-lucide="eye" class="inline-icon"></i> Show';btn.title="Show balance";if(window.renderScotapIcons)window.renderScotapIcons(btn);}
+    if(btn){btn.innerHTML='<i data-lucide="eye" class="inline-icon"></i> Show';btn.title="Show balance";}
 
   }else{
 
@@ -969,7 +948,7 @@ function applyBalanceVisibility(){
 
     const btn=$("toggle-balance");
 
-    if(btn){btn.innerHTML='<i data-lucide="eye-off" class="inline-icon"></i> Hide';btn.title="Hide balance";if(window.renderScotapIcons)window.renderScotapIcons(btn);}
+    if(btn){btn.innerHTML='<i data-lucide="eye-off" class="inline-icon"></i> Hide';btn.title="Hide balance";}
 
   }
 
@@ -1001,7 +980,7 @@ $("menu-toggle").addEventListener("click",()=>{showPage("menu");});
 
 let adminCreditTarget=null, adminDebitTarget=null;
 function escapeAdminText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));}
-function renderWalletTarget(kind,user){const target=kind==="credit"?"admin-credit":"admin-debit";const box=$(target+"-user");box.classList.remove("hidden");box.innerHTML=`<strong>${escapeAdminText(user.full_name||user.username||"User")}</strong><div class="muted">@${escapeAdminText(user.username)} Â· ${escapeAdminText(user.email)}</div><div style="margin-top:8px">Current wallet: <strong>${money(user.balance_kobo)}</strong></div>`;$(target+"-form").classList.remove("hidden");if(kind==="credit")adminCreditTarget=user;else adminDebitTarget=user;}
+function renderWalletTarget(kind,user){const target=kind==="credit"?"admin-credit":"admin-debit";const box=$(target+"-user");box.classList.remove("hidden");box.innerHTML=`<strong>${escapeAdminText(user.full_name||user.username||"User")}</strong><div class="muted">@${escapeAdminText(user.username)} ÃÂ· ${escapeAdminText(user.email)}</div><div style="margin-top:8px">Current wallet: <strong>${money(user.balance_kobo)}</strong></div>`;$(target+"-form").classList.remove("hidden");if(kind==="credit")adminCreditTarget=user;else adminDebitTarget=user;}
 async function searchWalletTarget(kind){const prefix=kind==="credit"?"admin-credit":"admin-debit";const form=$(prefix+"-search-form");form.addEventListener("submit",async e=>{e.preventDefault();const msg=$(prefix+"-message");const q=$(prefix+"-search").value.trim();$(prefix+"-form").classList.add("hidden");$(prefix+"-user").classList.add("hidden");if(kind==="credit")adminCreditTarget=null;else adminDebitTarget=null;showMessage(prefix+"-message","Searching for user...");try{const r=await api("/api/admin/search-user",{method:"POST",body:JSON.stringify({query:q})});renderWalletTarget(kind,r.user);showMessage(prefix+"-message","User found. Check the account and balance before proceeding.","success");}catch(err){showMessage(prefix+"-message",err.message,"error");}});}
 searchWalletTarget("credit");searchWalletTarget("debit");
 async function loadWalletAdjustmentHistory(kind){const id=kind==="credit"?"admin-credit-history":"admin-debit-history";const box=$(id);if(!box)return;box.innerHTML="<p class='muted'>Loading adjustment history...</p>";try{const r=await api("/api/admin/wallet-adjustments?type="+kind);const rows=r.items||[];if(!rows.length){box.innerHTML="<p class='muted'>No wallet adjustments recorded yet.</p>";return;}box.innerHTML=`<table class="history-table"><thead><tr><th>User</th><th>Amount</th><th>Reason</th><th>Admin</th><th>Date</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${escapeAdminText(x.username||x.email||x.user_id)}</td><td>${kind==="credit"?"+":"-"}${money(x.amount_kobo)}</td><td>${escapeAdminText(x.reason)}</td><td>${escapeAdminText(x.admin_email)}</td><td>${escapeAdminText(new Date(x.created_at).toLocaleString())}</td></tr>`).join("")}</tbody></table>`;}catch(e){box.innerHTML=`<p class='message error'>${escapeAdminText(e.message)}</p>`;}}
@@ -1623,18 +1602,7 @@ async function loadServices(){if(!token)return;await loadMarkup();showMessage("s
 $("country-filter").addEventListener("change",loadServicesForSelectedCountry);
 $("service-search").addEventListener("input",renderServices);
 
-let scotapTransactionItems=[];
-let scotapTransactionReturnPage="transactions";
-function txStatus(status){const v=String(status||"Pending").toLowerCase();if(v.includes("refund"))return {label:"Refunded",cls:"refunded"};if(v.includes("cancel")||v.includes("fail")||v.includes("expire"))return {label:status||"Cancelled",cls:"cancelled"};if(v.includes("success")||v.includes("complete")||v.includes("paid")||v.includes("received")||v==="done")return {label:status||"Successful",cls:"success"};return {label:status||"Pending",cls:"pending"}}
-function txIsCredit(t){const type=String(t.type||"").toLowerCase();return type.includes("deposit")||type.includes("fund")||type.includes("refund")||type.includes("credit")}
-function txTitle(t){const type=String(t.type||"").toLowerCase();if(type.includes("refund"))return "Refund";if(type.includes("deposit")||type.includes("fund"))return "Wallet Funding";if(type.includes("purchase")||type.includes("order"))return "Number Purchase";return t.service||"Transaction"}
-function txAmount(t){return money(Math.abs(Number(t.amount_kobo??t.amount??0)))}
-function txDate(t){const d=t.created_at||t.createdAt||t.date||t.created;return d?new Date(d).toLocaleString():"Date unavailable"}
-function renderTransactionFeed(box,list,admin=false){const esc=typeof escapeHtml==="function"?escapeHtml:s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));if(!list.length){box.innerHTML='<p class="muted">No transactions found.</p>';return}box.innerHTML='<div class="tx-feed">'+list.map((t,i)=>{const credit=txIsCredit(t),st=txStatus(t.status),title=txTitle(t),ref=t.reference||t.reference_id||t.transaction_id||t.id||"",extra=[t.service,t.phone_number].filter(Boolean).join(" · ");const user=admin?[t.username,t.email].filter(Boolean).join(" · "):"";return `<button type="button" class="tx-card" data-tx-index="${i}" data-tx-admin="${admin?"1":"0"}"><div class="tx-card-top"><div class="tx-card-main"><span class="tx-icon"><i data-lucide="${credit?"wallet":"smartphone"}"></i></span><span><span class="tx-title">${esc(title)}</span><span class="tx-sub">${esc(user||extra||ref||"Transaction record")}</span></span></div><span class="tx-amount ${credit?"tx-credit":"tx-debit"}">${credit?"+":"−"}${txAmount(t)}</span></div><div class="tx-card-bottom"><span class="tx-status ${st.cls}">${esc(st.label)}</span><span>${esc(txDate(t))}</span></div></button>`}).join('')+'</div>';if(window.renderScotapIcons)window.renderScotapIcons(box)}
-async function loadTransactions(){if(!token)return;showMessage("transactions-message","Loading...");try{const r=await api("/api/transactions");scotapTransactionItems=Array.isArray(r.transactions)?r.transactions:[];scotapTransactionItems.sort((a,b)=>new Date(b.created_at||b.createdAt||0)-new Date(a.created_at||a.createdAt||0));renderTransactionFeed($("transactions-list"),scotapTransactionItems);showMessage("transactions-message","")}catch(e){showMessage("transactions-message",e.message,"error")}}
-function openTransactionDetail(t,returnPage="transactions"){scotapTransactionReturnPage=returnPage;const esc=typeof escapeHtml==="function"?escapeHtml:s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const st=txStatus(t.status),credit=txIsCredit(t),amount=Math.abs(Number(t.amount_kobo??t.amount??0)),fee=Math.abs(Number(t.fee_kobo??t.transaction_fee_kobo??t.fee??0)),total=Number(t.total_kobo??t.total_amount_kobo??amount+fee),id=t.transaction_id||t.reference||t.reference_id||t.id||"Unavailable",method=t.payment_method||t.paymentMethod||t.channel||t.provider||"Not provided",service=t.service||t.description||txTitle(t),phone=t.phone_number||t.number||"Not applicable",code=t.sms_code||t.otp_code||t.code||"Not available",date=txDate(t);const row=(label,value,copy=false)=>`<div class="tx-receipt-row"><span>${label}</span><strong class="tx-id">${esc(value||"Not provided")}${copy&&value?` <button class="secondary tx-copy" type="button" data-copy-value="${esc(value)}">Copy</button>`:""}</strong></div>`;$("transaction-detail-content").innerHTML=`<div class="tx-receipt-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><strong>${esc(txTitle(t))}</strong><span class="tx-status ${st.cls}">${esc(st.label)}</span></div><div style="font-size:30px;font-weight:850;margin:14px 0" class="${credit?"tx-credit":"tx-debit"}">${credit?"+":"−"}${money(amount)}</div>${row("Transaction ID",id,true)}</div><div class="tx-receipt-card"><h3>Summary</h3>${row("Method / Service",service)}${row("Phone Number",phone,phone!=="Not applicable")}${row("Received OTP Code",code,code!=="Not available")}${row("Amount",money(amount))}${row("Payment Method",method)}${row("Date & Time",date)}</div><div class="tx-receipt-card"><h3>Payment Breakdown</h3>${row("Amount",money(amount))}${fee?row("Transaction Fee",money(fee)):""}${row(credit?"Total Credited":"Total Debited",money(total))}</div>`;showPage("transaction-detail");if(window.renderScotapIcons)window.renderScotapIcons($("transaction-detail-content"))}
-$("transaction-detail-back")?.addEventListener("click",()=>showPage(scotapTransactionReturnPage));
-document.addEventListener("click",e=>{const copy=e.target.closest("[data-copy-value]");if(copy){const value=copy.getAttribute("data-copy-value");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>{copy.textContent="Copied"}).catch(()=>{});else{const area=document.createElement("textarea");area.value=value;document.body.appendChild(area);area.select();try{document.execCommand("copy");copy.textContent="Copied"}catch{}area.remove()}return}const card=e.target.closest("[data-tx-index]");if(card){const source=card.dataset.txAdmin==="1"?scotapAdminTransactionItems:scotapTransactionItems;const item=source[Number(card.dataset.txIndex)];if(item)openTransactionDetail(item,card.dataset.txAdmin==="1"?"admin-all-transactions":"transactions")}});
+async function loadTransactions(){if(!token)return;showMessage("transactions-message","Loading...");try{const r=await api("/api/transactions");const list=r.transactions||[];const box=$("transactions-list");if(!list.length){box.innerHTML='<p class="muted">No transactions yet.</p>';showMessage("transactions-message","");return}box.innerHTML=`<table class="history-table"><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${list.map(t=>`<tr><td>${t.type==="deposit"?"Deposit":"Purchase"}</td><td>${money(t.amount_kobo)}</td><td>${t.status||""}</td><td>${t.created_at?new Date(t.created_at).toLocaleString():""}</td></tr>`).join("")}</tbody></table>`;showMessage("transactions-message","")}catch(e){showMessage("transactions-message",e.message,"error")}}
 
 async function loadNumbers(){
   if(!token)return;
@@ -1652,8 +1620,8 @@ async function loadNumbers(){
     box.innerHTML=`<div class="number-feed">${list.map(o=>{
       const serviceName=o.service||"Service";
       const logo=logoForService(serviceName);
-      const phone=o.phone_number||"—";
-      const codeText=o.sms_code||"—";
+      const phone=o.phone_number||"â";
+      const codeText=o.sms_code||"â";
       const amount=money(o.amount_kobo);
       const status=(o.status||"").toLowerCase();
       const statusClass=status.includes("receiv")||status==="completed"||status==="success"||status==="done"?"received":status.includes("cancel")||status.includes("fail")||status.includes("expir")?"cancelled":"pending";
@@ -2256,7 +2224,7 @@ async function loadTickets() {
           <strong>${escapeHtml(t.subject)}</strong>
           <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
         </div>
-        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} Â· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} Â· ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} ÃÂ· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} ÃÂ· ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
         <div class="ticket-waiting ${waiting === "Awaiting your reply" ? "waiting-user" : waiting === "Awaiting support" ? "waiting-support" : waiting === "Closed" ? "waiting-closed" : "waiting-admin"}">${escapeHtml(waiting)}</div>
       </div>`).join("");
     box.querySelectorAll(".ticket-item").forEach(el => {
@@ -2317,9 +2285,9 @@ async function openTicket(id, silentRefresh = false) {
     $("ticket-view-title").textContent = t.subject || "Support Ticket";
     const ticketNumber = formatTicketNumber(t.ticket_number || t.id);
     $("ticket-meta").innerHTML = `
-      <strong>${escapeHtml(ticketNumber)}</strong> Â· <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
-      Â· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"}
-      Â· Created ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}
+      <strong>${escapeHtml(ticketNumber)}</strong> ÃÂ· <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
+      ÃÂ· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"}
+      ÃÂ· Created ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}
       ${t.close_reason ? `<br><strong>Close reason:</strong> ${escapeHtml(t.close_reason)}` : ""}
       ${isAdminUser && t.username ? `<br>Customer: ${escapeHtml(t.username)} (${escapeHtml(t.email || "")})` : ""}
     `;
@@ -2340,7 +2308,7 @@ async function openTicket(id, silentRefresh = false) {
       const fs = (filesByMsg[m.id] || []).map(f =>
         `<a href="#" class="ticket-file-link" data-id="${f.id}">${escapeHtml(f.filename)}</a>`
       ).join("");
-      return `<div class="chat-msg ${role} ${outgoing ? "outgoing" : "incoming"}"><div class="meta">${escapeHtml(who)} Â· ${m.created_at ? new Date(m.created_at).toLocaleString() : ""}</div>
+      return `<div class="chat-msg ${role} ${outgoing ? "outgoing" : "incoming"}"><div class="meta">${escapeHtml(who)} ÃÂ· ${m.created_at ? new Date(m.created_at).toLocaleString() : ""}</div>
         <div>${escapeHtml(m.message || "").replace(/\n/g, "<br>")}</div>
         ${fs ? `<div class="chat-files">${fs}</div>` : ""}</div>`;
     }).join("");
@@ -2460,7 +2428,7 @@ async function loadAdminTickets(status) {
           <strong>${escapeHtml(t.subject)}</strong>
           <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
         </div>
-        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} Â· ${escapeHtml(t.username || "")} Â· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} Â· ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} ÃÂ· ${escapeHtml(t.username || "")} ÃÂ· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} ÃÂ· ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
         <div class="ticket-waiting ${waiting === "Awaiting your reply" ? "waiting-user" : waiting === "Awaiting customer reply" ? "waiting-support" : waiting === "Closed" ? "waiting-closed" : "waiting-admin"}">${escapeHtml(waiting)}</div>
         ${t.status === "open" ? `<button class="secondary small-button close-ticket-btn" data-id="${t.id}" style="margin-top:8px">Close Ticket</button>` : (t.close_reason ? `<div class="muted" style="font-size:12px">Reason: ${escapeHtml(t.close_reason)}</div>` : "")}
       </div>`).join("");
@@ -2498,11 +2466,6 @@ $("admin-tickets-closed-tab")?.addEventListener("click", () => loadAdminTickets(
 $("admin-tickets-refresh")?.addEventListener("click", () => loadAdminTickets(adminTicketsStatus));
 $("admin-tickets-search")?.addEventListener("keydown", e => { if (e.key === "Enter") loadAdminTickets(adminTicketsStatus); });
 
-
-let scotapAdminTransactionItems=[];
-async function loadAdminAllTransactions(){showMessage("admin-all-transactions-message","Loading...");try{const [ordersResult,depositsResult]=await Promise.all([api("/api/admin/all-orders"),api("/api/admin/all-deposits")]);const orders=(ordersResult.orders||[]).map(o=>({...o,type:"purchase",transaction_id:o.transaction_id||o.id}));const deposits=(depositsResult.deposits||[]).map(d=>({...d,type:"deposit",transaction_id:d.reference||d.id}));scotapAdminTransactionItems=[...orders,...deposits].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));const q=($("admin-all-transactions-search")?.value||"").trim().toLowerCase();const filtered=q?scotapAdminTransactionItems.filter(t=>[t.username,t.email,t.service,t.phone_number,t.reference,t.id].some(v=>String(v||"").toLowerCase().includes(q))):scotapAdminTransactionItems;renderTransactionFeed($("admin-all-transactions-list"),filtered,true);/* Preserve index mapping for detail taps after search. */if(q){const box=$("admin-all-transactions-list");box.querySelectorAll("[data-tx-index]").forEach((el,i)=>{const item=filtered[i];el.dataset.txIndex=String(scotapAdminTransactionItems.indexOf(item))})}showMessage("admin-all-transactions-message",`${filtered.length} record(s)`)}catch(e){showMessage("admin-all-transactions-message",e.message,"error")}}
-$("admin-all-transactions-refresh")?.addEventListener("click",loadAdminAllTransactions);$("admin-all-transactions-search")?.addEventListener("keydown",e=>{if(e.key==="Enter")loadAdminAllTransactions()});
-
 // Admin all orders
 async function loadAdminOrders() {
   showMessage("admin-orders-message", "Loading...");
@@ -2522,8 +2485,8 @@ async function loadAdminOrders() {
     box.innerHTML = `<div class="number-feed">${list.map(o => {
       const serviceName = o.service || "Service";
       const logo = logoForService(serviceName);
-      const phone = o.phone_number || "—";
-      const codeText = o.sms_code || "—";
+      const phone = o.phone_number || "â";
+      const codeText = o.sms_code || "â";
       const amount = money(o.amount_kobo);
       const status = (o.status || "").toLowerCase();
       const statusClass = status.includes("receiv") || status === "completed" || status === "success" || status === "done"
@@ -2533,7 +2496,7 @@ async function loadAdminOrders() {
           : "pending";
       const statusLabel = statusClass === "received" ? "Received" : (o.status || "Pending");
       const date = o.created_at ? new Date(o.created_at).toLocaleString() : "";
-      const userLine = `${o.username || "Unknown"}${o.email ? " · " + o.email : ""}`;
+      const userLine = `${o.username || "Unknown"}${o.email ? " Â· " + o.email : ""}`;
 
       return `<div class="otp-card">
           <div class="otp-admin-user">${esc(userLine)}</div>
@@ -2578,28 +2541,16 @@ async function loadAdminDeposits() {
       showMessage("admin-deposits-message", "");
       return;
     }
-    box.innerHTML = `<div class="number-feed">${list.map(d => {
-      const status = String(d.status || "Pending");
-      const statusLower = status.toLowerCase();
-      const statusClass = statusLower.includes("success") || statusLower.includes("complete") || statusLower.includes("paid")
-        ? "received"
-        : statusLower.includes("fail") || statusLower.includes("cancel") || statusLower.includes("revers")
-          ? "cancelled" : "pending";
-      const date = d.created_at ? new Date(d.created_at).toLocaleString() : "";
-      return `<div class="otp-card">
-        <div class="otp-admin-user">${escapeHtml(d.username || "Unknown")}${d.email ? " · " + escapeHtml(d.email) : ""}</div>
-        <div class="otp-card-header">
-          <div class="otp-service">
-            <div class="otp-service-logo" style="display:grid;place-items:center;color:#333"><i data-lucide="wallet"></i></div>
-            <div><div class="otp-service-name">Wallet Funding <span class="otp-badge">DEPOSIT</span></div><div class="otp-phone">${d.id ? "Ref: " + escapeHtml(d.id) : "Wallet deposit"}</div></div>
-          </div>
-          <div class="otp-amount">${money(d.amount_kobo)}</div>
-        </div>
-        <div class="otp-meta"><span class="otp-status ${statusClass}">${escapeHtml(status)}</span><span>${escapeHtml(date)}</span></div>
-      </div>`;
-    }).join("")}</div>`;
+    box.innerHTML = `<table class="history-table"><thead><tr>
+      <th>User</th><th>Amount</th><th>Status</th><th>Reference</th><th>Date</th>
+    </tr></thead><tbody>${list.map(d => `<tr>
+      <td>${escapeHtml(d.username || "")}<br><span class="muted" style="font-size:11px">${escapeHtml(d.email || "")}</span></td>
+      <td>${money(d.amount_kobo)}</td>
+      <td>${escapeHtml(d.status || "")}</td>
+      <td style="font-size:11px;word-break:break-all">${escapeHtml(d.id || "")}</td>
+      <td>${d.created_at ? new Date(d.created_at).toLocaleString() : ""}</td>
+    </tr>`).join("")}</tbody></table>`;
     showMessage("admin-deposits-message", `${list.length} record(s)`);
-    if (window.renderScotapIcons) window.renderScotapIcons(box);
   } catch (e) {
     showMessage("admin-deposits-message", e.message, "error");
   }
