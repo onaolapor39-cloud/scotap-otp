@@ -940,7 +940,7 @@ function applyBalanceVisibility(){
 
     const btn=$("toggle-balance");
 
-    if(btn){btn.innerHTML='<i data-lucide="eye" class="inline-icon"></i> Show';btn.title="Show balance";}
+    if(btn){btn.innerHTML='<i data-lucide="eye" class="inline-icon"></i> Show';btn.title="Show balance";if(window.renderScotapIcons)window.renderScotapIcons(btn);}
 
   }else{
 
@@ -948,7 +948,7 @@ function applyBalanceVisibility(){
 
     const btn=$("toggle-balance");
 
-    if(btn){btn.innerHTML='<i data-lucide="eye-off" class="inline-icon"></i> Hide';btn.title="Hide balance";}
+    if(btn){btn.innerHTML='<i data-lucide="eye-off" class="inline-icon"></i> Hide';btn.title="Hide balance";if(window.renderScotapIcons)window.renderScotapIcons(btn);}
 
   }
 
@@ -1602,7 +1602,40 @@ async function loadServices(){if(!token)return;await loadMarkup();showMessage("s
 $("country-filter").addEventListener("change",loadServicesForSelectedCountry);
 $("service-search").addEventListener("input",renderServices);
 
-async function loadTransactions(){if(!token)return;showMessage("transactions-message","Loading...");try{const r=await api("/api/transactions");const list=r.transactions||[];const box=$("transactions-list");if(!list.length){box.innerHTML='<p class="muted">No transactions yet.</p>';showMessage("transactions-message","");return}box.innerHTML=`<table class="history-table"><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${list.map(t=>`<tr><td>${t.type==="deposit"?"Deposit":"Purchase"}</td><td>${money(t.amount_kobo)}</td><td>${t.status||""}</td><td>${t.created_at?new Date(t.created_at).toLocaleString():""}</td></tr>`).join("")}</tbody></table>`;showMessage("transactions-message","")}catch(e){showMessage("transactions-message",e.message,"error")}}
+async function loadTransactions(){
+  if(!token)return;
+  showMessage("transactions-message","Loading...");
+  try{
+    const r=await api("/api/transactions");
+    const list=r.transactions||[];
+    const box=$("transactions-list");
+    if(!list.length){box.innerHTML='<p class="muted">No transactions yet.</p>';showMessage("transactions-message","");return}
+    const esc=typeof escapeHtml==="function"?escapeHtml:s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    box.innerHTML=`<div class="number-feed">${list.map(t=>{
+      const type=String(t.type||"").toLowerCase();
+      const isDeposit=type==="deposit"||type==="wallet_funding"||type==="wallet funding";
+      const title=isDeposit?"Wallet Funding":"Number Purchase";
+      const icon=isDeposit?"wallet":"smartphone";
+      const status=String(t.status||"Pending");
+      const statusLower=status.toLowerCase();
+      const statusClass=statusLower.includes("success")||statusLower.includes("complete")||statusLower.includes("paid")||statusLower.includes("received")?"received":statusLower.includes("fail")||statusLower.includes("cancel")||statusLower.includes("revers")?"cancelled":"pending";
+      const date=t.created_at?new Date(t.created_at).toLocaleString():"";
+      const reference=t.reference||t.reference_id||t.id||"";
+      return `<div class="otp-card">
+        <div class="otp-card-header">
+          <div class="otp-service">
+            <div class="otp-service-logo" style="display:grid;place-items:center;color:#333"><i data-lucide="${icon}"></i></div>
+            <div><div class="otp-service-name">${title}<span class="otp-badge">${isDeposit?"DEPOSIT":"PURCHASE"}</span></div><div class="otp-phone">${reference?`Ref: ${esc(reference)}`:"Transaction record"}</div></div>
+          </div>
+          <div class="otp-amount">${money(t.amount_kobo)}</div>
+        </div>
+        <div class="otp-meta"><span class="otp-status ${statusClass}">${esc(status)}</span><span>${esc(date)}</span></div>
+      </div>`;
+    }).join("")}</div>`;
+    showMessage("transactions-message","");
+    if(window.renderScotapIcons)window.renderScotapIcons(box);
+  }catch(e){showMessage("transactions-message",e.message,"error")}
+}
 
 async function loadNumbers(){
   if(!token)return;
@@ -2541,16 +2574,28 @@ async function loadAdminDeposits() {
       showMessage("admin-deposits-message", "");
       return;
     }
-    box.innerHTML = `<table class="history-table"><thead><tr>
-      <th>User</th><th>Amount</th><th>Status</th><th>Reference</th><th>Date</th>
-    </tr></thead><tbody>${list.map(d => `<tr>
-      <td>${escapeHtml(d.username || "")}<br><span class="muted" style="font-size:11px">${escapeHtml(d.email || "")}</span></td>
-      <td>${money(d.amount_kobo)}</td>
-      <td>${escapeHtml(d.status || "")}</td>
-      <td style="font-size:11px;word-break:break-all">${escapeHtml(d.id || "")}</td>
-      <td>${d.created_at ? new Date(d.created_at).toLocaleString() : ""}</td>
-    </tr>`).join("")}</tbody></table>`;
+    box.innerHTML = `<div class="number-feed">${list.map(d => {
+      const status = String(d.status || "Pending");
+      const statusLower = status.toLowerCase();
+      const statusClass = statusLower.includes("success") || statusLower.includes("complete") || statusLower.includes("paid")
+        ? "received"
+        : statusLower.includes("fail") || statusLower.includes("cancel") || statusLower.includes("revers")
+          ? "cancelled" : "pending";
+      const date = d.created_at ? new Date(d.created_at).toLocaleString() : "";
+      return `<div class="otp-card">
+        <div class="otp-admin-user">${escapeHtml(d.username || "Unknown")}${d.email ? " · " + escapeHtml(d.email) : ""}</div>
+        <div class="otp-card-header">
+          <div class="otp-service">
+            <div class="otp-service-logo" style="display:grid;place-items:center;color:#333"><i data-lucide="wallet"></i></div>
+            <div><div class="otp-service-name">Wallet Funding <span class="otp-badge">DEPOSIT</span></div><div class="otp-phone">${d.id ? "Ref: " + escapeHtml(d.id) : "Wallet deposit"}</div></div>
+          </div>
+          <div class="otp-amount">${money(d.amount_kobo)}</div>
+        </div>
+        <div class="otp-meta"><span class="otp-status ${statusClass}">${escapeHtml(status)}</span><span>${escapeHtml(date)}</span></div>
+      </div>`;
+    }).join("")}</div>`;
     showMessage("admin-deposits-message", `${list.length} record(s)`);
+    if (window.renderScotapIcons) window.renderScotapIcons(box);
   } catch (e) {
     showMessage("admin-deposits-message", e.message, "error");
   }
