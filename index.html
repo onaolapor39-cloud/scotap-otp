@@ -321,7 +321,7 @@ html[data-theme="light"] .otp-message {
 }
 
 
-/* SCOTAP Services styling â uses SCOTAP gold/black theme */
+/* SCOTAP Services styling — uses SCOTAP gold/black theme */
 .scotap-services{width:100%;max-width:none;margin:0;padding:0 0 120px;background:transparent;border:0;border-radius:0;overflow:visible}
 
 
@@ -395,15 +395,35 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   <div class="scotap-splash-name">SCOTAP <span>OTP</span></div>
   <div class="scotap-splash-caption">Premium OTP Services</div>
 </div>
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/lucide@0.468.0"></script>
 
 <script>
 (function(){
-  function renderScotapIcons(root=document){ if(window.lucide?.createIcons) window.lucide.createIcons({root, attrs:{"stroke-width":2}}); }
-  document.addEventListener("DOMContentLoaded",()=>renderScotapIcons());
-  const observer=new MutationObserver(records=>{for(const record of records){for(const node of record.addedNodes){if(node.nodeType===1)renderScotapIcons(node);}}});
-  observer.observe(document.documentElement,{childList:true,subtree:true});
-  window.renderScotapIcons=renderScotapIcons;
+  function renderScotapIcons(root=document){
+    if(window.lucide && typeof window.lucide.createIcons === "function"){
+      window.lucide.createIcons({root: root || document, attrs:{"stroke-width":"2"}});
+    }
+  }
+  function initIcons(){
+    renderScotapIcons();
+    // Retry a couple times in case the CDN script is still loading
+    setTimeout(renderScotapIcons, 300);
+    setTimeout(renderScotapIcons, 1000);
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", initIcons);
+  } else {
+    initIcons();
+  }
+  const observer = new MutationObserver(records => {
+    for(const record of records){
+      for(const node of record.addedNodes){
+        if(node.nodeType === 1) renderScotapIcons(node);
+      }
+    }
+  });
+  observer.observe(document.documentElement, {childList:true, subtree:true});
+  window.renderScotapIcons = renderScotapIcons;
 })();
 </script>
 
@@ -623,8 +643,8 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 <section class="panel page-panel hidden" id="settings-page"><div class="section-heading"><h2><i data-lucide="settings" class="inline-icon"></i> Account settings</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Edit your account information or password.</p><form id="profile-form" style="margin-top:16px"><h3 style="margin-bottom:10px"><i data-lucide="user-round" class="inline-icon"></i> Account Information</h3><label for="profile-full-name">Full name</label><input id="profile-full-name" type="text" maxlength="100" autocomplete="name" required placeholder="Your full name"><label for="profile-username">Username</label><input id="profile-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required placeholder="Your username"><label for="profile-email">Email address</label><input id="profile-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"><button class="primary full" id="profile-submit" type="submit">Save account information</button><div id="profile-message" class="message" aria-live="polite"></div></form><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><div class="settings-grid" style="margin-top:15px"><div><label>Support</label><button class="secondary full" type="button" data-page="tickets"><i data-lucide="message-circle" class="inline-icon"></i> Support Tickets</button></div></div><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><h2><i data-lucide="shield-check" class="inline-icon"></i> Change password</h2><form id="password-form"><label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Enter current password"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Enter new password again"><button class="primary full" id="password-submit" type="submit">Update password</button></form><div id="settings-message" class="message" aria-live="polite"></div></section>
 
 <section class="page-panel hidden scotap-services" id="services-page">
-  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon">ðºð¸</span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
-  <div class="scotap-select-card service-select-card" id="service-select-card" role="button" aria-label="Choose service"><span class="scotap-select-icon"><i data-lucide="grid-2x2"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
+  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon"><i data-lucide="globe"></i></span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
+  <div class="scotap-select-card service-select-card" id="service-select-card" role="button" aria-label="Choose service"><span class="scotap-select-icon"><i data-lucide="layout-grid"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
   <div class="scotap-service-picker hidden" id="service-picker"><div class="scotap-search-wrap"><i data-lucide="search"></i><input id="service-search" type="search" placeholder="Search services..."></div><div id="service-list" class="service-list"></div></div>
   <button class="scotap-purchase-button" id="purchase-selected-service" type="button" disabled><i data-lucide="shopping-cart"></i> Purchase Number <i data-lucide="chevron-right"></i></button>
   <div id="services-message" class="message" aria-live="polite">Log in to load available countries.</div>
@@ -702,7 +722,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
     <div class="composer-actions">
       <label class="attach-button" for="ticket-reply-files"><i data-lucide="paperclip" class="inline-icon"></i> Attach</label>
       <input id="ticket-reply-files" type="file" accept="image/*,application/pdf" multiple>
-      <span class="muted composer-hint">Up to 4 files ÃÂ· 5MB each</span>
+      <span class="muted composer-hint">Up to 4 files · 5MB each</span>
       <button class="primary" id="ticket-reply-btn" type="button" aria-label="Send reply">&#10148;</button>
     </div>
   </div>
@@ -980,7 +1000,7 @@ $("menu-toggle").addEventListener("click",()=>{showPage("menu");});
 
 let adminCreditTarget=null, adminDebitTarget=null;
 function escapeAdminText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));}
-function renderWalletTarget(kind,user){const target=kind==="credit"?"admin-credit":"admin-debit";const box=$(target+"-user");box.classList.remove("hidden");box.innerHTML=`<strong>${escapeAdminText(user.full_name||user.username||"User")}</strong><div class="muted">@${escapeAdminText(user.username)} ÃÂ· ${escapeAdminText(user.email)}</div><div style="margin-top:8px">Current wallet: <strong>${money(user.balance_kobo)}</strong></div>`;$(target+"-form").classList.remove("hidden");if(kind==="credit")adminCreditTarget=user;else adminDebitTarget=user;}
+function renderWalletTarget(kind,user){const target=kind==="credit"?"admin-credit":"admin-debit";const box=$(target+"-user");box.classList.remove("hidden");box.innerHTML=`<strong>${escapeAdminText(user.full_name||user.username||"User")}</strong><div class="muted">@${escapeAdminText(user.username)} · ${escapeAdminText(user.email)}</div><div style="margin-top:8px">Current wallet: <strong>${money(user.balance_kobo)}</strong></div>`;$(target+"-form").classList.remove("hidden");if(kind==="credit")adminCreditTarget=user;else adminDebitTarget=user;}
 async function searchWalletTarget(kind){const prefix=kind==="credit"?"admin-credit":"admin-debit";const form=$(prefix+"-search-form");form.addEventListener("submit",async e=>{e.preventDefault();const msg=$(prefix+"-message");const q=$(prefix+"-search").value.trim();$(prefix+"-form").classList.add("hidden");$(prefix+"-user").classList.add("hidden");if(kind==="credit")adminCreditTarget=null;else adminDebitTarget=null;showMessage(prefix+"-message","Searching for user...");try{const r=await api("/api/admin/search-user",{method:"POST",body:JSON.stringify({query:q})});renderWalletTarget(kind,r.user);showMessage(prefix+"-message","User found. Check the account and balance before proceeding.","success");}catch(err){showMessage(prefix+"-message",err.message,"error");}});}
 searchWalletTarget("credit");searchWalletTarget("debit");
 async function loadWalletAdjustmentHistory(kind){const id=kind==="credit"?"admin-credit-history":"admin-debit-history";const box=$(id);if(!box)return;box.innerHTML="<p class='muted'>Loading adjustment history...</p>";try{const r=await api("/api/admin/wallet-adjustments?type="+kind);const rows=r.items||[];if(!rows.length){box.innerHTML="<p class='muted'>No wallet adjustments recorded yet.</p>";return;}box.innerHTML=`<table class="history-table"><thead><tr><th>User</th><th>Amount</th><th>Reason</th><th>Admin</th><th>Date</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${escapeAdminText(x.username||x.email||x.user_id)}</td><td>${kind==="credit"?"+":"-"}${money(x.amount_kobo)}</td><td>${escapeAdminText(x.reason)}</td><td>${escapeAdminText(x.admin_email)}</td><td>${escapeAdminText(new Date(x.created_at).toLocaleString())}</td></tr>`).join("")}</tbody></table>`;}catch(e){box.innerHTML=`<p class='message error'>${escapeAdminText(e.message)}</p>`;}}
@@ -1620,8 +1640,8 @@ async function loadNumbers(){
     box.innerHTML=`<div class="number-feed">${list.map(o=>{
       const serviceName=o.service||"Service";
       const logo=logoForService(serviceName);
-      const phone=o.phone_number||"â";
-      const codeText=o.sms_code||"â";
+      const phone=o.phone_number||"—";
+      const codeText=o.sms_code||"—";
       const amount=money(o.amount_kobo);
       const status=(o.status||"").toLowerCase();
       const statusClass=status.includes("receiv")||status==="completed"||status==="success"||status==="done"?"received":status.includes("cancel")||status.includes("fail")||status.includes("expir")?"cancelled":"pending";
@@ -2224,7 +2244,7 @@ async function loadTickets() {
           <strong>${escapeHtml(t.subject)}</strong>
           <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
         </div>
-        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} ÃÂ· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} ÃÂ· ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} · ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} · ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
         <div class="ticket-waiting ${waiting === "Awaiting your reply" ? "waiting-user" : waiting === "Awaiting support" ? "waiting-support" : waiting === "Closed" ? "waiting-closed" : "waiting-admin"}">${escapeHtml(waiting)}</div>
       </div>`).join("");
     box.querySelectorAll(".ticket-item").forEach(el => {
@@ -2285,9 +2305,9 @@ async function openTicket(id, silentRefresh = false) {
     $("ticket-view-title").textContent = t.subject || "Support Ticket";
     const ticketNumber = formatTicketNumber(t.ticket_number || t.id);
     $("ticket-meta").innerHTML = `
-      <strong>${escapeHtml(ticketNumber)}</strong> ÃÂ· <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
-      ÃÂ· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"}
-      ÃÂ· Created ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}
+      <strong>${escapeHtml(ticketNumber)}</strong> · <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
+      · ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"}
+      · Created ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}
       ${t.close_reason ? `<br><strong>Close reason:</strong> ${escapeHtml(t.close_reason)}` : ""}
       ${isAdminUser && t.username ? `<br>Customer: ${escapeHtml(t.username)} (${escapeHtml(t.email || "")})` : ""}
     `;
@@ -2308,7 +2328,7 @@ async function openTicket(id, silentRefresh = false) {
       const fs = (filesByMsg[m.id] || []).map(f =>
         `<a href="#" class="ticket-file-link" data-id="${f.id}">${escapeHtml(f.filename)}</a>`
       ).join("");
-      return `<div class="chat-msg ${role} ${outgoing ? "outgoing" : "incoming"}"><div class="meta">${escapeHtml(who)} ÃÂ· ${m.created_at ? new Date(m.created_at).toLocaleString() : ""}</div>
+      return `<div class="chat-msg ${role} ${outgoing ? "outgoing" : "incoming"}"><div class="meta">${escapeHtml(who)} · ${m.created_at ? new Date(m.created_at).toLocaleString() : ""}</div>
         <div>${escapeHtml(m.message || "").replace(/\n/g, "<br>")}</div>
         ${fs ? `<div class="chat-files">${fs}</div>` : ""}</div>`;
     }).join("");
@@ -2428,7 +2448,7 @@ async function loadAdminTickets(status) {
           <strong>${escapeHtml(t.subject)}</strong>
           <span class="${t.status === "open" ? "status-open" : "status-closed"}">${t.status.toUpperCase()}</span>
         </div>
-        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} ÃÂ· ${escapeHtml(t.username || "")} ÃÂ· ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} ÃÂ· ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(formatTicketNumber(t.ticket_number || t.id))} · ${escapeHtml(t.username || "")} · ${t.category === "virtual_numbers" ? "Virtual Numbers" : "Wallet Funding"} · ${t.created_at ? new Date(t.created_at).toLocaleString() : ""}</div>
         <div class="ticket-waiting ${waiting === "Awaiting your reply" ? "waiting-user" : waiting === "Awaiting customer reply" ? "waiting-support" : waiting === "Closed" ? "waiting-closed" : "waiting-admin"}">${escapeHtml(waiting)}</div>
         ${t.status === "open" ? `<button class="secondary small-button close-ticket-btn" data-id="${t.id}" style="margin-top:8px">Close Ticket</button>` : (t.close_reason ? `<div class="muted" style="font-size:12px">Reason: ${escapeHtml(t.close_reason)}</div>` : "")}
       </div>`).join("");
@@ -2485,8 +2505,8 @@ async function loadAdminOrders() {
     box.innerHTML = `<div class="number-feed">${list.map(o => {
       const serviceName = o.service || "Service";
       const logo = logoForService(serviceName);
-      const phone = o.phone_number || "â";
-      const codeText = o.sms_code || "â";
+      const phone = o.phone_number || "—";
+      const codeText = o.sms_code || "—";
       const amount = money(o.amount_kobo);
       const status = (o.status || "").toLowerCase();
       const statusClass = status.includes("receiv") || status === "completed" || status === "success" || status === "done"
@@ -2496,7 +2516,7 @@ async function loadAdminOrders() {
           : "pending";
       const statusLabel = statusClass === "received" ? "Received" : (o.status || "Pending");
       const date = o.created_at ? new Date(o.created_at).toLocaleString() : "";
-      const userLine = `${o.username || "Unknown"}${o.email ? " Â· " + o.email : ""}`;
+      const userLine = `${o.username || "Unknown"}${o.email ? " · " + o.email : ""}`;
 
       return `<div class="otp-card">
           <div class="otp-admin-user">${esc(userLine)}</div>
