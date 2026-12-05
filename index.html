@@ -321,6 +321,61 @@ html[data-theme="light"] .otp-message {
 }
 
 
+
+/* ===== OTPSuite-style Transaction History ===== */
+.tx-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.tx-filter-btn{padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;background:var(--secondary);color:var(--text);border:1px solid var(--secondary-border)}
+.tx-filter-btn.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.tx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tx-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.tx-stat-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.tx-stat-value{font-size:16px;font-weight:800}
+.tx-stat-value.spent{color:#e65b5b}
+.tx-stat-value.funded{color:#22a447}
+.tx-feed{display:flex;flex-direction:column;gap:12px}
+.tx-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.tx-card:hover{border-color:var(--gold)}
+.tx-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tx-card-left{display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1}
+.tx-card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;background:var(--secondary);color:var(--gold)}
+.tx-card-icon [data-lucide]{width:20px;height:20px}
+.tx-card-icon.deposit{background:rgba(34,148,71,.15);color:#22a447}
+.tx-card-title{font-weight:750;font-size:15px}
+.tx-card-sub{font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.tx-card-right{text-align:right;flex-shrink:0}
+.tx-card-amount{font-weight:800;font-size:15px}
+.tx-card-amount.out{color:#e65b5b}
+.tx-card-amount.in{color:#22a447}
+.tx-card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.tx-status{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.tx-status.success,.tx-status.received,.tx-status.completed{background:rgba(34,148,71,.15);color:#22a447}
+.tx-status.cancelled,.tx-status.failed,.tx-status.expired,.tx-status.refunded{background:rgba(230,91,91,.15);color:#e65b5b}
+.tx-status.pending,.tx-status.waiting{background:rgba(245,197,66,.15);color:#f5c542}
+.tx-date{font-size:12px;color:var(--muted)}
+
+/* Transaction Detail */
+#transaction-detail-page .detail-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.detail-type{font-size:18px;font-weight:800}
+.detail-amount{font-size:22px;font-weight:900}
+.detail-amount.out{color:#e65b5b}
+.detail-amount.in{color:#22a447}
+.detail-status{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px}
+.detail-section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.detail-section h3{font-size:14px;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.detail-row:last-child{border-bottom:0}
+.detail-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;flex-shrink:0}
+.detail-label [data-lucide]{width:16px;height:16px;color:var(--gold)}
+.detail-value{text-align:right;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.detail-value.with-copy{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.copy-mini{background:var(--secondary);border:1px solid var(--secondary-border);color:var(--gold);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.copy-mini:active{opacity:.7}
+.copy-mini [data-lucide]{width:14px;height:14px}
+.detail-code-box{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:6px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail-help{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:color-mix(in srgb,var(--gold) 8%,var(--card));border:1px solid var(--border);border-radius:14px;padding:14px}
+.detail-help-text{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.tx-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.tx-stat{padding:10px 6px}.tx-stat-value{font-size:13px}}
+
 /* SCOTAP Services styling — uses SCOTAP gold/black theme */
 .scotap-services{width:100%;max-width:none;margin:0;padding:0 0 120px;background:transparent;border:0;border-radius:0;overflow:visible}
 
@@ -655,7 +710,35 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   <div class="scotap-benefits"><div><i data-lucide="zap"></i><span>Instant Delivery</span></div><div><i data-lucide="trending-up"></i><span>High Success Rate</span></div><div><i data-lucide="headset"></i><span>24/7 Support</span></div><div><i data-lucide="shield-check"></i><span>Secure</span></div></div>
 </section>
 
-<section class="panel page-panel hidden" id="transactions-page"><div class="section-heading"><h2><i data-lucide="credit-card" class="inline-icon"></i> Transaction History</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Your deposits and number purchases.</p><div id="transactions-message" class="message"></div><div id="transactions-list"></div></section>
+<section class="panel page-panel hidden" id="transactions-page">
+  <div class="section-heading">
+    <h2><i data-lucide="receipt-text" class="inline-icon"></i> Transaction History</h2>
+    <button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button>
+  </div>
+  <p class="muted">Your deposits, number purchases and refunds.</p>
+  <div class="tx-filters" id="tx-filters">
+    <button type="button" class="tx-filter-btn active" data-filter="all">All</button>
+    <button type="button" class="tx-filter-btn" data-filter="purchases">Purchases</button>
+    <button type="button" class="tx-filter-btn" data-filter="deposits">Deposits</button>
+    <button type="button" class="tx-filter-btn" data-filter="refunds">Refunds</button>
+  </div>
+  <div class="tx-stats" id="tx-stats">
+    <div class="tx-stat"><div class="tx-stat-label">Total</div><div class="tx-stat-value" id="tx-stat-total">0</div></div>
+    <div class="tx-stat"><div class="tx-stat-label">Spent</div><div class="tx-stat-value spent" id="tx-stat-spent">₦0</div></div>
+    <div class="tx-stat"><div class="tx-stat-label">Funded</div><div class="tx-stat-value funded" id="tx-stat-funded">₦0</div></div>
+  </div>
+  <div id="transactions-message" class="message"></div>
+  <div id="transactions-list" class="tx-feed"></div>
+</section>
+
+<section class="panel page-panel hidden" id="transaction-detail-page">
+  <div class="section-heading">
+    <h2 id="tx-detail-title">Transaction Details</h2>
+    <button class="secondary small-button" type="button" id="tx-detail-back">&#x2190; Back</button>
+  </div>
+  <div id="tx-detail-content"></div>
+  <div id="tx-detail-message" class="message"></div>
+</section>
 
 <section class="panel page-panel hidden" id="numbers-page"><div class="section-heading"><h2><i data-lucide="phone" class="inline-icon"></i> Number History</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Numbers you have purchased.</p><div id="numbers-message" class="message"></div><div id="numbers-list"></div></section>
 
@@ -921,7 +1004,7 @@ setInterval(sendActivityHeartbeat,30000);
 async function loadAdminStats(){const total=$("admin-total-users"),active=$("admin-active-users"),msg=$("admin-stats-message");if(!total||!active)return;msg.textContent="Loading user counts...";try{const r=await api("/api/admin/stats");total.textContent=Number(r.total_registered_users||0).toLocaleString();active.textContent=Number(r.currently_using_website||0).toLocaleString();msg.textContent=""}catch(e){msg.textContent=e.message;msg.className="message error"}}
 
 
-function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
+function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
 if(page==="admin"&&token){loadCurrentMarkupForAdmin();loadAdminStats();}if(page==="admin-orders"&&token)loadAdminOrders();if(page==="admin-deposits"&&token)loadAdminDeposits();if(page==="admin-credit-wallet"&&token)loadWalletAdjustmentHistory("credit");if(page==="admin-debit-wallet"&&token)loadWalletAdjustmentHistory("debit");window.scrollTo({top:0,behavior:"smooth"})}
 
 function saveToken(t){token=t;try{if(t)localStorage.setItem("scotap_token",t);else localStorage.removeItem("scotap_token")}catch{}}
@@ -1622,7 +1705,325 @@ async function loadServices(){if(!token)return;await loadMarkup();showMessage("s
 $("country-filter").addEventListener("change",loadServicesForSelectedCountry);
 $("service-search").addEventListener("input",renderServices);
 
-async function loadTransactions(){if(!token)return;showMessage("transactions-message","Loading...");try{const r=await api("/api/transactions");const list=r.transactions||[];const box=$("transactions-list");if(!list.length){box.innerHTML='<p class="muted">No transactions yet.</p>';showMessage("transactions-message","");return}box.innerHTML=`<table class="history-table"><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${list.map(t=>`<tr><td>${t.type==="deposit"?"Deposit":"Purchase"}</td><td>${money(t.amount_kobo)}</td><td>${t.status||""}</td><td>${t.created_at?new Date(t.created_at).toLocaleString():""}</td></tr>`).join("")}</tbody></table>`;showMessage("transactions-message","")}catch(e){showMessage("transactions-message",e.message,"error")}}
+
+let allTransactionsCache = [];
+let currentTxFilter = "all";
+let selectedTransaction = null;
+
+function normalizeTxStatus(status) {
+  const s = String(status || "").toLowerCase();
+  if (s.includes("receiv") || s === "completed" || s === "success" || s === "done" || s === "successful") return "success";
+  if (s.includes("cancel") || s.includes("fail") || s.includes("expir") || s.includes("refund")) return "cancelled";
+  if (s.includes("pend") || s.includes("wait")) return "pending";
+  return s || "pending";
+}
+
+function txStatusLabel(status) {
+  const n = normalizeTxStatus(status);
+  if (n === "success") return "Successful";
+  if (n === "cancelled") {
+    const raw = String(status || "").toLowerCase();
+    if (raw.includes("refund")) return "Refunded";
+    return "Cancelled";
+  }
+  if (n === "pending") return "Pending";
+  return status || "Pending";
+}
+
+function isRefundTx(t) {
+  const s = String(t.status || "").toLowerCase();
+  const type = String(t.type || "").toLowerCase();
+  return s.includes("refund") || s.includes("cancel") || type === "refund";
+}
+
+function isDepositTx(t) {
+  const type = String(t.type || "").toLowerCase();
+  return type === "deposit" || type === "wallet_funding" || type === "credit";
+}
+
+function isPurchaseTx(t) {
+  const type = String(t.type || "").toLowerCase();
+  return type === "purchase" || type === "order" || type === "number";
+}
+
+function copyText(text, btn) {
+  const value = String(text || "").trim();
+  if (!value || value === "—") return;
+  navigator.clipboard.writeText(value).then(() => {
+    const prev = btn.innerHTML;
+    btn.innerHTML = '<i data-lucide="check"></i> Copied';
+    if (window.renderScotapIcons) window.renderScotapIcons(btn);
+    setTimeout(() => {
+      btn.innerHTML = prev;
+      if (window.renderScotapIcons) window.renderScotapIcons(btn);
+    }, 1500);
+  }).catch(() => alert("Could not copy"));
+}
+
+function buildTxCards(list) {
+  const esc = typeof escapeHtml === "function" ? escapeHtml : s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if (!list.length) return '<p class="muted">No transactions match this filter.</p>';
+  return list.map((t, idx) => {
+    const deposit = isDepositTx(t);
+    const statusNorm = normalizeTxStatus(t.status);
+    const statusLabel = txStatusLabel(t.status);
+    const amountRaw = t.amount_kobo != null ? t.amount_kobo : (t.amount != null ? Number(t.amount) * 100 : 0);
+    const amountStr = money(Math.abs(amountRaw));
+    const isIn = deposit || (String(t.type||"").toLowerCase() === "refund");
+    const title = deposit ? "Wallet Funding" : (isRefundTx(t) && !isPurchaseTx(t) ? "Refund" : "Number Purchase");
+    const service = t.service || t.service_name || "";
+    const phone = t.phone_number || t.number || "";
+    const sub = deposit
+      ? (t.reference ? "Ref: " + String(t.reference).slice(0, 18) + "…" : "Wallet top-up")
+      : [service, phone].filter(Boolean).join(" · ") || "Number purchase";
+    const date = t.created_at ? new Date(t.created_at).toLocaleString() : "";
+    const iconName = deposit ? "arrow-down-to-line" : "smartphone";
+    return `<div class="tx-card" data-tx-index="${idx}">
+      <div class="tx-card-top">
+        <div class="tx-card-left">
+          <div class="tx-card-icon ${deposit ? "deposit" : ""}"><i data-lucide="${iconName}"></i></div>
+          <div>
+            <div class="tx-card-title">${esc(title)}</div>
+            <div class="tx-card-sub">${esc(sub)}</div>
+          </div>
+        </div>
+        <div class="tx-card-right">
+          <div class="tx-card-amount ${isIn ? "in" : "out"}">${isIn ? "+" : "-"}${amountStr}</div>
+        </div>
+      </div>
+      <div class="tx-card-meta">
+        <span class="tx-status ${statusNorm === "success" ? "success" : statusNorm === "cancelled" ? "cancelled" : "pending"}">${esc(statusLabel)}</span>
+        <span class="tx-date">${esc(date)}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function applyTxFilter() {
+  const filter = currentTxFilter;
+  let list = allTransactionsCache.slice();
+  if (filter === "purchases") list = list.filter(t => isPurchaseTx(t) && !isRefundTx(t));
+  else if (filter === "deposits") list = list.filter(t => isDepositTx(t));
+  else if (filter === "refunds") list = list.filter(t => isRefundTx(t) || normalizeTxStatus(t.status) === "cancelled");
+  // stats on filtered or all? Use all for summary like OTP Suite
+  const all = allTransactionsCache;
+  const total = all.length;
+  let spent = 0, funded = 0;
+  all.forEach(t => {
+    const amt = Math.abs(t.amount_kobo != null ? t.amount_kobo : 0);
+    if (isDepositTx(t) && normalizeTxStatus(t.status) === "success") funded += amt;
+    else if (isPurchaseTx(t) && normalizeTxStatus(t.status) === "success") spent += amt;
+  });
+  if ($("tx-stat-total")) $("tx-stat-total").textContent = String(total);
+  if ($("tx-stat-spent")) $("tx-stat-spent").textContent = money(spent);
+  if ($("tx-stat-funded")) $("tx-stat-funded").textContent = money(funded);
+  const box = $("transactions-list");
+  box.innerHTML = buildTxCards(list);
+  box.querySelectorAll(".tx-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const i = Number(card.dataset.txIndex);
+      // map back to filtered list
+      const filtered = (() => {
+        let l = allTransactionsCache.slice();
+        if (filter === "purchases") l = l.filter(t => isPurchaseTx(t) && !isRefundTx(t));
+        else if (filter === "deposits") l = l.filter(t => isDepositTx(t));
+        else if (filter === "refunds") l = l.filter(t => isRefundTx(t) || normalizeTxStatus(t.status) === "cancelled");
+        return l;
+      })();
+      openTransactionDetail(filtered[i]);
+    });
+  });
+  if (window.renderScotapIcons) window.renderScotapIcons(box);
+}
+
+async function loadTransactions() {
+  if (!token) return;
+  showMessage("transactions-message", "Loading...");
+  try {
+    // Load transactions and orders so we can show phone + code when available
+    const [txRes, ordersRes] = await Promise.all([
+      api("/api/transactions"),
+      api("/api/orders").catch(() => ({ orders: [] }))
+    ]);
+    const txs = Array.isArray(txRes.transactions) ? txRes.transactions : [];
+    const orders = Array.isArray(ordersRes.orders) ? ordersRes.orders : [];
+    // Index orders by id / phone for enrichment
+    const orderById = {};
+    const orderByPhone = {};
+    orders.forEach(o => {
+      if (o.id != null) orderById[String(o.id)] = o;
+      if (o.order_id != null) orderById[String(o.order_id)] = o;
+      const ph = o.phone_number || o.number;
+      if (ph) orderByPhone[String(ph)] = o;
+    });
+    // Enrich purchase transactions with order details (code, full status)
+    const enriched = txs.map(t => {
+      const copy = { ...t };
+      if (isPurchaseTx(t)) {
+        const o = orderById[String(t.id || t.order_id || "")] ||
+                  orderByPhone[String(t.phone_number || t.number || "")] || null;
+        if (o) {
+          if (!copy.phone_number && (o.phone_number || o.number)) copy.phone_number = o.phone_number || o.number;
+          if (!copy.sms_code && o.sms_code) copy.sms_code = o.sms_code;
+          if (!copy.service && (o.service || o.service_name)) copy.service = o.service || o.service_name;
+          if (!copy.status && o.status) copy.status = o.status;
+          copy._order = o;
+        }
+      }
+      return copy;
+    });
+    // Also surface orders that might not appear in transactions
+    const seenPhones = new Set(enriched.filter(t => t.phone_number).map(t => String(t.phone_number)));
+    orders.forEach(o => {
+      const ph = o.phone_number || o.number;
+      if (ph && !seenPhones.has(String(ph))) {
+        enriched.push({
+          type: "purchase",
+          amount_kobo: o.amount_kobo,
+          status: o.status,
+          created_at: o.created_at,
+          service: o.service || o.service_name,
+          phone_number: ph,
+          sms_code: o.sms_code,
+          id: o.id,
+          _order: o
+        });
+      }
+    });
+    // Sort newest first
+    enriched.sort((a, b) => {
+      const da = a.created_at ? new Date(a.created_at).getTime() : 0;
+      const db = b.created_at ? new Date(b.created_at).getTime() : 0;
+      return db - da;
+    });
+    allTransactionsCache = enriched;
+    showMessage("transactions-message", "");
+    applyTxFilter();
+  } catch (e) {
+    showMessage("transactions-message", e.message, "error");
+  }
+}
+
+function openTransactionDetail(t) {
+  if (!t) return;
+  selectedTransaction = t;
+  showPage("transaction-detail");
+  const esc = typeof escapeHtml === "function" ? escapeHtml : s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const deposit = isDepositTx(t);
+  const statusNorm = normalizeTxStatus(t.status);
+  const statusLabel = txStatusLabel(t.status);
+  const amountRaw = t.amount_kobo != null ? t.amount_kobo : 0;
+  const amountStr = money(Math.abs(amountRaw));
+  const isIn = deposit || String(t.type || "").toLowerCase() === "refund";
+  const title = deposit ? "Wallet Funding" : "Number Purchase";
+  const phone = t.phone_number || t.number || "";
+  const code = t.sms_code || (t._order && t._order.sms_code) || "";
+  const service = t.service || t.service_name || (deposit ? "Paystack" : "—");
+  const date = t.created_at ? new Date(t.created_at).toLocaleString() : "—";
+  const txnId = t.id || t.reference || t.order_id || "—";
+  const paymentMethod = deposit ? "Deposit" : "Wallet Balance";
+
+  $("tx-detail-title").textContent = "Transaction Details";
+  const content = $("tx-detail-content");
+  content.innerHTML = `
+    <div class="detail-header">
+      <div>
+        <div class="detail-type">${esc(title)}</div>
+        <div class="detail-status tx-status ${statusNorm === "success" ? "success" : statusNorm === "cancelled" ? "cancelled" : "pending"}">
+          ${statusNorm === "success" ? '<i data-lucide="check-circle"></i>' : ""} ${esc(statusLabel)}
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:6px">Txn ID ${esc(String(txnId).slice(0, 24))}${String(txnId).length > 24 ? "…" : ""}</div>
+      </div>
+      <div class="detail-amount ${isIn ? "in" : "out"}">${isIn ? "+" : "-"}${amountStr}</div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Summary</h3>
+      ${deposit ? `
+        <div class="detail-row">
+          <span class="detail-label"><i data-lucide="landmark"></i> Method</span>
+          <span class="detail-value">${esc(service)}</span>
+        </div>
+      ` : `
+        <div class="detail-row">
+          <span class="detail-label"><i data-lucide="layout-grid"></i> Service</span>
+          <span class="detail-value">${esc(service)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i data-lucide="phone"></i> Number</span>
+          <span class="detail-value with-copy">
+            <span>${esc(phone || "—")}</span>
+            ${phone ? `<button type="button" class="copy-mini" data-copy="${esc(phone)}"><i data-lucide="copy"></i> Copy</button>` : ""}
+          </span>
+        </div>
+        <div class="detail-row" style="flex-direction:column;align-items:stretch">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%">
+            <span class="detail-label"><i data-lucide="key-round"></i> Code</span>
+            ${code ? `<button type="button" class="copy-mini" data-copy="${esc(code)}"><i data-lucide="copy"></i> Copy Code</button>` : ""}
+          </div>
+          <div class="detail-code-box">${code ? esc(code) : '<span class="muted">No code received yet</span>'}</div>
+        </div>
+      `}
+      <div class="detail-row">
+        <span class="detail-label"><i data-lucide="banknote"></i> Amount</span>
+        <span class="detail-value">${amountStr}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label"><i data-lucide="wallet"></i> Payment Method</span>
+        <span class="detail-value">${esc(paymentMethod)}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label"><i data-lucide="calendar"></i> Date & Time</span>
+        <span class="detail-value">${esc(date)}</span>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Payment Breakdown</h3>
+      <div class="detail-row">
+        <span class="detail-label">Amount</span>
+        <span class="detail-value">${amountStr}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Transaction Fee</span>
+        <span class="detail-value">₦0.00</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">${isIn ? "Total Credited" : "Total Paid"}</span>
+        <span class="detail-value" style="color:${isIn ? "#22a447" : "var(--text)"};font-weight:800">${amountStr}</span>
+      </div>
+    </div>
+
+    <div class="detail-help">
+      <div>
+        <strong>Need Help?</strong>
+        <div class="detail-help-text">Any issues with this transaction? Contact our support team.</div>
+      </div>
+      <button type="button" class="primary" id="tx-contact-support" style="white-space:nowrap">Contact Support</button>
+    </div>
+  `;
+  if (window.renderScotapIcons) window.renderScotapIcons(content);
+
+  content.querySelectorAll(".copy-mini").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      copyText(btn.getAttribute("data-copy"), btn);
+    });
+  });
+  $("tx-contact-support")?.addEventListener("click", () => showPage("tickets"));
+}
+
+// Filter button handlers
+document.getElementById("tx-filters")?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".tx-filter-btn");
+  if (!btn) return;
+  currentTxFilter = btn.dataset.filter || "all";
+  document.querySelectorAll("#tx-filters .tx-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+  applyTxFilter();
+});
+
+document.getElementById("tx-detail-back")?.addEventListener("click", () => showPage("transactions"));
+
 
 async function loadNumbers(){
   if(!token)return;
@@ -1658,7 +2059,11 @@ async function loadNumbers(){
             </div>
             <div class="otp-amount">${amount}</div>
           </div>
-          <div class="otp-message">${esc(codeText)}</div>
+          <div class="otp-message">${codeText && codeText !== "—" ? esc(codeText) : '<span class="muted">No code yet</span>'}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            ${phone && phone !== "—" ? `<button type="button" class="copy-mini" data-copy="${esc(phone)}"><i data-lucide="copy"></i> Copy Number</button>` : ""}
+            ${codeText && codeText !== "—" ? `<button type="button" class="copy-mini" data-copy="${esc(codeText)}"><i data-lucide="copy"></i> Copy Code</button>` : ""}
+          </div>
           <div class="otp-meta">
             <span class="otp-status ${statusClass}">${esc(statusLabel)}</span>
             <span>${date}</span>
@@ -1667,6 +2072,18 @@ async function loadNumbers(){
     }).join("")}</div>`;
     showMessage("numbers-message","");
     if(window.renderScotapIcons)window.renderScotapIcons(box);
+    box.querySelectorAll(".copy-mini").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const val = btn.getAttribute("data-copy");
+        navigator.clipboard.writeText(val).then(() => {
+          const prev = btn.innerHTML;
+          btn.innerHTML = '<i data-lucide="check"></i> Copied';
+          if (window.renderScotapIcons) window.renderScotapIcons(btn);
+          setTimeout(() => { btn.innerHTML = prev; if (window.renderScotapIcons) window.renderScotapIcons(btn); }, 1500);
+        }).catch(() => alert("Could not copy"));
+      });
+    });
   }catch(e){
     showMessage("numbers-message",e.message,"error");
   }
