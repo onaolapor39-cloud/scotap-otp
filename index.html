@@ -385,10 +385,6 @@ html[data-theme="dark"] .scotap-active-empty{border-color:#393d45}
 html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empty-icon{background:var(--secondary)}
 @media(max-width:600px){.scotap-select-card{min-height:88px;padding:14px 13px}.scotap-select-icon{width:56px;height:56px;flex-basis:56px}.scotap-select-copy select,.scotap-select-copy button{font-size:19px}.scotap-service-option{padding:12px 7px;font-size:15px}.scotap-benefits>div{font-size:10px;min-height:90px}.scotap-purchase-button{font-size:18px}.scotap-active-heading h2{font-size:20px}}
 
-
-/* First-time guided tour */
-.tour-overlay{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px}.tour-card{width:min(100%,430px);background:var(--panel,#171717);color:var(--text,#fff);border:1px solid var(--gold,#d6aa35);border-radius:18px;padding:22px;box-shadow:0 20px 70px #0009}.tour-card h2{margin:0 0 9px;color:var(--gold,#d6aa35);font-size:22px}.tour-card p{line-height:1.55;margin:0 0 16px}.tour-progress{height:5px;background:var(--border,#444);border-radius:9px;overflow:hidden;margin:0 0 17px}.tour-progress span{display:block;height:100%;background:var(--gold,#d6aa35);transition:width .2s}.tour-actions{display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap}.tour-actions button{flex:1;min-width:90px}.tour-highlight{position:relative!important;z-index:99991!important;outline:3px solid var(--gold,#d6aa35)!important;outline-offset:5px!important;border-radius:12px!important;box-shadow:0 0 0 9999px rgba(0,0,0,.48)!important}
-
 </style>
 
 
@@ -408,7 +404,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 </div>
 <script src="https://unpkg.com/lucide@latest"></script>
 
-<div id="scotap-tour" class="tour-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title"><div class="tour-card"><div class="tour-progress"><span id="tour-progress-fill"></span></div><h2 id="tour-title">Welcome to SCOTAP OTP!</h2><p id="tour-description"></p><div class="tour-actions"><button type="button" class="secondary" id="tour-skip">Skip Tour</button><button type="button" class="secondary" id="tour-back">Back</button><button type="button" class="primary" id="tour-next">Next</button></div></div></div>
 <script>
 (function(){
   function renderScotapIcons(root=document){ if(window.lucide?.createIcons) window.lucide.createIcons({root, attrs:{"stroke-width":2}}); }
@@ -539,7 +534,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
     <button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button>
   </div>
   <p class="muted" style="margin-bottom:12px">All account options.</p>
-  <button type="button" class="secondary small-button" id="replay-guided-tour" style="margin-bottom:12px"><i data-lucide="map"></i> Replay Website Tour</button>
   <nav class="menu page-menu" id="main-menu" aria-label="Customer menu">
 
 
@@ -868,7 +862,6 @@ let MARKUP_NAIRA = 1000;
 
 let mode="register",token=null,countries=[],services=[],servicesCountry="",currentUser=null,isAdminUser=false,selectedService=null;
 let currentPage="dashboard";
-let scotapJustRegistered=false;
 const PAGE_SNAPSHOT_KEY="scotap_temporary_page_snapshot";
 
 function readPageSnapshot(){try{const raw=sessionStorage.getItem(PAGE_SNAPSHOT_KEY);return raw?JSON.parse(raw):null}catch{return null}}
@@ -922,25 +915,6 @@ async function sendActivityHeartbeat(){if(!token)return;try{await api("/api/acti
 setInterval(sendActivityHeartbeat,30000);
 async function loadAdminStats(){const total=$("admin-total-users"),active=$("admin-active-users"),msg=$("admin-stats-message");if(!total||!active)return;msg.textContent="Loading user counts...";try{const r=await api("/api/admin/stats");total.textContent=Number(r.total_registered_users||0).toLocaleString();active.textContent=Number(r.currently_using_website||0).toLocaleString();msg.textContent=""}catch(e){msg.textContent=e.message;msg.className="message error"}}
 
-
-const scotapTourSteps=[
- {page:"dashboard",target:"#dashboard-page",title:"Your Dashboard & Wallet",text:"This is your dashboard. Check your wallet balance, add money and refresh your balance here."},
- {page:"services",target:"#services-page",title:"Available Services",text:"Choose a country and service here, then select the number you want to purchase."},
- {page:"transactions",target:"#transactions-page",title:"Transaction History",text:"See your deposits, number purchases and refunds. Tap a transaction to view its full details."},
- {page:"numbers",target:"#numbers-page",title:"Number History",text:"Find the numbers you have purchased and check their order status and received OTP codes."},
- {page:"tickets",target:"#tickets-page",title:"Support Tickets",text:"Create a support ticket here whenever you need help, and return to read replies."},
- {page:"menu",target:"#main-menu",title:"Your Menu",text:"Open the menu for account settings, appearance, announcements, support and other options."}
-];
-let scotapTourIndex=0;
-function scotapTourAccountKey(){const u=currentUser?.id||currentUser?.email||currentUser?.username||"account";return "scotap_guided_tour_done_"+String(u).toLowerCase()}
-function renderScotapTour(){const step=scotapTourSteps[scotapTourIndex];if(!step)return;document.querySelectorAll(".tour-highlight").forEach(e=>e.classList.remove("tour-highlight"));showPage(step.page);const target=document.querySelector(step.target);if(target){target.classList.add("tour-highlight");target.scrollIntoView({behavior:"smooth",block:"center"})}$("tour-title").textContent=step.title;$("tour-description").textContent=step.text;$("tour-progress-fill").style.width=((scotapTourIndex+1)/scotapTourSteps.length*100)+"%";$("tour-back").style.visibility=scotapTourIndex===0?"hidden":"visible";$("tour-next").textContent=scotapTourIndex===scotapTourSteps.length-1?"Finish":"Next";$("scotap-tour").classList.remove("hidden");if(window.renderScotapIcons)window.renderScotapIcons($("scotap-tour"))}
-function startScotapTour(){if(!token||!currentUser)return;scotapTourIndex=0;renderScotapTour()}
-function closeScotapTour(completed=true){document.querySelectorAll(".tour-highlight").forEach(e=>e.classList.remove("tour-highlight"));$("scotap-tour").classList.add("hidden");if(completed)try{localStorage.setItem(scotapTourAccountKey(),"1")}catch{}showPage("dashboard")}
-$("tour-next")?.addEventListener("click",()=>{if(scotapTourIndex<scotapTourSteps.length-1){scotapTourIndex++;renderScotapTour()}else closeScotapTour(true)});
-$("tour-back")?.addEventListener("click",()=>{if(scotapTourIndex>0){scotapTourIndex--;renderScotapTour()}});
-$("tour-skip")?.addEventListener("click",()=>closeScotapTour(true));
-$("replay-guided-tour")?.addEventListener("click",()=>startScotapTour());
-function maybeStartFirstTour(){if(!scotapJustRegistered||!token||!currentUser)return;scotapJustRegistered=false;let done=false;try{done=localStorage.getItem(scotapTourAccountKey())==="1"}catch{}if(!done)setTimeout(startScotapTour,700)}
 
 function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
 if(page==="admin"&&token){loadCurrentMarkupForAdmin();loadAdminStats();}if(page==="admin-orders"&&token)loadAdminOrders();if(page==="admin-deposits"&&token)loadAdminDeposits();if(page==="admin-credit-wallet"&&token)loadWalletAdjustmentHistory("credit");if(page==="admin-debit-wallet"&&token)loadWalletAdjustmentHistory("debit");window.scrollTo({top:0,behavior:"smooth"})}
@@ -1009,13 +983,13 @@ function setBalanceDisplay(amountText){
 
 }
 
-function showLoggedOut(){scotapJustRegistered=false;saveToken(null);currentUser=null;countries=[];services=[];servicesCountry="";stopPolling();$("landing-page")?.classList.remove("hidden");$("auth-panel").classList.add("hidden");$("hero").classList.add("hidden");$("public-features").classList.remove("hidden");$("customer-dashboard").classList.add("hidden");$("bottom-nav")?.classList.add("hidden");$("notifications-button").classList.add("hidden");$("header-status").classList.add("hidden");$("activity-toasts")?.classList.remove("hidden");$("admin-menu-item").classList.add("hidden");$("admin-tickets-menu")?.classList.add("hidden");$("admin-orders-menu")?.classList.add("hidden");$("admin-deposits-menu")?.classList.add("hidden");$("main-menu").classList.add("hidden");const tp=$("terms-page"),pp=$("privacy-page");if(tp)tp.classList.add("hidden");if(pp)pp.classList.add("hidden");setBalanceDisplay("&#x20A6;&#x2014;");$("greeting").textContent="Welcome to SCOTAP!";$("country-filter").replaceChildren(new Option("Log in to load countries",""));$("service-list").replaceChildren();$("purchase-area").classList.add("hidden");showMessage("services-message","Log in to load available countries.");$("current-password").value="";$("new-password").value="";$("confirm-new-password").value=""}
+function showLoggedOut(){saveToken(null);currentUser=null;countries=[];services=[];servicesCountry="";stopPolling();$("landing-page")?.classList.remove("hidden");$("auth-panel").classList.add("hidden");$("hero").classList.add("hidden");$("public-features").classList.remove("hidden");$("customer-dashboard").classList.add("hidden");$("bottom-nav")?.classList.add("hidden");$("notifications-button").classList.add("hidden");$("header-status").classList.add("hidden");$("activity-toasts")?.classList.remove("hidden");$("admin-menu-item").classList.add("hidden");$("admin-tickets-menu")?.classList.add("hidden");$("admin-orders-menu")?.classList.add("hidden");$("admin-deposits-menu")?.classList.add("hidden");$("main-menu").classList.add("hidden");const tp=$("terms-page"),pp=$("privacy-page");if(tp)tp.classList.add("hidden");if(pp)pp.classList.add("hidden");setBalanceDisplay("&#x20A6;&#x2014;");$("greeting").textContent="Welcome to SCOTAP!";$("country-filter").replaceChildren(new Option("Log in to load countries",""));$("service-list").replaceChildren();$("purchase-area").classList.add("hidden");showMessage("services-message","Log in to load available countries.");$("current-password").value="";$("new-password").value="";$("confirm-new-password").value=""}
 
 async function refreshWallet(){if(!token)return;$("refresh-button").disabled=true;showMessage("wallet-message","Loading your wallet...");try{const d=await api("/api/wallet");setBalanceDisplay(money(d.balance_kobo));showMessage("wallet-message","Wallet updated.","success");loadRecentActivity()}catch(e){showMessage("wallet-message",e.message,"error")}finally{$("refresh-button").disabled=false}}
 
 $("register-tab").addEventListener("click",()=>setMode("register"));$("login-tab").addEventListener("click",()=>setMode("login"));
 
-$("auth-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("auth-submit");b.disabled=true;showMessage("auth-message","Please wait...");try{let body;if(mode==="register"){scotapJustRegistered=true;if($("password").value!==$("confirm-password").value)throw new Error("Passwords do not match.");if(!$("terms-accepted").checked)throw new Error("You must accept the Terms of Service and Privacy Policy.");body={full_name:$("full-name").value.trim(),username:$("username").value.trim().toLowerCase(),email:$("email").value.trim(),password:$("password").value,confirm_password:$("confirm-password").value,terms_accepted:$("terms-accepted").checked}}else {scotapJustRegistered=false;body={email:$("email").value.trim(),password:$("password").value};}const result=await api(mode==="register"?"/api/register":"/api/login",{method:"POST",body:JSON.stringify(body)});if(!result.token)throw new Error("The server did not return a login token.");saveToken(result.token);$("password").value="";$("confirm-password").value="";showLoggedIn();if(result.user)updateProfile(result.user);try{await loadProfile()}catch(err){if(!currentUser)throw err}await restoreActivePurchase();await Promise.allSettled([refreshWallet()]);await verifyReturnPayment();maybeStartFirstTour()}catch(err){showMessage("auth-message",err.message,"error")}finally{b.disabled=false}});
+$("auth-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("auth-submit");b.disabled=true;showMessage("auth-message","Please wait...");try{let body;if(mode==="register"){if($("password").value!==$("confirm-password").value)throw new Error("Passwords do not match.");if(!$("terms-accepted").checked)throw new Error("You must accept the Terms of Service and Privacy Policy.");body={full_name:$("full-name").value.trim(),username:$("username").value.trim().toLowerCase(),email:$("email").value.trim(),password:$("password").value,confirm_password:$("confirm-password").value,terms_accepted:$("terms-accepted").checked}}else body={email:$("email").value.trim(),password:$("password").value};const result=await api(mode==="register"?"/api/register":"/api/login",{method:"POST",body:JSON.stringify(body)});if(!result.token)throw new Error("The server did not return a login token.");saveToken(result.token);$("password").value="";$("confirm-password").value="";showLoggedIn();if(result.user)updateProfile(result.user);try{await loadProfile()}catch(err){if(!currentUser)throw err}await restoreActivePurchase();await Promise.allSettled([refreshWallet()]);await verifyReturnPayment()}catch(err){showMessage("auth-message",err.message,"error")}finally{b.disabled=false}});
 
 $("menu-toggle").addEventListener("click",()=>{showPage("menu");});
 
