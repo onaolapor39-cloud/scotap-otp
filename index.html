@@ -585,7 +585,9 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 
 <div class="dashboard-actions">
 
-<button class="primary" id="show-deposit" type="button" aria-label="Add money" title="Add money" style="width:48px;height:48px;padding:0;display:inline-grid;place-items:center"><i data-lucide="plus" aria-hidden="true"></i></button>
+<button class="primary" id="show-deposit" type="button"><i data-lucide="plus" class="inline-icon"></i> Add Money</button>
+
+<button class="secondary" id="refresh-button" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh Balance</button>
 
 </div>
 
@@ -670,11 +672,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   <button class="secondary" type="button" data-page="admin-deposits" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="wallet" class="inline-icon"></i><span><strong>All Wallet Funding</strong><small class="muted" style="display:block">View every user's wallet deposits</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
   <button class="secondary" type="button" data-page="admin-credit-wallet" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="wallet" class="inline-icon"></i><span><strong>Credit Wallet</strong><small class="muted" style="display:block">Add funds to a user's wallet</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
   <button class="secondary" type="button" data-page="admin-debit-wallet" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="wallet-minimal" class="inline-icon"></i><span><strong>Debit Wallet</strong><small class="muted" style="display:block">Deduct funds from a user's wallet</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
-</div>
-<div class="panel admin-stat-card" style="margin:14px 0">
-  <div class="admin-stat-label"><i data-lucide="landmark" class="admin-stat-icon" aria-hidden="true"></i><span class="muted">GSUBZ Provider Balance</span></div>
-  <div id="admin-gsubz-balance" class="admin-stat-value">&#8212;</div>
-  <div id="admin-gsubz-message" class="muted" aria-live="polite">Provider balance is visible to administrators only.</div>
 </div>
 <div id="admin-stats-message" class="message" aria-live="polite"></div><form id="announcement-form" class="admin-form"><label for="announcement-title">Announcement title</label><input id="announcement-title" maxlength="120" required placeholder="Example: Scheduled maintenance"><label for="announcement-message">Message</label><textarea id="announcement-message-input" maxlength="5000" rows="6" required placeholder="Write the announcement..."></textarea><button class="primary full" id="publish-announcement" type="submit">Publish announcement</button></form><div id="admin-message" class="message" aria-live="polite"></div>
 
@@ -916,7 +913,7 @@ async function loadProfile(){const result=await api("/api/me");updateProfile(res
 
 async function sendActivityHeartbeat(){if(!token)return;try{await api("/api/activity/heartbeat",{method:"POST",body:JSON.stringify({})})}catch(e){}}
 setInterval(sendActivityHeartbeat,30000);
-async function loadAdminStats(){const total=$("admin-total-users"),active=$("admin-active-users"),msg=$("admin-stats-message");if(!total||!active)return;msg.textContent="Loading user counts...";try{const r=await api("/api/admin/stats");total.textContent=Number(r.total_registered_users||0).toLocaleString();active.textContent=Number(r.currently_using_website||0).toLocaleString();msg.textContent="";loadGsubzAdminBalance();}catch(e){msg.textContent=e.message;msg.className="message error"}}
+async function loadAdminStats(){const total=$("admin-total-users"),active=$("admin-active-users"),msg=$("admin-stats-message");if(!total||!active)return;msg.textContent="Loading user counts...";try{const r=await api("/api/admin/stats");total.textContent=Number(r.total_registered_users||0).toLocaleString();active.textContent=Number(r.currently_using_website||0).toLocaleString();msg.textContent=""}catch(e){msg.textContent=e.message;msg.className="message error"}}
 
 
 function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
@@ -988,9 +985,7 @@ function setBalanceDisplay(amountText){
 
 function showLoggedOut(){saveToken(null);currentUser=null;countries=[];services=[];servicesCountry="";stopPolling();$("landing-page")?.classList.remove("hidden");$("auth-panel").classList.add("hidden");$("hero").classList.add("hidden");$("public-features").classList.remove("hidden");$("customer-dashboard").classList.add("hidden");$("bottom-nav")?.classList.add("hidden");$("notifications-button").classList.add("hidden");$("header-status").classList.add("hidden");$("activity-toasts")?.classList.remove("hidden");$("admin-menu-item").classList.add("hidden");$("admin-tickets-menu")?.classList.add("hidden");$("admin-orders-menu")?.classList.add("hidden");$("admin-deposits-menu")?.classList.add("hidden");$("main-menu").classList.add("hidden");const tp=$("terms-page"),pp=$("privacy-page");if(tp)tp.classList.add("hidden");if(pp)pp.classList.add("hidden");setBalanceDisplay("&#x20A6;&#x2014;");$("greeting").textContent="Welcome to SCOTAP!";$("country-filter").replaceChildren(new Option("Log in to load countries",""));$("service-list").replaceChildren();$("purchase-area").classList.add("hidden");showMessage("services-message","Log in to load available countries.");$("current-password").value="";$("new-password").value="";$("confirm-new-password").value=""}
 
-async function refreshWallet(){if(!token)return;try{const d=await api("/api/wallet");setBalanceDisplay(money(d.balance_kobo));}catch(e){/* Quiet background refresh; user-facing actions report their own errors. */}}
-async function loadGsubzAdminBalance(){const value=$("admin-gsubz-balance"),msg=$("admin-gsubz-message");if(!value||!msg)return;value.textContent="Loading...";try{const r=await api("/api/admin/gsubz-balance");value.textContent=money(Math.round(Number(r.balance_naira||0)*100));msg.textContent="Live GSUBZ provider balance";}catch(e){value.textContent="Unavailable";msg.textContent=e.message;}}
-setInterval(()=>{if(token)refreshWallet();},5000);
+async function refreshWallet(){if(!token)return;$("refresh-button").disabled=true;showMessage("wallet-message","Loading your wallet...");try{const d=await api("/api/wallet");setBalanceDisplay(money(d.balance_kobo));showMessage("wallet-message","Wallet updated.","success");loadRecentActivity()}catch(e){showMessage("wallet-message",e.message,"error")}finally{$("refresh-button").disabled=false}}
 
 $("register-tab").addEventListener("click",()=>setMode("register"));$("login-tab").addEventListener("click",()=>setMode("login"));
 
@@ -1010,7 +1005,7 @@ $("admin-debit-form").addEventListener("submit",e=>submitWalletAdjustment("debit
 
 document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>{const p=button.dataset.page;if(p==="logout"){clearPageSnapshot();showLoggedOut();$("deposit-area").classList.add("hidden");setMode("login");showMessage("auth-message","You have logged out.","success");return}showPage(p)}));
 
-
+$("refresh-button").addEventListener("click",refreshWallet);
 
 $("toggle-balance").addEventListener("click",()=>{
 
