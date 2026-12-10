@@ -168,7 +168,7 @@ body.ticket-open .bottom-nav{display:none!important}
 .menu-icon{width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--gold) 15%,transparent);color:var(--gold);display:grid;place-items:center;flex-shrink:0}
 .menu-icon [data-lucide]{width:19px;height:19px}
 .topbar .status{display:none!important}
-.bottom-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:8px 6px;background:#11100d;border:1px solid rgba(245,197,66,.28);border-radius:18px;box-shadow:0 10px 32px #0008;backdrop-filter:blur(16px)}
+.bottom-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:8px 6px;background:#11100d;border:1px solid rgba(245,197,66,.28);border-radius:18px;box-shadow:0 10px 32px #0008;backdrop-filter:blur(16px)}
 .bottom-nav.hidden{display:none!important}
 .bottom-nav-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border-radius:12px;background:transparent;color:#d8d3c4;font-size:10px;line-height:1.15;font-weight:700;white-space:nowrap}
 .bottom-nav-item .bottom-icon{width:34px;height:30px;display:grid;place-items:center;border-radius:10px;color:#d6a72c}
@@ -433,10 +433,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
     <span class="bottom-icon"><i data-lucide="house"></i></span><span>Home</span>
   </button>
   <button type="button" class="bottom-nav-item" data-page="services" data-nav-page="services" aria-label="Available Services">
-    <span class="bottom-icon"><i data-lucide="smartphone"></i></span><span>OTP</span>
-  </button>
-  <button type="button" class="bottom-nav-item" data-page="bills" data-nav-page="bills" aria-label="Bills and VTU">
-    <span class="bottom-icon"><i data-lucide="zap"></i></span><span>Bills</span>
+    <span class="bottom-icon"><i data-lucide="smartphone"></i></span><span>Services</span>
   </button>
   <button type="button" class="bottom-nav-item" data-page="transactions" data-nav-page="transactions" aria-label="Transaction History">
     <span class="bottom-icon"><i data-lucide="receipt-text"></i></span><span>Transactions</span>
@@ -545,8 +542,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 
 <button type="button" data-page="services"><span class="menu-icon"><i data-lucide="smartphone"></i></span> <span>Available Services</span></button>
 
-<button type="button" data-page="bills"><span class="menu-icon"><i data-lucide="zap"></i></span> <span>Bills &amp; VTU</span></button>
-
 <button type="button" data-page="transactions"><span class="menu-icon"><i data-lucide="receipt-text"></i></span> <span>Transaction History</span></button>
 
 <button type="button" data-page="numbers"><span class="menu-icon"><i data-lucide="phone"></i></span> <span>Number History</span></button>
@@ -588,9 +583,11 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 
 <p class="muted"><i data-lucide="wallet" class="inline-icon"></i> Available wallet balance</p>
 
-<div class="dashboard-actions" style="grid-template-columns:auto 1fr;align-items:center">
+<div class="dashboard-actions">
 
-<button class="primary icon-button" id="show-deposit" type="button" aria-label="Add money" title="Add money to wallet"><i data-lucide="plus"></i></button>
+<button class="primary" id="show-deposit" type="button"><i data-lucide="plus" class="inline-icon"></i> Add Money</button>
+
+<button class="secondary" id="refresh-button" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh Balance</button>
 
 </div>
 
@@ -645,44 +642,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   <div class="scotap-benefits"><div><i data-lucide="zap"></i><span>Instant Delivery</span></div><div><i data-lucide="trending-up"></i><span>High Success Rate</span></div><div><i data-lucide="headset"></i><span>24/7 Support</span></div><div><i data-lucide="shield-check"></i><span>Secure</span></div></div>
 </section>
 
-
-<section class="panel page-panel hidden" id="bills-page">
-  <div class="section-heading">
-    <h2><i data-lucide="zap" class="inline-icon"></i> Bills &amp; VTU</h2>
-    <button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button>
-  </div>
-  <p class="muted">Buy airtime, data, electricity, cable TV, exam PINs and more using your SCOTAP wallet.</p>
-  <div id="bills-category-grid" class="settings-grid" style="margin-top:16px"></div>
-  <div id="bills-service-area" class="hidden" style="margin-top:14px">
-    <label for="bills-service-select">Service</label>
-    <select id="bills-service-select"><option value="">Select service</option></select>
-    <div id="bills-plan-wrap" class="hidden">
-      <label for="bills-plan-select">Plan</label>
-      <select id="bills-plan-select"><option value="">Select plan</option></select>
-    </div>
-    <div id="bills-amount-wrap" class="hidden">
-      <label for="bills-amount">Amount (NGN)</label>
-      <input id="bills-amount" type="number" min="50" max="500000" step="1" placeholder="e.g. 1000">
-    </div>
-    <div id="bills-phone-wrap">
-      <label for="bills-phone">Phone number</label>
-      <input id="bills-phone" type="tel" inputmode="numeric" maxlength="14" placeholder="08031234567">
-    </div>
-    <div id="bills-meter-wrap" class="hidden">
-      <label for="bills-meter">Meter / Smartcard / IUC</label>
-      <input id="bills-meter" type="text" maxlength="40" placeholder="Enter meter or smartcard number">
-      <button class="secondary full" id="bills-verify-btn" type="button" style="margin-top:8px"><i data-lucide="search" class="inline-icon"></i> Verify name</button>
-      <p id="bills-customer-name" class="muted" style="margin-top:8px"></p>
-    </div>
-    <button class="primary full" id="bills-buy-btn" type="button" style="margin-top:12px" disabled><i data-lucide="shopping-cart" class="inline-icon"></i> Pay from wallet</button>
-    <div id="bills-message" class="message" aria-live="polite"></div>
-  </div>
-  <div style="margin-top:22px">
-    <h3 style="margin-bottom:8px">Recent VTU / bill purchases</h3>
-    <div id="bills-history"></div>
-  </div>
-</section>
-
 <section class="panel page-panel hidden" id="transactions-page">
   <div class="section-heading"><h2><i data-lucide="credit-card" class="inline-icon"></i> Transaction History</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div>
   <p class="muted">Your deposits and number purchases.</p>
@@ -698,7 +657,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 <section class="panel page-panel hidden" id="notifications-page"><div class="section-heading"><h2><i data-lucide="bell" class="inline-icon"></i> Announcements</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Official announcements posted by SCOTAP administration.</p><button class="secondary" id="refresh-announcements" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh announcements</button><div id="announcements-message" class="message" aria-live="polite"></div><div id="announcements-list"></div></section>
 
 <section class="panel page-panel hidden" id="admin-page"><div class="section-heading"><h2><i data-lucide="wrench" class="inline-icon"></i> Admin Dashboard</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Publish announcements for logged-in SCOTAP OTP users.</p>
-<div class="admin-form admin-stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0">
+<div class="admin-form admin-stats-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0">
   <div class="panel admin-stat-card" style="margin:0">
     <div class="admin-stat-label"><i data-lucide="user-round" class="admin-stat-icon" aria-hidden="true"></i><span class="muted">Total Registered Users</span></div>
     <div id="admin-total-users" class="admin-stat-value">&#8212;</div>
@@ -707,16 +666,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
     <div class="admin-stat-label"><i data-lucide="activity" class="admin-stat-icon" aria-hidden="true"></i><span class="muted">Currently Using Website</span></div>
     <div id="admin-active-users" class="admin-stat-value">&#8212;</div>
   </div>
-  <div class="panel admin-stat-card" style="margin:0">
-    <div class="admin-stat-label"><i data-lucide="wallet" class="admin-stat-icon" aria-hidden="true"></i><span class="muted">GSUBZ Provider Balance</span></div>
-    <div id="admin-gsubz-balance" class="admin-stat-value">&#8212;</div>
-  </div>
-</div>
-<div id="cf-web-analytics-admin" style="margin:18px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card)">
-  <p class="muted" style="margin-bottom:8px;font-size:12px">Cloudflare Web Analytics</p>
-  <!-- Replace data-cf-beacon token after enabling Web Analytics in Cloudflare dashboard -->
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_CF_WEB_ANALYTICS_TOKEN"}'></script>
-  <p class="muted" style="font-size:11px">Set your beacon token in this admin panel script tag (Cloudflare dashboard → Web Analytics).</p>
 </div>
 <div class="admin-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0" aria-label="Admin records">
   <button class="secondary" type="button" data-page="admin-orders" style="display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:16px;min-height:64px"><i data-lucide="shopping-bag" class="inline-icon"></i><span><strong>All Number Purchases</strong><small class="muted" style="display:block">View every user's number orders</small></span><i data-lucide="chevron-right" style="margin-left:auto"></i></button>
@@ -967,7 +916,7 @@ setInterval(sendActivityHeartbeat,30000);
 async function loadAdminStats(){const total=$("admin-total-users"),active=$("admin-active-users"),msg=$("admin-stats-message");if(!total||!active)return;msg.textContent="Loading user counts...";try{const r=await api("/api/admin/stats");total.textContent=Number(r.total_registered_users||0).toLocaleString();active.textContent=Number(r.currently_using_website||0).toLocaleString();msg.textContent=""}catch(e){msg.textContent=e.message;msg.className="message error"}}
 
 
-function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",bills:"bills-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="bills"&&token){loadBillsCategories();loadBillsHistory();}if(page==="admin"&&token){loadGsubzAdminBalance();}if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
+function showPage(page){currentPage=page;document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
 if(page==="admin"&&token){loadCurrentMarkupForAdmin();loadAdminStats();}if(page==="admin-orders"&&token)loadAdminOrders();if(page==="admin-deposits"&&token)loadAdminDeposits();if(page==="admin-credit-wallet"&&token)loadWalletAdjustmentHistory("credit");if(page==="admin-debit-wallet"&&token)loadWalletAdjustmentHistory("debit");window.scrollTo({top:0,behavior:"smooth"})}
 
 function saveToken(t){token=t;try{if(t)localStorage.setItem("scotap_token",t);else localStorage.removeItem("scotap_token")}catch{}}
@@ -1036,9 +985,7 @@ function setBalanceDisplay(amountText){
 
 function showLoggedOut(){saveToken(null);currentUser=null;countries=[];services=[];servicesCountry="";stopPolling();$("landing-page")?.classList.remove("hidden");$("auth-panel").classList.add("hidden");$("hero").classList.add("hidden");$("public-features").classList.remove("hidden");$("customer-dashboard").classList.add("hidden");$("bottom-nav")?.classList.add("hidden");$("notifications-button").classList.add("hidden");$("header-status").classList.add("hidden");$("activity-toasts")?.classList.remove("hidden");$("admin-menu-item").classList.add("hidden");$("admin-tickets-menu")?.classList.add("hidden");$("admin-orders-menu")?.classList.add("hidden");$("admin-deposits-menu")?.classList.add("hidden");$("main-menu").classList.add("hidden");const tp=$("terms-page"),pp=$("privacy-page");if(tp)tp.classList.add("hidden");if(pp)pp.classList.add("hidden");setBalanceDisplay("&#x20A6;&#x2014;");$("greeting").textContent="Welcome to SCOTAP!";$("country-filter").replaceChildren(new Option("Log in to load countries",""));$("service-list").replaceChildren();$("purchase-area").classList.add("hidden");showMessage("services-message","Log in to load available countries.");$("current-password").value="";$("new-password").value="";$("confirm-new-password").value=""}
 
-async function refreshWallet(silent=false){if(!token)return;try{const d=await api("/api/wallet");setBalanceDisplay(money(d.balance_kobo));if(!silent){showMessage("wallet-message","Wallet updated.","success");loadRecentActivity()}else if(typeof loadRecentActivity==="function"&&currentPage==="dashboard"){/* keep recent activity soft */} }catch(e){if(!silent)showMessage("wallet-message",e.message,"error")}}
-// Silent wallet poll every 5s while logged in
-setInterval(()=>{if(token)refreshWallet(true)},5000);
+async function refreshWallet(){if(!token)return;$("refresh-button").disabled=true;showMessage("wallet-message","Loading your wallet...");try{const d=await api("/api/wallet");setBalanceDisplay(money(d.balance_kobo));showMessage("wallet-message","Wallet updated.","success");loadRecentActivity()}catch(e){showMessage("wallet-message",e.message,"error")}finally{$("refresh-button").disabled=false}}
 
 $("register-tab").addEventListener("click",()=>setMode("register"));$("login-tab").addEventListener("click",()=>setMode("login"));
 
@@ -2674,221 +2621,6 @@ $("admin-deposits-refresh")?.addEventListener("click", loadAdminDeposits);
 $("admin-deposits-search")?.addEventListener("keydown", e => { if (e.key === "Enter") loadAdminDeposits(); });
 
 </script>
-
-<script>
-// ===== GSUBZ Bills / VTU =====
-let billsCategories = [];
-let billsSelectedCategory = null;
-let billsPlans = [];
-
-const BILLS_ICONS = {
-  data: "wifi",
-  airtime: "phone",
-  electricity: "zap",
-  cable: "tv",
-  exam: "graduation-cap",
-  education: "graduation-cap",
-  "recharge card": "credit-card",
-  social: "share-2",
-  esim: "sim",
-  default: "shopping-bag"
-};
-
-function billsIconFor(name) {
-  const n = String(name || "").toLowerCase();
-  for (const [k, v] of Object.entries(BILLS_ICONS)) {
-    if (n.includes(k)) return v;
-  }
-  return BILLS_ICONS.default;
-}
-
-async function loadGsubzAdminBalance() {
-  const el = $("admin-gsubz-balance");
-  if (!el) return;
-  try {
-    const r = await api("/api/gsubz/balance");
-    el.textContent = "₦" + Number(r.balance_naira || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  } catch (e) {
-    el.textContent = "—";
-  }
-}
-
-async function loadBillsCategories() {
-  const grid = $("bills-category-grid");
-  if (!grid) return;
-  grid.innerHTML = '<p class="muted">Loading services...</p>';
-  try {
-    const r = await api("/api/gsubz/categories");
-    billsCategories = Array.isArray(r.categories) ? r.categories : [];
-    if (!billsCategories.length) {
-      grid.innerHTML = '<p class="muted">No GSUBZ services available. Ensure GSUBZ_API_KEY is configured on the worker.</p>';
-      return;
-    }
-    grid.innerHTML = billsCategories.map((cat, idx) => {
-      const name = cat.displayName || cat.name || "Service";
-      const icon = billsIconFor(name + " " + (cat.name || ""));
-      return `<button type="button" class="secondary" data-bills-cat="${idx}" style="display:flex;align-items:center;gap:10px;padding:14px;text-align:left">
-        <span class="menu-icon"><i data-lucide="${icon}"></i></span>
-        <span><strong>${escapeHtml(name)}</strong><small class="muted" style="display:block">${(cat.services||[]).length} option(s)</small></span>
-      </button>`;
-    }).join("");
-    if (window.renderScotapIcons) window.renderScotapIcons(grid);
-    grid.querySelectorAll("[data-bills-cat]").forEach(btn => {
-      btn.addEventListener("click", () => selectBillsCategory(Number(btn.dataset.billsCat)));
-    });
-  } catch (e) {
-    grid.innerHTML = `<p class="error">${escapeHtml(e.message)}</p>`;
-  }
-}
-
-function selectBillsCategory(idx) {
-  billsSelectedCategory = billsCategories[idx];
-  if (!billsSelectedCategory) return;
-  const area = $("bills-service-area");
-  area.classList.remove("hidden");
-  const sel = $("bills-service-select");
-  const services = billsSelectedCategory.services || [];
-  sel.innerHTML = '<option value="">Select service</option>' + services.map(s =>
-    `<option value="${escapeHtml(s.serviceID || s.service_id || "")}">${escapeHtml(s.displayName || s.name || s.serviceID || "")}</option>`
-  ).join("");
-  $("bills-plan-wrap").classList.add("hidden");
-  $("bills-amount-wrap").classList.add("hidden");
-  $("bills-plan-select").innerHTML = '<option value="">Select plan</option>';
-  $("bills-buy-btn").disabled = true;
-  $("bills-customer-name").textContent = "";
-  const catName = String(billsSelectedCategory.name || billsSelectedCategory.displayName || "").toLowerCase();
-  const needsMeter = /electric|cable|tv/.test(catName);
-  $("bills-meter-wrap").classList.toggle("hidden", !needsMeter);
-  showMessage("bills-message", "");
-}
-
-document.getElementById("bills-service-select")?.addEventListener("change", async () => {
-  const serviceID = $("bills-service-select").value;
-  $("bills-buy-btn").disabled = !serviceID;
-  if (!serviceID) return;
-  const catName = String(billsSelectedCategory?.name || "").toLowerCase();
-  const likelyPlans = /data|cable|tv|social|exam|education|sme|gifting/.test(catName + " " + serviceID);
-  if (likelyPlans) {
-    $("bills-plan-wrap").classList.remove("hidden");
-    $("bills-amount-wrap").classList.add("hidden");
-    $("bills-plan-select").innerHTML = '<option value="">Loading plans...</option>';
-    try {
-      const r = await api("/api/gsubz/plans?service=" + encodeURIComponent(serviceID));
-      billsPlans = Array.isArray(r.plans) ? r.plans : [];
-      if (!billsPlans.length) {
-        $("bills-plan-wrap").classList.add("hidden");
-        $("bills-amount-wrap").classList.remove("hidden");
-        $("bills-plan-select").innerHTML = '<option value="">Select plan</option>';
-        return;
-      }
-      $("bills-plan-select").innerHTML = '<option value="">Select plan</option>' + billsPlans.map((p, i) => {
-        const label = p.name || p.PlanName || p.plan_name || p.value || "Plan";
-        const price = p.api_price ?? p.apiPrice ?? p.price;
-        const val = p.value ?? p.plan ?? p.PlanName ?? p.plan_code ?? i;
-        return `<option value="${escapeHtml(String(val))}" data-price="${price != null ? Number(price) : ""}">${escapeHtml(String(label))}${price != null ? " — ₦" + Number(price).toLocaleString() : ""}</option>`;
-      }).join("");
-    } catch (e) {
-      showMessage("bills-message", e.message, "error");
-      $("bills-plan-wrap").classList.add("hidden");
-      $("bills-amount-wrap").classList.remove("hidden");
-    }
-  } else {
-    $("bills-plan-wrap").classList.add("hidden");
-    $("bills-amount-wrap").classList.remove("hidden");
-  }
-});
-
-document.getElementById("bills-verify-btn")?.addEventListener("click", async () => {
-  const serviceID = $("bills-service-select").value;
-  const meter = $("bills-meter").value.trim();
-  if (!serviceID || !meter) {
-    showMessage("bills-message", "Select service and enter meter/smartcard number.", "error");
-    return;
-  }
-  showMessage("bills-message", "Verifying...");
-  try {
-    const r = await api("/api/gsubz/verify-customer", {
-      method: "POST",
-      body: JSON.stringify({ serviceID, billersCode: meter, type: "prepaid" })
-    });
-    const name = r.data?.content?.customerName || r.data?.customerName || r.data?.content?.Customer_Name || "Verified";
-    $("bills-customer-name").textContent = "Customer: " + name;
-    showMessage("bills-message", "Customer verified.", "success");
-  } catch (e) {
-    $("bills-customer-name").textContent = "";
-    showMessage("bills-message", e.message, "error");
-  }
-});
-
-document.getElementById("bills-buy-btn")?.addEventListener("click", async () => {
-  const serviceID = $("bills-service-select").value;
-  const phone = $("bills-phone").value.trim();
-  const plan = $("bills-plan-select")?.value || "";
-  const amount = $("bills-amount")?.value ? Number($("bills-amount").value) : undefined;
-  const meter = $("bills-meter")?.value?.trim() || "";
-  const planOpt = $("bills-plan-select")?.selectedOptions?.[0];
-  const planPrice = planOpt?.dataset?.price ? Number(planOpt.dataset.price) : undefined;
-  if (!serviceID) {
-    showMessage("bills-message", "Select a service.", "error");
-    return;
-  }
-  const body = {
-    serviceID,
-    phone: phone || undefined,
-    plan: plan || undefined,
-    amount: Number.isFinite(amount) ? amount : (Number.isFinite(planPrice) ? planPrice : undefined),
-    customerID: meter || undefined,
-    category: billsSelectedCategory?.name || billsSelectedCategory?.displayName || undefined,
-    variation_code: plan || undefined,
-  };
-  const btn = $("bills-buy-btn");
-  btn.disabled = true;
-  showMessage("bills-message", "Processing purchase...");
-  try {
-    const r = await api("/api/gsubz/purchase", { method: "POST", body: JSON.stringify(body) });
-    const tokenLine = r.order?.token ? ` Token: ${r.order.token}` : "";
-    showMessage("bills-message", (r.order?.api_response || "Purchase successful.") + tokenLine, "success");
-    refreshWallet(true);
-    loadBillsHistory();
-  } catch (e) {
-    showMessage("bills-message", e.message, "error");
-    refreshWallet(true);
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-async function loadBillsHistory() {
-  const box = $("bills-history");
-  if (!box || !token) return;
-  try {
-    const r = await api("/api/gsubz/orders");
-    const list = r.orders || [];
-    if (!list.length) {
-      box.innerHTML = '<p class="muted">No bill/VTU purchases yet.</p>';
-      return;
-    }
-    box.innerHTML = list.map(o => `
-      <div class="otp-card" style="margin-bottom:10px">
-        <div class="otp-card-header">
-          <div>
-            <div class="otp-service-name">${escapeHtml(o.service_id || "")}</div>
-            <div class="otp-phone">${escapeHtml(o.phone || o.plan || "—")}</div>
-          </div>
-          <div class="otp-amount">${money(o.amount_kobo)}</div>
-        </div>
-        ${o.token ? `<div class="otp-message">Token: ${escapeHtml(o.token)}</div>` : (o.api_response ? `<div class="otp-message">${escapeHtml(o.api_response)}</div>` : "")}
-        <div class="otp-meta">
-          <span class="otp-status ${String(o.status).includes("success") ? "received" : (String(o.status).includes("fail") ? "cancelled" : "pending")}">${escapeHtml(o.status || "")}</span>
-          <span>${o.created_at ? new Date(o.created_at).toLocaleString() : ""}</span>
-        </div>
-      </div>`).join("");
-  } catch (e) {
-    box.innerHTML = `<p class="error">${escapeHtml(e.message)}</p>`;
-  }
-}
-</script>
-
 <script>
 // Failsafe: never leave the page invisible if something throws during boot
 setTimeout(() => document.documentElement.classList.add("app-ready"), 2500);
