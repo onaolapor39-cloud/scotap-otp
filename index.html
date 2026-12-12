@@ -1633,7 +1633,13 @@ async function loadServicesForSelectedCountry(silentRefresh=false){
   }catch(err){
     if(!silentRefresh){services=[];servicesCountry='';showMessage('services-message','Could not load services: '+err.message,'error')}
     else console.warn('Automatic SCOTAP price refresh failed:',err);
-  }finally{servicesRefreshInFlight=false}
+  }finally{
+    servicesRefreshInFlight=false;
+    // If the user changed country while the previous request was still running, load the new country now.
+    if($('country-filter').value && $('country-filter').value!==servicesCountry){
+      loadServicesForSelectedCountry(silentRefresh);
+    }
+  }
 }
 async function buySelectedService(){
   const service=selectedService,code=$('country-filter').value;if(!service||!code)return;
