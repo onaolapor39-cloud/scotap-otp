@@ -947,7 +947,7 @@ function analyticsRows(items, key, label){if(!Array.isArray(items)||!items.lengt
 async function loadAdminAnalytics(){const msg=$("admin-analytics-message");if(!msg)return;msg.className="message";msg.textContent="Loading traffic analytics...";try{const r=await api("/api/admin/analytics");$("analytics-views-30").textContent=Number(r.last_30_days?.views||0).toLocaleString();$("analytics-visitors-30").textContent=Number(r.last_30_days?.visitors||0).toLocaleString();$("analytics-views-today").textContent=Number(r.today?.views||0).toLocaleString();$("analytics-visitors-today").textContent=Number(r.today?.visitors||0).toLocaleString();$("analytics-top-pages").innerHTML=analyticsRows(r.top_pages,"page");$("analytics-countries").innerHTML=analyticsRows(r.countries,"country");$("analytics-devices").innerHTML=analyticsRows(r.devices,"device");$("analytics-referrers").innerHTML=analyticsRows(r.referrers,"referrer");const rows=Array.isArray(r.recent_visits)?r.recent_visits:[];$("analytics-recent").innerHTML=rows.length?'<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px">Time</th><th style="text-align:left;padding:8px">Visitor</th><th style="text-align:left;padding:8px">Page</th><th style="text-align:left;padding:8px">Country</th><th style="text-align:left;padding:8px">Device</th><th style="text-align:left;padding:8px">Referrer</th></tr></thead><tbody>'+rows.map(v=>'<tr><td style="padding:8px;border-top:1px solid var(--border)">'+escapeAdminText(new Date(v.created_at).toLocaleString())+'</td><td style="padding:8px;border-top:1px solid var(--border)">'+escapeAdminText(v.visitor||"—")+'</td><td style="padding:8px;border-top:1px solid var(--border)">'+escapeAdminText(v.page||"—")+'</td><td style="padding:8px;border-top:1px solid var(--border)">'+escapeAdminText(v.country||"Unknown")+'</td><td style="padding:8px;border-top:1px solid var(--border)">'+escapeAdminText(v.device||"Unknown")+'</td><td style="padding:8px;border-top:1px solid var(--border)">'+escapeAdminText(v.referrer||"Direct")+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">No visits recorded yet. New traffic will appear here.</p>';msg.textContent="Analytics updated.";}catch(e){msg.className="message error";msg.textContent=e.message}}
 $("admin-analytics-refresh")?.addEventListener("click",loadAdminAnalytics);
 
-function showPage(page){currentPage=page;trackScotapPage(page);document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","admin-analytics":"admin-analytics-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();else if($("country-filter")?.value)loadServicesForSelectedCountry(true);if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
+function showPage(page){currentPage=page;trackScotapPage(page);document.querySelectorAll(".bottom-nav-item[data-nav-page]").forEach(item=>item.classList.toggle("active",item.dataset.navPage===page));document.body.classList.toggle("ticket-open",page==="ticket-view");if(page==="ticket-view"){const topbar=document.querySelector(".topbar");document.documentElement.style.setProperty("--ticket-top",(topbar?.getBoundingClientRect().height||0)+"px")}const pages={dashboard:"dashboard-page",settings:"settings-page",services:"services-page",transactions:"transactions-page","transaction-detail":"transaction-detail-page",numbers:"numbers-page",notifications:"notifications-page",admin:"admin-page",tickets:"tickets-page","ticket-view":"ticket-view-page","admin-tickets":"admin-tickets-page","admin-orders":"admin-orders-page","admin-deposits":"admin-deposits-page","admin-credit-wallet":"admin-credit-wallet-page","admin-debit-wallet":"admin-debit-wallet-page","admin-analytics":"admin-analytics-page","get-app":"get-app-page",terms:"terms-page",privacy:"privacy-page",menu:"menu-page"};Object.values(pages).forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});if(pages[page])$(pages[page]).classList.remove("hidden");if(page!=="menu"){$("menu-toggle")?.setAttribute("aria-expanded","false")}else{$("menu-toggle")?.setAttribute("aria-expanded","true");if(window.renderScotapIcons)window.renderScotapIcons($("menu-page"))}if(page==="services"&&token){if(countries.length===0)loadServices();if(activePurchase){const area=$("purchase-area");if(area&&area.classList.contains("hidden"))renderPurchaseUI(activePurchase);}}if(page==="notifications"&&token){loadAnnouncements();markAnnouncementsRead();}if(page==="transactions"&&token)loadTransactions();if(page==="numbers"&&token)loadNumbers();if(page==="dashboard"&&token)loadRecentActivity();if(page==="tickets"&&token&&!skipTicketListLoad)loadTickets();if(page==="admin-tickets"&&token)loadAdminTickets("open");
 if(page==="admin"&&token){loadCurrentMarkupForAdmin();loadAdminStats();}if(page==="admin-analytics"&&token&&isAdminUser){loadAdminAnalytics();}if(page==="admin-orders"&&token)loadAdminOrders();if(page==="admin-deposits"&&token)loadAdminDeposits();if(page==="admin-credit-wallet"&&token)loadWalletAdjustmentHistory("credit");if(page==="admin-debit-wallet"&&token)loadWalletAdjustmentHistory("debit");window.scrollTo({top:0,behavior:"smooth"})}
 
 function saveToken(t){token=t;try{if(t)localStorage.setItem("scotap_token",t);else localStorage.removeItem("scotap_token")}catch{}}
@@ -1607,39 +1607,12 @@ function renderServices(){
     list.append(row);
   });
 }
-let servicesRefreshInFlight=false;
-async function loadServicesForSelectedCountry(silentRefresh=false){
-  const code=$('country-filter').value;
-  if(servicesRefreshInFlight)return;
-  if(!code){services=[];servicesCountry='';selectedService=null;updateSelectedService();$('service-list').replaceChildren();return}
-  const previousSelected=selectedService;
-  if(!silentRefresh){selectedService=null;updateSelectedService();$('service-list').replaceChildren();showMessage('services-message','Loading services for '+code+'...')}
-  servicesRefreshInFlight=true;
-  try{
-    // Cache-busting plus no-store makes every refresh ask the Worker for a fresh provider response.
-    const query=new URLSearchParams({country:code,_scotap_refresh:String(Date.now())});
-    const sr=await api('/api/services?'+query.toString());
-    if($('country-filter').value!==code)return;
-    const fresh=getList(sr,['services','results','items']);
-    services=fresh;servicesCountry=code;
-    if(silentRefresh&&previousSelected){
-      const oldId=String(previousSelected.service_id??'');
-      const oldName=String(previousSelected.service_name??previousSelected.name??'');
-      selectedService=fresh.find(s=>(oldId&&String(s.service_id??'')===oldId)||(oldName&&String(s.service_name??s.name??'')===oldName))||null;
-      updateSelectedService();
-    }
-    renderServices();
-    if(!services.length)showMessage('services-message','No services are currently available for this country.','error');
-  }catch(err){
-    if(!silentRefresh){services=[];servicesCountry='';showMessage('services-message','Could not load services: '+err.message,'error')}
-    else console.warn('Automatic SCOTAP price refresh failed:',err);
-  }finally{
-    servicesRefreshInFlight=false;
-    // If the user changed country while the previous request was still running, load the new country now.
-    if($('country-filter').value && $('country-filter').value!==servicesCountry){
-      loadServicesForSelectedCountry(silentRefresh);
-    }
-  }
+async function loadServicesForSelectedCountry(){
+  const code=$('country-filter').value;selectedService=null;updateSelectedService();$('service-list').replaceChildren();
+  if(!code){services=[];servicesCountry='';return}
+  showMessage('services-message','Loading services for '+code+'...');
+  try{const query=new URLSearchParams({country:code}),sr=await api('/api/services?'+query.toString());services=getList(sr,['services','results','items']);servicesCountry=code;renderServices();if(!services.length)showMessage('services-message','No services are currently available for this country.','error')}
+  catch(err){services=[];servicesCountry='';showMessage('services-message','Could not load services: '+err.message,'error')}
 }
 async function buySelectedService(){
   const service=selectedService,code=$('country-filter').value;if(!service||!code)return;
@@ -1672,18 +1645,8 @@ async function loadMarkup() {
 }
 
 async function loadServices(){if(!token)return;await loadMarkup();showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();if(!$('country-filter').value)showMessage("services-message",`${countries.length} country/countries loaded. Choose a country to see services and prices.`,"success");}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries: "+err.message,"error")}}
-$("country-filter").addEventListener("change",()=>loadServicesForSelectedCountry(false));
+$("country-filter").addEventListener("change",loadServicesForSelectedCountry);
 $("service-search").addEventListener("input",renderServices);
-// Re-check current provider prices every 60 seconds while the customer is viewing Services.
-// The same path handles every available service/country; no per-brand price rules are used.
-setInterval(()=>{
-  if(token&&currentPage==="services"&&document.visibilityState==="visible"&&$('country-filter')?.value){
-    loadServicesForSelectedCountry(true);
-  }
-},60000);
-window.addEventListener('focus',()=>{
-  if(token&&currentPage==="services"&&$('country-filter')?.value)loadServicesForSelectedCountry(true);
-});
 
 let scotapTransactions=[];
 let selectedTransaction=null;
