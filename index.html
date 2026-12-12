@@ -634,7 +634,6 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
   <div class="scotap-select-card service-select-card" id="service-select-card" role="button" aria-label="Choose service"><span class="scotap-select-icon"><i data-lucide="grid-2x2"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
   <div class="scotap-service-picker hidden" id="service-picker"><div class="scotap-search-wrap"><i data-lucide="search"></i><input id="service-search" type="search" placeholder="Search services..."></div><div id="service-list" class="service-list"></div></div>
   <button class="scotap-purchase-button" id="purchase-selected-service" type="button" disabled><i data-lucide="shopping-cart"></i> Purchase Number <i data-lucide="chevron-right"></i></button>
-  <p class="muted" style="font-size:12px;margin:8px 4% 0;line-height:1.4">Prices = OTP Suite base for the selected country + your gain. “Express” routes are usually higher than regular USA/Canada numbers. Long-press or hover a price to see the breakdown.</p>
   <div id="services-message" class="message" aria-live="polite">Log in to load available countries.</div>
   <div class="scotap-active-heading"><div><h2>Active numbers</h2><p>Codes appear here automatically.</p></div><span id="active-number-count" class="hidden">1 active</span></div>
   <!-- Existing purchase timer, OTP polling and refund controls remain active here. -->
@@ -1571,16 +1570,7 @@ function renderServices(){
     const logo=document.createElement('span');logo.className='scotap-option-logo';
     if(brand.url){const img=document.createElement('img');img.src=brand.url;img.alt='';img.onerror=()=>{logo.innerHTML=brand.fallback};logo.append(img)}else logo.innerHTML=brand.fallback;
     const name=document.createElement('span');name.className='scotap-option-name';name.textContent=getServiceName(service);
-    const price=document.createElement('strong');
-    if(sell===null){
-      price.textContent='Unavailable';
-    }else{
-      price.textContent=naira(sell);
-      // Transparent breakdown: base + gain so users understand the total
-      if(amount!==null){
-        price.title=`Provider base ₦${Number(amount).toLocaleString('en-NG')} + Gain ₦${Number(MARKUP_NAIRA).toLocaleString('en-NG')} = ${naira(sell)}`;
-      }
-    }
+    const price=document.createElement('strong');price.textContent=sell===null?'Unavailable':naira(sell);
     row.append(logo,name,price);
     row.addEventListener('click',()=>{selectedService=service;updateSelectedService();list.querySelectorAll('.scotap-service-option').forEach(x=>x.classList.remove('selected'));row.classList.add('selected');$('service-picker').classList.add('hidden');$('service-picker-chevron').style.transform='';});
     list.append(row);
@@ -1596,11 +1586,7 @@ async function loadServicesForSelectedCountry(){
 async function buySelectedService(){
   const service=selectedService,code=$('country-filter').value;if(!service||!code)return;
   const amount=getServicePrice(service),sell=amount===null?null:amount+MARKUP_NAIRA;
-  if(sell===null){showMessage('services-message','Price unavailable for this service.','error');return;}
-  const breakdown = amount!==null
-    ? `\n\nProvider base: ₦${Number(amount).toLocaleString('en-NG')}\nYour gain: ₦${Number(MARKUP_NAIRA).toLocaleString('en-NG')}\nTotal: ${naira(sell)}`
-    : '';
-  if(!confirm(`Buy ${getServiceName(service)} for ${naira(sell)}?${breakdown}`))return;
+  if(!confirm(`Buy ${getServiceName(service)} for ${naira(sell)}?`))return;
   const button=$('purchase-selected-service');button.disabled=true;showMessage('services-message','Buying number...');
   try{
     const res=await api('/api/buy-number',{method:'POST',body:JSON.stringify({country:code,service:service.service_id||service.service_name})});
@@ -1987,13 +1973,9 @@ if (markupForm) {
         method: "POST",
         body: JSON.stringify({ amount })
       });
-      markupMsg.textContent = r.message || "Updated successfully. New gain applies to new purchases immediately.";
+      markupMsg.textContent = r.message || "Updated successfully";
       markupMsg.className = "message success";
       MARKUP_NAIRA = amount; // update local immediately
-      // Refresh visible service prices so the new gain shows at once
-      if (typeof services !== "undefined" && Array.isArray(services) && services.length) {
-        try { renderServices(); } catch (_) {}
-      }
     } catch (err) {
       markupMsg.textContent = err.message;
       markupMsg.className = "message error";
