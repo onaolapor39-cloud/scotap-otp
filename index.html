@@ -385,6 +385,34 @@ html[data-theme="dark"] .scotap-active-empty{border-color:#393d45}
 html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empty-icon{background:var(--secondary)}
 @media(max-width:600px){.scotap-select-card{min-height:88px;padding:14px 13px}.scotap-select-icon{width:56px;height:56px;flex-basis:56px}.scotap-select-copy select,.scotap-select-copy button{font-size:19px}.scotap-service-option{padding:12px 7px;font-size:15px}.scotap-benefits>div{font-size:10px;min-height:90px}.scotap-purchase-button{font-size:18px}.scotap-active-heading h2{font-size:20px}}
 
+/* OTP Suite-inspired active number card */
+.scotap-selected-logo{width:100%;height:100%;object-fit:contain;padding:5px;border-radius:14px;background:#fff}
+.scotap-country-flag{width:28px;height:20px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:3px;border:1px solid #ffffff25;background:var(--secondary)}
+.scotap-active-card{padding:16px!important;background:#111827!important;border:1px solid #293044!important;border-radius:24px!important;box-shadow:none!important;color:#f8fafc}
+.scotap-active-card .active-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scotap-active-card .active-service-meta{display:flex;align-items:center;gap:12px;min-width:0}
+.scotap-active-card .active-service-logo{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid #293044;border-radius:16px;padding:6px;background:#111827;overflow:hidden}
+.scotap-active-card .active-service-logo img{width:100%;height:100%;object-fit:contain;border-radius:9px;background:#fff;padding:3px}
+.scotap-active-card .active-service-name{font-size:18px;font-weight:850;line-height:1.25}
+.scotap-active-card .active-country{color:#9ca3af;font-size:13px;margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.scotap-active-card .active-status{white-space:nowrap;border-radius:30px;padding:6px 10px;background:#3b2b18;color:#fbbf24;font-size:12px;font-weight:800}
+.scotap-active-card .active-phone-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:15px;border-radius:20px;background:#090e1a}
+.scotap-active-card .active-phone{font-size:clamp(19px,5vw,27px);font-weight:900;letter-spacing:.2px;overflow-wrap:anywhere;min-width:0}
+.scotap-active-card .active-copy-number{flex:0 0 auto;margin:0;padding:10px;border:1px solid #293044;border-radius:14px;background:#151b2b;color:#f8fafc;display:grid;place-items:center}
+.scotap-active-card .active-waiting{display:flex;align-items:center;gap:8px;color:#9ca3af;margin:12px 0 4px;font-size:14px}
+.scotap-active-card .active-waiting:before{content:"";width:8px;height:8px;border-radius:50%;background:#b66b2b;flex:0 0 8px}
+.scotap-active-card .active-code-box{margin-top:14px;padding:16px;border:1px solid #176b48;border-radius:20px;background:#0c352b;color:#b7f7d2}
+.scotap-active-card .active-code-label{color:#4ade80;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:6px}
+.scotap-active-card .active-code-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scotap-active-card .active-code{font-size:clamp(24px,7vw,38px);font-weight:950;letter-spacing:2px;line-height:1.25;overflow-wrap:anywhere;word-break:normal}
+.scotap-active-card .active-copy-code{flex:0 0 auto;margin:0;padding:10px 13px;border-radius:14px;background:#36d982;color:#fff;white-space:nowrap}
+.scotap-active-card .active-sms-text{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff20;color:#d4f5e2;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.scotap-active-card .countdown{margin:12px 0;color:var(--gold);font-size:24px}
+.scotap-active-card #purchase-actions{margin-top:14px!important}
+.scotap-active-card #purchase-actions button{border-radius:14px}
+@media(max-width:390px){.scotap-active-card .active-service-name{font-size:16px}.scotap-active-card .active-service-logo{width:44px;height:44px;flex-basis:44px}.scotap-active-card .active-phone-row{padding:12px}.scotap-active-card .active-copy-code{padding:9px;font-size:12px}}
+
+
 </style>
 
 
@@ -630,8 +658,8 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 <section class="panel page-panel hidden" id="settings-page"><div class="section-heading"><h2><i data-lucide="settings" class="inline-icon"></i> Account settings</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Edit your account information or password.</p><form id="profile-form" style="margin-top:16px"><h3 style="margin-bottom:10px"><i data-lucide="user-round" class="inline-icon"></i> Account Information</h3><label for="profile-full-name">Full name</label><input id="profile-full-name" type="text" maxlength="100" autocomplete="name" required placeholder="Your full name"><label for="profile-username">Username</label><input id="profile-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required placeholder="Your username"><label for="profile-email">Email address</label><input id="profile-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"><button class="primary full" id="profile-submit" type="submit">Save account information</button><div id="profile-message" class="message" aria-live="polite"></div></form><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><div class="settings-grid" style="margin-top:15px"><div><label>Support</label><button class="secondary full" type="button" data-page="tickets"><i data-lucide="message-circle" class="inline-icon"></i> Support Tickets</button></div></div><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><h2><i data-lucide="shield-check" class="inline-icon"></i> Change password</h2><form id="password-form"><label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Enter current password"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Enter new password again"><button class="primary full" id="password-submit" type="submit">Update password</button></form><div id="settings-message" class="message" aria-live="polite"></div></section>
 
 <section class="page-panel hidden scotap-services" id="services-page">
-  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon"><i data-lucide="globe-2" aria-hidden="true"></i></span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
-  <div class="scotap-select-card service-select-card" id="service-select-card" role="button" aria-label="Choose service"><span class="scotap-select-icon"><i data-lucide="grid-2x2"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
+  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon" id="country-selected-icon"><i data-lucide="globe-2" aria-hidden="true"></i></span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
+  <div class="scotap-select-card service-select-card" id="service-select-card" role="button" aria-label="Choose service"><span class="scotap-select-icon" id="service-selected-icon"><i data-lucide="grid-2x2"></i></span><div class="scotap-select-copy"><small>SELECT SERVICE</small><button type="button" id="service-picker-toggle">Select Service</button></div><i data-lucide="chevron-down" class="scotap-chevron" id="service-picker-chevron"></i></div>
   <div class="scotap-service-picker hidden" id="service-picker"><div class="scotap-search-wrap"><i data-lucide="search"></i><input id="service-search" type="search" placeholder="Search services..."></div><div id="service-list" class="service-list"></div></div>
   <button class="scotap-purchase-button" id="purchase-selected-service" type="button" disabled><i data-lucide="shopping-cart"></i> Purchase Number <i data-lucide="chevron-right"></i></button>
   <div id="services-message" class="message" aria-live="polite">Log in to load available countries.</div>
@@ -1067,6 +1095,28 @@ function field(obj,names){for(const name of names){const v=obj?.[name];if(v!==un
 function countryName(c){if(typeof c==="string")return repairEmojiText(c);return repairEmojiText(String(field(c,["country_name","name","country","title","english"])||"Unknown country"))}
 
 function countryCode(c){if(typeof c==="string")return c;return String(field(c,["country_code","code","iso","value"])||"")}
+function countryFlagUrl(code){
+  let iso=String(code||"").trim().toLowerCase();
+  const aliases={usa:"us",uk:"gb",gbr:"gb",can:"ca",aus:"au",deu:"de",fra:"fr",ind:"in",nga:"ng",nigeria:"ng",unitedstates:"us",unitedstatesofamerica:"us",unitedkingdom:"gb"};
+  iso=aliases[iso]||iso.replace(/\s+/g,"");
+  // FlagCDN expects a two-letter ISO country code. Non-ISO provider IDs fall back to the globe icon.
+  return /^[a-z]{2}$/.test(iso)?`https://flagcdn.com/w80/${iso}.png`:"";
+}
+function updateCountryFlag(){
+  const holder=$("country-selected-icon"),code=$("country-filter")?.value||"";
+  if(!holder)return;
+  const url=countryFlagUrl(code);
+  if(!url){holder.innerHTML='<i data-lucide="globe-2" aria-hidden="true"></i>';if(window.renderScotapIcons)window.renderScotapIcons(holder);return;}
+  const img=document.createElement("img");img.className="scotap-country-flag";img.src=url;img.alt="";img.onerror=()=>{holder.innerHTML='<i data-lucide="globe-2" aria-hidden="true"></i>';if(window.renderScotapIcons)window.renderScotapIcons(holder)};
+  holder.replaceChildren(img);
+}
+function updateSelectedServiceIcon(service=selectedService){
+  const holder=$("service-selected-icon");if(!holder)return;
+  if(!service){holder.innerHTML='<i data-lucide="grid-2x2"></i>';if(window.renderScotapIcons)window.renderScotapIcons(holder);return;}
+  const brand=logoForService(getServiceName(service));
+  if(!brand.url){holder.innerHTML=brand.fallback;if(window.renderScotapIcons)window.renderScotapIcons(holder);return;}
+  const img=document.createElement("img");img.className="scotap-selected-logo";img.src=brand.url;img.alt=getServiceName(service);img.onerror=()=>{holder.innerHTML=brand.fallback;if(window.renderScotapIcons)window.renderScotapIcons(holder)};holder.replaceChildren(img);
+}
 
 function getServiceName(s){return repairEmojiText(String(field(s,["service_name","name","service","title","product","code"])||"Verification service"))}
 
@@ -1198,7 +1248,7 @@ function logoForService(name){
 
 }
 
-function renderCountries(){const s=$("country-filter"),prev=s.value;s.replaceChildren(new Option("Choose a country",""));countries.forEach(c=>{const name=countryName(c),code=countryCode(c);if(code)s.add(new Option(name,code))});if([...s.options].some(o=>o.value===prev))s.value=prev}
+function renderCountries(){const s=$("country-filter"),prev=s.value;s.replaceChildren(new Option("Choose a country",""));countries.forEach(c=>{const name=countryName(c),code=countryCode(c);if(code)s.add(new Option(name,code))});if([...s.options].some(o=>o.value===prev))s.value=prev;updateCountryFlag()}
 
 function stopPolling(){if(pollInterval)clearInterval(pollInterval);if(countdownInterval)clearInterval(countdownInterval);pollInterval=null;countdownInterval=null}
 
@@ -1317,7 +1367,7 @@ async function restoreActivePurchase(){
     const createdAt=Date.parse(latest.created_at||latest.createdAt||"")||Date.now();
     const receivedCode=latest.sms_code||latest.code||null;
     // Prefer local codeReceivedAt so the 10-minute "Done or auto-hide" window survives refresh
-    let localReceivedAt=null, localCode=null;
+    let localReceivedAt=null, localCode=null, localCountry=null;
     try{
       const rawLocal=localStorage.getItem(key);
       if(rawLocal){
@@ -1325,6 +1375,7 @@ async function restoreActivePurchase(){
         if(s && String(s.id)===String(latest.id)){
           if(s.codeReceivedAt)localReceivedAt=Number(s.codeReceivedAt);
           if(s.code)localCode=s.code;
+          if(s.country)localCountry=s.country;
         }
       }
     }catch{}
@@ -1353,6 +1404,7 @@ async function restoreActivePurchase(){
     activePurchase={
       id:latest.id,
       service:latest.service||latest.service_name||"Service",
+      country:latest.country_code||latest.country||latest.country_iso||localCountry||"",
       number:latest.phone_number||latest.number||"",
       amount_naira:latest.amount_naira??(Number(latest.amount_kobo||0)/100),
       purchasedAt:createdAt,
@@ -1411,20 +1463,32 @@ function renderPurchaseUI(order){
   const endAt=order.codeReceivedAt?Number(order.codeReceivedAt)+600000:Number(order.expiresAt);
   const remaining=Math.max(0,Math.floor((endAt-Date.now())/1000));
   const mins=Math.floor(remaining/60),secs=remaining%60;
+  const serviceName=String(order.service||"Service");
+  const logo=logoForService(serviceName);
+  const country=String(order.country||$("country-filter")?.value||"");
+  const countryData=countries.find(c=>countryCode(c).toUpperCase()===country.toUpperCase());
+  const countryLabel=countryData?countryName(countryData):(country?country.toUpperCase()+" Number":"Virtual Number");
+  const flagUrl=countryFlagUrl(country);
+  const number=String(order.number||"");
+  const amount=naira(order.amount_naira)||"";
+  const esc=typeof escapeHtml==="function"?escapeHtml:escapeAdminText;
   area.innerHTML=`
-    <div class="panel" style="background:var(--card)">
-      <p><strong>Service:</strong> ${order.service||""}</p>
-      <p><strong>Number:</strong> ${order.number||""} <button class="secondary copy-btn" type="button" data-copy="${String(order.number||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" data-copy-label="Number">Copy Number</button></p>
-      <p><strong>Amount:</strong> ${naira(order.amount_naira)||""}</p>
+    <div class="panel scotap-active-card">
+      <div class="active-card-head">
+        <div class="active-service-meta">
+          <span class="active-service-logo">${logo.url?`<img src="${logo.url}" alt="" onerror="this.outerHTML='${logo.fallback.replace(/'/g,"&#39;").replace(/"/g,"&quot;")}'">`:logo.fallback}</span>
+          <div><div class="active-service-name">${esc(serviceName)}</div><div class="active-country">${flagUrl?`<img class="scotap-country-flag" src="${flagUrl}" alt="">`:""}<span>${esc(countryLabel)} · ${esc(amount)}</span></div></div>
+        </div>
+        <span class="active-status">${order.code?"Code received":"● Waiting"}</span>
+      </div>
+      <div class="active-phone-row"><div class="active-phone">${esc(number)}</div><button class="active-copy-number" type="button" data-copy="${esc(number)}" data-copy-label="Number" aria-label="Copy number"><i data-lucide="copy"></i></button></div>
+      ${order.code?`<div class="active-code-box"><div class="active-code-label">YOUR CODE</div><div class="active-code-row"><div class="active-code" id="active-code-value"></div><button class="active-copy-code" type="button" data-copy="${esc(extractOtpCode(order.code)||order.code)}" data-copy-label="Code"><i data-lucide="copy"></i> Copy</button></div><div class="active-sms-text" id="active-sms-text"></div></div>`:`<div class="active-waiting">Waiting for your code.</div>`}
       <div class="countdown" id="countdown">${mins}:${secs.toString().padStart(2,"0")}</div>
-      <div id="code-area"></div>
       <div id="purchase-actions" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"></div>
     </div>`;
+  if(order.code){const code=extractOtpCode(order.code)||String(order.code);const codeEl=$("active-code-value"),smsEl=$("active-sms-text");if(codeEl)codeEl.textContent=code;if(smsEl)smsEl.textContent=String(order.code).replace(code,"").replace(/\s+/g," ").trim();}
+  if(window.renderScotapIcons)window.renderScotapIcons(area);
   updatePurchaseActions(order);
-  if(order.code){
-    const codeArea=$("code-area");
-    if(codeArea)codeArea.innerHTML=`<div class="code-box"><div>OTP Code</div><strong>${order.code}</strong><br><button class="secondary copy-btn" type="button" data-copy="${String(order.code).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" data-copy-label="Code">Copy Code</button></div>`;
-  }
   countdownInterval=setInterval(()=>{
     const finalAt=order.codeReceivedAt?Number(order.codeReceivedAt)+600000:Number(order.expiresAt);
     const left=Math.max(0,Math.floor((finalAt-Date.now())/1000));
@@ -1432,22 +1496,18 @@ function renderPurchaseUI(order){
     if(!order.code){
       const cancelLeft=Math.max(0,Math.ceil((Number(order.cancelAvailableAt||0)-Date.now())/1000));
       const cancelBtn=$("cancel-btn");
-      if(cancelBtn){
-        cancelBtn.disabled=cancelLeft>0;
-        cancelBtn.textContent=cancelLeft>0
-          ? `Cancel available in ${Math.floor(cancelLeft/60)}:${String(cancelLeft%60).padStart(2,"0")}`
-          : "Cancel & Refund";
-      }
+      if(cancelBtn){cancelBtn.disabled=cancelLeft>0;cancelBtn.textContent=cancelLeft>0?`Cancel available in ${Math.floor(cancelLeft/60)}:${String(cancelLeft%60).padStart(2,"0")}`:"Cancel and refund";}
     }
-    if(left<=0){
-      stopPolling();
-      if(order.codeReceivedAt){clearActivePurchase();area.classList.add("hidden")}
-      else showMessage("services-message","Time expired. You can cancel for a refund.","error");
-    }
+    if(left<=0){stopPolling();if(order.codeReceivedAt){clearActivePurchase();area.classList.add("hidden")}else showMessage("services-message","Time expired. You can cancel for a refund.","error");}
   },1000);
   if(!order.codeReceivedAt)pollInterval=setInterval(()=>pollSMS(order.id),4000);
   if(activePurchaseSyncInterval)clearInterval(activePurchaseSyncInterval);
   activePurchaseSyncInterval=setInterval(syncActivePurchaseAcrossDevices,5000);
+}
+function extractOtpCode(message){
+  const text=String(message||"");
+  const match=text.match(/\b\d{3,8}(?:[- ]\d{2,8})?\b/);
+  return match?match[0].replace(/\s+/g,""):"";
 }
 function updatePurchaseActions(order){
   const actions=$("purchase-actions");if(!actions)return;
@@ -1565,8 +1625,6 @@ async function pollSMS(orderId){
       if(!activePurchase.codeReceivedAt)activePurchase.codeReceivedAt=Date.now();
       saveActivePurchase();
       renderPurchaseUI(activePurchase);
-      const codeArea=$("code-area");
-      if(codeArea)codeArea.innerHTML=`<div class="code-box"><div>OTP Code</div><strong>${d.sms}</strong><br><button class="secondary copy-btn" type="button" data-copy="${String(d.sms).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" data-copy-label="Code">Copy Code</button></div>`;
       updatePurchaseActions(activePurchase);
       if(pollInterval){clearInterval(pollInterval);pollInterval=null}
       showMessage("services-message","Code received!","success");
@@ -1580,10 +1638,12 @@ function applyCountryScope(){
   countries.forEach(c=>{const name=countryName(c),code=countryCode(c);if(code)select.add(new Option(name,code))});
   if(countries.some(c=>countryCode(c)===previous))select.value=previous;
   else {services=[];servicesCountry='';selectedService=null;updateSelectedService();$('service-list').replaceChildren();$('service-picker').classList.add('hidden');}
+  updateCountryFlag();
 }
 function updateSelectedService(){
   const label=$('service-picker-toggle'),buy=$('purchase-selected-service');
   if(label)label.textContent=selectedService?getServiceName(selectedService):'Select Service';
+  updateSelectedServiceIcon(selectedService);
   if(buy)buy.disabled=!selectedService||!$('country-filter').value;
 }
 function renderServices(){
@@ -1622,7 +1682,7 @@ async function buySelectedService(){
   try{
     const res=await api('/api/buy-number',{method:'POST',body:JSON.stringify({country:code,service:service.service_id||service.service_name})});
     const o=res.order||{},purchasedAt=Date.now();
-    activePurchase={id:o.id,service:o.service,number:o.number,amount_naira:o.amount_naira,purchasedAt,cancelAvailableAt:purchasedAt+5*60*1000,expiresAt:purchasedAt+10*60*1000,code:null,codeReceivedAt:null};
+    activePurchase={id:o.id,service:o.service||getServiceName(service),country:code,number:o.number,amount_naira:o.amount_naira,purchasedAt,cancelAvailableAt:purchasedAt+5*60*1000,expiresAt:purchasedAt+10*60*1000,code:null,codeReceivedAt:null};
     saveActivePurchase();renderPurchaseUI(activePurchase);showMessage('services-message','Number purchased. Waiting for OTP...','success');await refreshWallet();
   }catch(err){showMessage('services-message',err.message,'error');button.disabled=false}
 }
@@ -1645,7 +1705,7 @@ async function loadMarkup() {
 }
 
 async function loadServices(){if(!token)return;await loadMarkup();showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();if(!$('country-filter').value)showMessage("services-message",`${countries.length} country/countries loaded. Choose a country to see services and prices.`,"success");}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries: "+err.message,"error")}}
-$("country-filter").addEventListener("change",loadServicesForSelectedCountry);
+$("country-filter").addEventListener("change",()=>{updateCountryFlag();loadServicesForSelectedCountry()});
 $("service-search").addEventListener("input",renderServices);
 
 let scotapTransactions=[];
