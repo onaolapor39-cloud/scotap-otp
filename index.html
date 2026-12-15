@@ -388,18 +388,18 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 /* OTP Suite-inspired active number card */
 .scotap-selected-logo{width:100%;height:100%;object-fit:contain;padding:5px;border-radius:14px;background:#fff}
 .scotap-country-flag{width:28px;height:20px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:3px;border:1px solid #ffffff25;background:var(--secondary)}
-.scotap-active-card{padding:16px!important;background:#111827!important;border:1px solid #293044!important;border-radius:24px!important;box-shadow:none!important;color:#f8fafc}
+.scotap-active-card{padding:16px!important;background:var(--panel)!important;border:1px solid var(--border)!important;border-radius:24px!important;box-shadow:none!important;color:var(--text)}
 .scotap-active-card .active-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .scotap-active-card .active-service-meta{display:flex;align-items:center;gap:12px;min-width:0}
-.scotap-active-card .active-service-logo{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid #293044;border-radius:16px;padding:6px;background:#111827;overflow:hidden}
+.scotap-active-card .active-service-logo{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid var(--border);border-radius:16px;padding:6px;background:var(--panel);overflow:hidden}
 .scotap-active-card .active-service-logo img{width:100%;height:100%;object-fit:contain;border-radius:9px;background:#fff;padding:3px}
 .scotap-active-card .active-service-name{font-size:18px;font-weight:850;line-height:1.25}
-.scotap-active-card .active-country{color:#9ca3af;font-size:13px;margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.scotap-active-card .active-status{white-space:nowrap;border-radius:30px;padding:6px 10px;background:#3b2b18;color:#fbbf24;font-size:12px;font-weight:800}
-.scotap-active-card .active-phone-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:15px;border-radius:20px;background:#090e1a}
+.scotap-active-card .active-country{color:var(--muted);font-size:13px;margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.scotap-active-card .active-status{white-space:nowrap;border-radius:30px;padding:6px 10px;background:color-mix(in srgb,var(--gold) 18%,var(--panel));color:var(--gold-text);font-size:12px;font-weight:800}
+.scotap-active-card .active-phone-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:15px;border-radius:20px;background:var(--input);border:1px solid var(--border)}
 .scotap-active-card .active-phone{font-size:clamp(19px,5vw,27px);font-weight:900;letter-spacing:.2px;overflow-wrap:anywhere;min-width:0}
-.scotap-active-card .active-copy-number{flex:0 0 auto;margin:0;padding:10px;border:1px solid #293044;border-radius:14px;background:#151b2b;color:#f8fafc;display:grid;place-items:center}
-.scotap-active-card .active-waiting{display:flex;align-items:center;gap:8px;color:#9ca3af;margin:12px 0 4px;font-size:14px}
+.scotap-active-card .active-copy-number{flex:0 0 auto;margin:0;padding:10px;border:1px solid var(--secondary-border);border-radius:14px;background:var(--secondary);color:var(--text);display:grid;place-items:center}
+.scotap-active-card .active-waiting{display:flex;align-items:center;gap:8px;color:var(--muted);margin:12px 0 4px;font-size:14px}
 .scotap-active-card .active-waiting:before{content:"";width:8px;height:8px;border-radius:50%;background:#b66b2b;flex:0 0 8px}
 .scotap-active-card .active-code-box{margin-top:14px;padding:16px;border:1px solid #176b48;border-radius:20px;background:#0c352b;color:#b7f7d2}
 .scotap-active-card .active-code-label{color:#4ade80;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:6px}
@@ -615,7 +615,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 
 <button class="primary" id="show-deposit" type="button"><i data-lucide="plus" class="inline-icon"></i> Add Money</button>
 
-<button class="secondary" id="refresh-button" type="button"><i data-lucide="refresh-cw" class="inline-icon"></i> Refresh Balance</button>
+
 
 </div>
 
@@ -1044,7 +1044,11 @@ function setBalanceDisplay(amountText){
 
 function showLoggedOut(){saveToken(null);currentUser=null;countries=[];services=[];servicesCountry="";stopPolling();$("landing-page")?.classList.remove("hidden");$("auth-panel").classList.add("hidden");$("hero").classList.add("hidden");$("public-features").classList.remove("hidden");$("customer-dashboard").classList.add("hidden");$("bottom-nav")?.classList.add("hidden");$("notifications-button").classList.add("hidden");$("header-status").classList.add("hidden");$("activity-toasts")?.classList.remove("hidden");$("admin-menu-item").classList.add("hidden");$("admin-tickets-menu")?.classList.add("hidden");$("admin-orders-menu")?.classList.add("hidden");$("admin-deposits-menu")?.classList.add("hidden");$("main-menu").classList.add("hidden");const tp=$("terms-page"),pp=$("privacy-page");if(tp)tp.classList.add("hidden");if(pp)pp.classList.add("hidden");setBalanceDisplay("&#x20A6;&#x2014;");$("greeting").textContent="Welcome to SCOTAP!";$("country-filter").replaceChildren(new Option("Log in to load countries",""));$("service-list").replaceChildren();$("purchase-area").classList.add("hidden");showMessage("services-message","Log in to load available countries.");$("current-password").value="";$("new-password").value="";$("confirm-new-password").value=""}
 
-async function refreshWallet(){if(!token)return;$("refresh-button").disabled=true;showMessage("wallet-message","Loading your wallet...");try{const d=await api("/api/wallet");setBalanceDisplay(money(d.balance_kobo));showMessage("wallet-message","Wallet updated.","success");loadRecentActivity()}catch(e){showMessage("wallet-message",e.message,"error")}finally{$("refresh-button").disabled=false}}
+let walletRefreshInFlight=false;
+async function refreshWallet(){if(!token||walletRefreshInFlight)return;walletRefreshInFlight=true;try{const d=await api("/api/wallet");if(d.balance_kobo!=null)setBalanceDisplay(money(d.balance_kobo));}catch(e){/* Silent background refresh: do not interrupt the user. */}finally{walletRefreshInFlight=false}}
+let walletAutoRefreshTimer=null;
+function startWalletAutoRefresh(){if(walletAutoRefreshTimer)clearInterval(walletAutoRefreshTimer);walletAutoRefreshTimer=setInterval(()=>{if(token&&document.visibilityState==="visible")refreshWallet()},1000)}
+startWalletAutoRefresh();
 
 $("register-tab").addEventListener("click",()=>setMode("register"));$("login-tab").addEventListener("click",()=>setMode("login"));
 
@@ -1064,7 +1068,7 @@ $("admin-debit-form").addEventListener("submit",e=>submitWalletAdjustment("debit
 
 document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>{const p=button.dataset.page;if(p==="logout"){clearPageSnapshot();showLoggedOut();$("deposit-area").classList.add("hidden");setMode("login");showMessage("auth-message","You have logged out.","success");return}showPage(p)}));
 
-$("refresh-button").addEventListener("click",refreshWallet);
+
 
 $("toggle-balance").addEventListener("click",()=>{
 
