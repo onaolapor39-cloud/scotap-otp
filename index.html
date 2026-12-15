@@ -371,7 +371,19 @@ html[data-theme="light"] .otp-message {
 .scotap-option-name{flex:1;min-width:0}
 .scotap-service-option strong{font-size:15px;white-space:nowrap;color:#414756}
 .scotap-no-services{padding:16px}
-.scotap-purchase-button{width:92%;margin:0 4% 22px;display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 18px;border-radius:50px;background:linear-gradient(110deg,var(--gold),var(--gold-text));color:#111;font-size:20px;font-weight:850;box-shadow:0 14px 28px #f5c54222}
+.selected-service-offer{margin:18px 4% 22px;padding:18px 16px 16px;border:1px solid var(--border);border-radius:28px;background:var(--panel);color:var(--text);box-shadow:0 8px 24px #0001}
+.selected-service-offer-top{display:flex;align-items:center;gap:13px;min-width:0;margin-bottom:18px}
+.selected-service-offer-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border-radius:17px;background:#fff}
+.selected-service-offer-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.selected-service-offer-logo [data-lucide]{width:32px;height:32px;color:#555}
+.selected-service-offer-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+.selected-service-offer-copy strong{font-size:19px;font-weight:850;overflow-wrap:anywhere}
+.selected-service-offer-copy span{font-size:13px;color:var(--muted,#9298a5)}
+.selected-service-offer-price{font-size:20px;font-weight:900;white-space:nowrap}
+.scotap-purchase-button{width:100%;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 16px;border-radius:50px;background:linear-gradient(110deg,var(--gold),var(--gold-text));color:#111;font-size:19px;font-weight:850;box-shadow:0 14px 28px #f5c54222}
+.scotap-purchase-button [data-lucide]{width:22px;height:22px}
+.scotap-purchase-button:disabled{opacity:.5}
+@media(max-width:390px){.selected-service-offer{padding:15px 12px}.selected-service-offer-logo{width:48px;height:48px;flex-basis:48px}.selected-service-offer-copy strong{font-size:16px}.selected-service-offer-price{font-size:17px}.scotap-purchase-button{font-size:17px}}
 .scotap-purchase-button [data-lucide]:last-child{margin-left:auto}
 .scotap-purchase-button [data-lucide]:first-child{margin-left:auto}
 .scotap-purchase-button:disabled{opacity:.5}
@@ -675,13 +687,20 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 <section class="panel page-panel hidden" id="settings-page"><div class="section-heading"><h2><i data-lucide="settings" class="inline-icon"></i> Account settings</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Edit your account information or password.</p><form id="profile-form" style="margin-top:16px"><h3 style="margin-bottom:10px"><i data-lucide="user-round" class="inline-icon"></i> Account Information</h3><label for="profile-full-name">Full name</label><input id="profile-full-name" type="text" maxlength="100" autocomplete="name" required placeholder="Your full name"><label for="profile-username">Username</label><input id="profile-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required placeholder="Your username"><label for="profile-email">Email address</label><input id="profile-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"><button class="primary full" id="profile-submit" type="submit">Save account information</button><div id="profile-message" class="message" aria-live="polite"></div></form><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><div class="settings-grid" style="margin-top:15px"><div><label>Support</label><button class="secondary full" type="button" data-page="tickets"><i data-lucide="message-circle" class="inline-icon"></i> Support Tickets</button></div></div><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><h2><i data-lucide="shield-check" class="inline-icon"></i> Change password</h2><form id="password-form"><label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Enter current password"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Enter new password again"><button class="primary full" id="password-submit" type="submit">Update password</button></form><div id="settings-message" class="message" aria-live="polite"></div></section>
 
 <section class="page-panel hidden scotap-services" id="services-page">
-  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon" id="country-selected-icon"><i data-lucide="globe-2" aria-hidden="true"></i></span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
+  <div class="scotap-select-card country-select-card" id="country-select-card" aria-label="Country: USA Express"><span class="scotap-select-icon" id="country-selected-icon"><img src="https://flagcdn.com/w80/us.png" alt="United States flag" style="width:100%;height:100%;object-fit:contain;padding:8px"></span><div class="scotap-select-copy"><small>COUNTRY</small><strong>USA Express</strong></div><input type="hidden" id="country-filter" value="US"></div>
   <section class="scotap-popular" aria-label="Popular services">
     <div class="scotap-popular-heading"><h2>Popular</h2><button type="button" id="popular-all-services">All services <i data-lucide="chevron-right"></i></button></div>
     <div id="scotap-popular-grid" class="scotap-popular-grid"><p class="scotap-popular-empty">Choose a country to see popular services and prices.</p></div>
   </section>
   <div class="scotap-service-picker hidden" id="service-picker"><div class="scotap-search-wrap"><i data-lucide="search"></i><input id="service-search" type="search" placeholder="Search services..."></div><div id="service-list" class="service-list"></div></div>
-  <button class="scotap-purchase-button" id="purchase-selected-service" type="button" disabled><i data-lucide="shopping-cart"></i> Purchase Number <i data-lucide="chevron-right"></i></button>
+  <section id="selected-service-offer" class="selected-service-offer hidden" aria-live="polite">
+    <div class="selected-service-offer-top">
+      <span class="selected-service-offer-logo" id="selected-service-offer-logo"><i data-lucide="smartphone"></i></span>
+      <div class="selected-service-offer-copy"><strong id="selected-service-offer-name">Selected service</strong><span>USA Number · One-time code</span></div>
+      <strong class="selected-service-offer-price" id="selected-service-offer-price">—</strong>
+    </div>
+    <button class="scotap-purchase-button" id="purchase-selected-service" type="button" disabled><i data-lucide="shopping-cart"></i><span id="purchase-selected-service-label">Buy now</span></button>
+  </section>
   <div id="services-message" class="message" aria-live="polite">Log in to load available countries.</div>
   <div class="scotap-active-heading"><div><h2>Active numbers</h2><p>Codes appear here automatically.</p></div><span id="active-number-count" class="hidden">1 active</span></div>
   <!-- Existing purchase timer, OTP polling and refund controls remain active here. -->
@@ -1136,7 +1155,7 @@ function updateCountryFlag(){
 }
 function updateSelectedServiceIcon(service=selectedService){
   const holder=$("service-selected-icon");if(!holder)return;
-  if(!service){holder.innerHTML='<i data-lucide="sim-card"></i>';if(window.renderScotapIcons)window.renderScotapIcons(holder);return;}
+  if(!service){holder.innerHTML='<i data-lucide="smartphone"></i>';if(window.renderScotapIcons)window.renderScotapIcons(holder);return;}
   const brand=logoForService(getServiceName(service));
   if(!brand.url){holder.innerHTML=brand.fallback;if(window.renderScotapIcons)window.renderScotapIcons(holder);return;}
   const img=document.createElement("img");img.className="scotap-selected-logo";img.src=brand.url;img.alt=getServiceName(service);img.onerror=()=>{holder.innerHTML=brand.fallback;if(window.renderScotapIcons)window.renderScotapIcons(holder)};holder.replaceChildren(img);
@@ -1266,7 +1285,7 @@ function logoForService(name){
 
   if (match) return { url: `https://cdn.simpleicons.org/${match[1]}/${match[2]}`, fallback: match[3] };
 
-  return { url: "", fallback: '<i data-lucide="sim-card" class="inline-icon"></i>' };
+  return { url: "", fallback: '<i data-lucide="smartphone" class="inline-icon"></i>' };
 
 }
 
@@ -1655,18 +1674,46 @@ async function pollSMS(orderId){
 }
 
 function applyCountryScope(){
-  const select=$("country-filter"),previous=select.value;
-  select.replaceChildren(new Option('Select a country',''));
-  countries.forEach(c=>{const name=countryName(c),code=countryCode(c);if(code)select.add(new Option(name,code))});
-  if(countries.some(c=>countryCode(c)===previous))select.value=previous;
-  else {services=[];servicesCountry='';selectedService=null;updateSelectedService();$('service-list').replaceChildren();$('service-picker').classList.add('hidden');}
+  const select=$("country-filter");
+  select.value="US";
+  const us=countries.find(c=>String(countryCode(c)).toUpperCase()==="US");
+  if(!us){
+    services=[];servicesCountry="";selectedService=null;updateSelectedService();
+    $("service-list").replaceChildren();
+    showMessage("services-message","USA Express is not currently listed by OTP Suite. Please try again later.","error");
+    return;
+  }
+  if(!select.options.length || ![...select.options].some(o=>o.value==="US")){
+    select.replaceChildren(new Option("USA Express","US"));
+  }
+  select.value="US";
   updateCountryFlag();
+  loadServicesForSelectedCountry();
 }
 function updateSelectedService(){
-  const label=$('service-picker-toggle'),buy=$('purchase-selected-service');
+  const label=$('service-picker-toggle'),buy=$('purchase-selected-service'),offer=$('selected-service-offer');
   if(label)label.textContent=selectedService?getServiceName(selectedService):'Select Service';
   renderPopularServices();
-  if(buy)buy.disabled=!selectedService||!$('country-filter').value;
+  const hasSelection=!!selectedService&&!!$('country-filter').value;
+  if(offer)offer.classList.toggle('hidden',!hasSelection);
+  if(buy)buy.disabled=!hasSelection;
+  if(!hasSelection)return;
+  const name=getServiceName(selectedService),raw=getServicePrice(selectedService);
+  const sell=raw===null?null:raw+MARKUP_NAIRA;
+  const nameNode=$('selected-service-offer-name'),priceNode=$('selected-service-offer-price'),buyLabel=$('purchase-selected-service-label'),logoNode=$('selected-service-offer-logo');
+  if(nameNode)nameNode.textContent=name;
+  if(priceNode)priceNode.textContent=sell===null?'Price unavailable':naira(sell);
+  if(buyLabel)buyLabel.textContent=sell===null?'Price unavailable':`Buy for ${naira(sell)}`;
+  if(buy)buy.disabled=sell===null;
+  if(logoNode){
+    const brand=logoForService(name);logoNode.replaceChildren();
+    if(brand.url){
+      const img=document.createElement('img');img.src=brand.url;img.alt=name+' logo';
+      img.onerror=()=>{logoNode.innerHTML=brand.fallback;if(window.renderScotapIcons)window.renderScotapIcons(logoNode)};
+      logoNode.append(img);
+    }else{logoNode.innerHTML=brand.fallback;}
+    if(window.renderScotapIcons)window.renderScotapIcons(logoNode);
+  }
 }
 function popularServiceKey(name){
   const n=String(name||"").toLowerCase();
@@ -1680,7 +1727,7 @@ function renderPopularServices(){
   const grid=$("scotap-popular-grid");if(!grid)return;
   grid.replaceChildren();
   const country=$("country-filter")?.value||"";
-  if(!country||servicesCountry!==country){const p=document.createElement("p");p.className="scotap-popular-empty";p.textContent="Choose a country to see popular services and prices.";grid.append(p);return;}
+  if(!country||servicesCountry!==country){const p=document.createElement("p");p.className="scotap-popular-empty";p.textContent="Loading USA Express popular services...";grid.append(p);return;}
   const keys=["WhatsApp","Telegram","Facebook","Signal"];
   const matches=keys.map(key=>services.find(s=>popularServiceKey(getServiceName(s))===key)).filter(Boolean);
   const all=$("popular-all-services");if(all)all.innerHTML=`All ${services.length.toLocaleString()} services <i data-lucide="chevron-right"></i>`;
@@ -1693,7 +1740,7 @@ function renderPopularServices(){
     const label=document.createElement("span");label.className="scotap-popular-name";label.textContent=name;
     const price=document.createElement("span");price.className="scotap-popular-price";price.textContent=sell===null?"Unavailable":naira(sell);
     card.append(logo,label,price);
-    card.addEventListener("click",()=>{selectedService=service;updateSelectedService();renderPopularServices();renderServices();const picker=$("service-picker");if(picker)picker.classList.add("hidden");const chevron=$("service-picker-chevron");if(chevron)chevron.style.transform="";$("purchase-selected-service")?.scrollIntoView({behavior:"smooth",block:"center"});});
+    card.addEventListener("click",()=>{selectedService=service;updateSelectedService();renderPopularServices();renderServices();const picker=$("service-picker");if(picker)picker.classList.add("hidden");const chevron=$("service-picker-chevron");if(chevron)chevron.style.transform="";$("selected-service-offer")?.scrollIntoView({behavior:"smooth",block:"center"});});
     grid.append(card);
   });
   if(window.renderScotapIcons)window.renderScotapIcons(grid);
@@ -1725,7 +1772,7 @@ async function loadServicesForSelectedCountry(){
   if(!code){services=[];servicesCountry='';return}
   showMessage('services-message','Loading services for '+code+'...');
   try{const query=new URLSearchParams({country:code}),sr=await api('/api/services?'+query.toString());services=getList(sr,['services','results','items']);servicesCountry=code;renderPopularServices();renderServices();if(!services.length)showMessage('services-message','No services are currently available for this country.','error')}
-  catch(err){services=[];servicesCountry='';showMessage('services-message','Could not load services: '+err.message,'error')}
+  catch(err){services=[];servicesCountry='';renderPopularServices();const grid=$('scotap-popular-grid');if(grid)grid.innerHTML='<p class="scotap-popular-empty">USA Express services could not load. Please try again shortly.</p>';showMessage('services-message','Could not load services: '+err.message,'error')}
 }
 async function buySelectedService(){
   const service=selectedService,code=$('country-filter').value;if(!service||!code)return;
@@ -1740,7 +1787,7 @@ async function buySelectedService(){
   }catch(err){showMessage('services-message',err.message,'error');button.disabled=false}
 }
 // Make the complete selector cards, including their chevrons, respond to taps.
-$('country-select-card').addEventListener('click',e=>{if(e.target.closest('#country-filter'))return;const select=$('country-filter');select.focus();select.click();});
+
 $('purchase-selected-service').addEventListener('click',buySelectedService);
 
 
@@ -1749,13 +1796,14 @@ async function loadMarkup() {
     const r = await api("/api/markup");
     if (r.success && typeof r.markup_naira === "number") {
       MARKUP_NAIRA = r.markup_naira;
+      if(selectedService)updateSelectedService();
     }
   } catch (e) {
     console.warn("Could not load markup, using default", e);
   }
 }
 
-async function loadServices(){if(!token)return;await loadMarkup();showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();if(!$('country-filter').value)showMessage("services-message",`${countries.length} country/countries loaded. Choose a country to see services and prices.`,"success");}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries: "+err.message,"error")}}
+async function loadServices(){if(!token)return;await loadMarkup();showMessage("services-message","Loading USA Express services...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load USA Express services: "+err.message,"error");const grid=$("scotap-popular-grid");if(grid)grid.innerHTML="<p class=\"scotap-popular-empty\">USA Express services could not load. Please try again shortly.</p>"}}
 $("country-filter").addEventListener("change",()=>{updateCountryFlag();renderPopularServices();loadServicesForSelectedCountry()});
 $("service-search").addEventListener("input",renderServices);
 $("popular-all-services")?.addEventListener("click",()=>{$("service-picker")?.classList.toggle("hidden");$("service-search")?.focus();$("service-picker")?.scrollIntoView({behavior:"smooth",block:"start"});});
