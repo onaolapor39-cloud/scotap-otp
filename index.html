@@ -675,7 +675,7 @@ html[data-theme="dark"] .scotap-select-icon,html[data-theme="dark"] .scotap-empt
 <section class="panel page-panel hidden" id="settings-page"><div class="section-heading"><h2><i data-lucide="settings" class="inline-icon"></i> Account settings</h2><button class="secondary small-button" type="button" data-page="dashboard">&#x2190; Back</button></div><p class="muted">Edit your account information or password.</p><form id="profile-form" style="margin-top:16px"><h3 style="margin-bottom:10px"><i data-lucide="user-round" class="inline-icon"></i> Account Information</h3><label for="profile-full-name">Full name</label><input id="profile-full-name" type="text" maxlength="100" autocomplete="name" required placeholder="Your full name"><label for="profile-username">Username</label><input id="profile-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required placeholder="Your username"><label for="profile-email">Email address</label><input id="profile-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"><button class="primary full" id="profile-submit" type="submit">Save account information</button><div id="profile-message" class="message" aria-live="polite"></div></form><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><div class="settings-grid" style="margin-top:15px"><div><label>Support</label><button class="secondary full" type="button" data-page="tickets"><i data-lucide="message-circle" class="inline-icon"></i> Support Tickets</button></div></div><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><h2><i data-lucide="shield-check" class="inline-icon"></i> Change password</h2><form id="password-form"><label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Enter current password"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Enter new password again"><button class="primary full" id="password-submit" type="submit">Update password</button></form><div id="settings-message" class="message" aria-live="polite"></div></section>
 
 <section class="page-panel hidden scotap-services" id="services-page">
-  <div class="scotap-select-card country-select-card" id="country-select-card" aria-label="Country: USA Express"><span class="scotap-select-icon" id="country-selected-icon"><img src="https://flagcdn.com/w80/us.png" alt="United States flag" style="width:100%;height:100%;object-fit:contain;padding:8px"></span><div class="scotap-select-copy"><small>COUNTRY</small><strong>USA Express</strong></div><input type="hidden" id="country-filter" value="US"></div>
+  <div class="scotap-select-card country-select-card" id="country-select-card" role="button" aria-label="Choose country"><span class="scotap-select-icon" id="country-selected-icon"><i data-lucide="globe-2" aria-hidden="true"></i></span><div class="scotap-select-copy"><small>SELECT COUNTRY</small><select id="country-filter"><option value="">Loading countries...</option></select></div><i data-lucide="chevron-down" class="scotap-chevron"></i></div>
   <section class="scotap-popular" aria-label="Popular services">
     <div class="scotap-popular-heading"><h2>Popular</h2><button type="button" id="popular-all-services">All services <i data-lucide="chevron-right"></i></button></div>
     <div id="scotap-popular-grid" class="scotap-popular-grid"><p class="scotap-popular-empty">Choose a country to see popular services and prices.</p></div>
@@ -1655,21 +1655,12 @@ async function pollSMS(orderId){
 }
 
 function applyCountryScope(){
-  const select=$("country-filter");
-  select.value="US";
-  const us=countries.find(c=>String(countryCode(c)).toUpperCase()==="US");
-  if(!us){
-    services=[];servicesCountry="";selectedService=null;updateSelectedService();
-    $("service-list").replaceChildren();
-    showMessage("services-message","USA Express is not currently listed by OTP Suite. Please try again later.","error");
-    return;
-  }
-  if(!select.options.length || ![...select.options].some(o=>o.value==="US")){
-    select.replaceChildren(new Option("USA Express","US"));
-  }
-  select.value="US";
+  const select=$("country-filter"),previous=select.value;
+  select.replaceChildren(new Option('Select a country',''));
+  countries.forEach(c=>{const name=countryName(c),code=countryCode(c);if(code)select.add(new Option(name,code))});
+  if(countries.some(c=>countryCode(c)===previous))select.value=previous;
+  else {services=[];servicesCountry='';selectedService=null;updateSelectedService();$('service-list').replaceChildren();$('service-picker').classList.add('hidden');}
   updateCountryFlag();
-  loadServicesForSelectedCountry();
 }
 function updateSelectedService(){
   const label=$('service-picker-toggle'),buy=$('purchase-selected-service');
@@ -1749,7 +1740,7 @@ async function buySelectedService(){
   }catch(err){showMessage('services-message',err.message,'error');button.disabled=false}
 }
 // Make the complete selector cards, including their chevrons, respond to taps.
-
+$('country-select-card').addEventListener('click',e=>{if(e.target.closest('#country-filter'))return;const select=$('country-filter');select.focus();select.click();});
 $('purchase-selected-service').addEventListener('click',buySelectedService);
 
 
@@ -1764,7 +1755,7 @@ async function loadMarkup() {
   }
 }
 
-async function loadServices(){if(!token)return;await loadMarkup();showMessage("services-message","Loading USA Express services...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load USA Express services: "+err.message,"error")}}
+async function loadServices(){if(!token)return;await loadMarkup();showMessage("services-message","Loading available countries...");$("service-list").replaceChildren();try{const cr=await api("/api/countries");countries=getList(cr,["countries","results","items"]);if(!countries.length)throw new Error("OTP Suite returned no countries.");applyCountryScope();if(!$('country-filter').value)showMessage("services-message",`${countries.length} country/countries loaded. Choose a country to see services and prices.`,"success");}catch(err){countries=[];services=[];servicesCountry="";$("service-list").replaceChildren();showMessage("services-message","Could not load countries: "+err.message,"error")}}
 $("country-filter").addEventListener("change",()=>{updateCountryFlag();renderPopularServices();loadServicesForSelectedCountry()});
 $("service-search").addEventListener("input",renderServices);
 $("popular-all-services")?.addEventListener("click",()=>{$("service-picker")?.classList.toggle("hidden");$("service-search")?.focus();$("service-picker")?.scrollIntoView({behavior:"smooth",block:"start"});});
